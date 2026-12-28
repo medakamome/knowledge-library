@@ -603,16 +603,6 @@ body {
   letter-spacing: 0.04em;
 }
 
-.theme-badge {
-  display: inline-block;
-  padding: 1px 6px;
-  border-radius: 4px;
-  background-color: var(--surface-subtle);
-  color: var(--text-muted);
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-}
-
 .article-date {
   font-family: var(--font-mono);
   font-size: 0.76rem;

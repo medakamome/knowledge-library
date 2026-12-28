@@ -309,13 +309,6 @@
       badges.appendChild(newBadge);
     }
 
-    if (article.theme) {
-      const themeBadge = document.createElement('span');
-      themeBadge.className = 'theme-badge';
-      themeBadge.textContent = article.theme;
-      badges.appendChild(themeBadge);
-    }
-
     const dateEl = document.createElement('time');
     dateEl.className = 'article-date';
     dateEl.dateTime = article.createdAt;
