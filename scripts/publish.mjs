@@ -10,7 +10,7 @@ function runGit(args, cwd) {
     cwd,
     encoding: 'utf8',
     stdio: ['ignore', 'pipe', 'pipe']
-  }).trim();
+  }).replace(/[\r\n]+$/, '');
 }
 
 function parseCliArgs(argv) {
