@@ -1,0 +1,1867 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude Code作者の最新運用法：12の実践ワークフロー — LearnForge</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;600;700&family=Shippori+Mincho:wght@600;700&display=swap">
+<style>
+  :root {
+    --bg-paper: #FAF8F5;
+    --bg-card: #FFFFFF;
+    --bg-highlight: #F3EDE2;
+    --bg-code: #F6F2EA;
+    --text-main: #1F1D1A;
+    --text-sub: #57534E;
+    --text-muted: #78716C;
+    --border-light: #E5DFD5;
+    --border-strong: #D6CFC2;
+    --accent-primary: #C85A32;
+    --accent-primary-soft: #FDF1EC;
+    --accent-secondary: #2E6F40;
+    --accent-secondary-soft: #EDF5EF;
+    --accent-warn: #A16207;
+    --accent-warn-soft: #FEF9E7;
+    --font-serif: "Shippori Mincho", "BIZ UDPMincho", "Hiragino Mincho ProN", "Yu Mincho", Georgia, serif;
+    --font-sans: "Noto Sans JP", "BIZ UDPGothic", "Hiragino Kaku Gothic ProN", "Yu Gothic Medium", "Meiryo", system-ui, -apple-system, sans-serif;
+    --font-mono: "JetBrains Mono", "Cascadia Mono", Consolas, "BIZ UDGothic", ui-monospace, SFMono-Regular, monospace;
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 14px;
+    --shadow-card: 0 2px 10px rgba(31, 29, 26, 0.04);
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--bg-paper);
+    color: var(--text-main);
+    font-family: var(--font-sans);
+    font-size: 15.5px;
+    line-height: 1.85;
+    letter-spacing: 0.015em;
+    font-kerning: normal;
+    text-autospace: normal;
+    line-break: strict;
+    overflow-wrap: break-word;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .page-wrap {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 36px 24px 72px;
+  }
+
+  /* Header */
+  .editorial-header {
+    border-bottom: 2px solid var(--text-main);
+    padding-bottom: 24px;
+    margin-bottom: 32px;
+  }
+
+  .kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent-primary);
+    margin-bottom: 12px;
+  }
+
+  .kicker::before {
+    content: "";
+    display: inline-block;
+    width: 18px;
+    height: 2px;
+    background: var(--accent-primary);
+  }
+
+  h1 {
+    font-family: var(--font-serif);
+    font-size: clamp(1.65rem, 3.6vw, 2.3rem);
+    line-height: 1.42;
+    font-weight: 700;
+    margin: 0 0 14px;
+    color: var(--text-main);
+    letter-spacing: 0.02em;
+    font-feature-settings: "palt" 1;
+    word-break: auto-phrase;
+    overflow-wrap: break-word;
+  }
+
+  .keep-phrase {
+    display: inline-block;
+  }
+
+  .subtitle {
+    font-size: 15.5px;
+    color: var(--text-sub);
+    margin: 0 0 18px;
+    word-break: auto-phrase;
+    overflow-wrap: break-word;
+  }
+
+  .meta-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 20px;
+    font-size: 13px;
+    color: var(--text-muted);
+    padding-top: 14px;
+    border-top: 1px solid var(--border-light);
+  }
+
+  .meta-bar strong {
+    color: var(--text-main);
+    font-weight: 600;
+  }
+
+  .meta-bar a {
+    color: var(--accent-primary);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .meta-bar a:hover {
+    color: var(--text-main);
+  }
+
+  /* Section headings */
+  section {
+    margin-bottom: 48px;
+  }
+
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid var(--border-strong);
+    padding-bottom: 8px;
+  }
+
+  .section-num {
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--accent-primary);
+    background: var(--accent-primary-soft);
+    padding: 2px 8px;
+    border-radius: 999px;
+    flex-shrink: 0;
+  }
+
+  h2 {
+    font-family: var(--font-serif);
+    font-size: clamp(1.25rem, 2.4vw, 1.55rem);
+    margin: 0;
+    line-height: 1.45;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    font-feature-settings: "palt" 1;
+    word-break: auto-phrase;
+    overflow-wrap: break-word;
+    color: var(--text-main);
+  }
+
+  h3 {
+    font-family: var(--font-serif);
+    font-size: 1.1rem;
+    margin: 0 0 8px;
+    line-height: 1.48;
+    font-weight: 700;
+    letter-spacing: 0.015em;
+    font-feature-settings: "palt" 1;
+    word-break: auto-phrase;
+    overflow-wrap: break-word;
+    color: var(--text-main);
+  }
+
+  .section-lead {
+    margin: 0 0 20px;
+    color: var(--text-sub);
+    font-size: 14.5px;
+    word-break: auto-phrase;
+    overflow-wrap: break-word;
+  }
+
+  /* TL;DR Banner */
+  .tldr-box {
+    background: var(--bg-highlight);
+    border: 1px solid var(--border-strong);
+    border-left: 4px solid var(--accent-primary);
+    border-radius: var(--radius-md);
+    padding: 22px 24px;
+    margin-bottom: 42px;
+  }
+
+  .tldr-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-sans);
+    font-size: 13.5px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: var(--accent-primary);
+    margin-bottom: 10px;
+  }
+
+  .tldr-badge {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    background: var(--accent-primary);
+    color: #FFFFFF;
+    padding: 2px 8px;
+    border-radius: 4px;
+    flex-shrink: 0;
+  }
+
+  .tldr-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 14px;
+  }
+
+  .tldr-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-sm);
+    padding: 14px 16px;
+  }
+
+  .tldr-card-title {
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--text-main);
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .tldr-card-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--accent-primary);
+    color: #fff;
+    font-size: 11px;
+    font-family: var(--font-mono);
+    flex-shrink: 0;
+  }
+
+  .tldr-card p {
+    margin: 0;
+    font-size: 13.5px;
+    color: var(--text-sub);
+    line-height: 1.65;
+  }
+
+  /* Comparison Table */
+  .table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-md);
+    background: var(--bg-card);
+    box-shadow: var(--shadow-card);
+  }
+
+  table.compare-table {
+    width: 100%;
+    min-width: 620px;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+
+  .compare-table th,
+  .compare-table td {
+    padding: 13px 16px;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid var(--border-light);
+  }
+
+  .compare-table thead th {
+    background: var(--bg-highlight);
+    font-weight: 700;
+    color: var(--text-main);
+    border-bottom: 2px solid var(--border-strong);
+    font-size: 13.5px;
+  }
+
+  .compare-table thead th.col-now {
+    background: var(--accent-secondary-soft);
+    color: var(--accent-secondary);
+  }
+
+  .compare-table tbody tr:last-child td {
+    border-bottom: none;
+  }
+
+  .compare-table td.col-key {
+    font-weight: 700;
+    width: 17%;
+    color: var(--text-main);
+    background: #FCFAF7;
+  }
+
+  .compare-table td.col-old {
+    color: var(--text-sub);
+    width: 40%;
+  }
+
+  .compare-table td.col-now {
+    color: var(--text-main);
+    background: #F8FBF9;
+    width: 43%;
+    font-weight: 500;
+  }
+
+  /* Interactive SVG Diagram */
+  .diagram-panel {
+    background: var(--bg-card);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-lg);
+    padding: 20px 22px 22px;
+    box-shadow: var(--shadow-card);
+  }
+
+  .diagram-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border-light);
+  }
+
+  .diagram-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .btn {
+    appearance: none;
+    border: 1px solid var(--border-strong);
+    background: var(--bg-paper);
+    color: var(--text-main);
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 6px 13px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  }
+
+  .btn:hover {
+    background: var(--bg-highlight);
+    border-color: var(--text-muted);
+  }
+
+  .btn:focus-visible {
+    outline: 2px solid var(--accent-primary);
+    outline-offset: 2px;
+  }
+
+  .btn-primary {
+    background: var(--accent-primary);
+    border-color: var(--accent-primary);
+    color: #fff;
+  }
+
+  .btn-primary:hover {
+    background: #B14C28;
+    border-color: #B14C28;
+  }
+
+  .step-indicator {
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  .svg-scroll-wrap {
+    overflow-x: auto;
+    padding: 4px 0;
+  }
+
+  .workflow-svg {
+    display: block;
+    width: 100%;
+    min-width: 720px;
+    height: auto;
+  }
+
+  .flow-edge {
+    fill: none;
+    stroke: #C9C0B3;
+    stroke-width: 2.2;
+    stroke-dasharray: 6 5;
+    transition: stroke 0.25s ease, stroke-width 0.25s ease;
+  }
+
+  .flow-edge.active {
+    stroke: var(--accent-primary);
+    stroke-width: 3;
+    animation: dashMove 1.1s linear infinite;
+  }
+
+  @keyframes dashMove {
+    from { stroke-dashoffset: 22; }
+    to { stroke-dashoffset: 0; }
+  }
+
+  .svg-node {
+    cursor: pointer;
+    outline: none;
+  }
+
+  .svg-node .node-box {
+    fill: #FFFFFF;
+    stroke: #D6CFC2;
+    stroke-width: 1.6;
+    transition: fill 0.2s ease, stroke 0.2s ease, stroke-width 0.2s ease;
+  }
+
+  .svg-node:hover .node-box {
+    stroke: var(--accent-primary);
+    fill: #FFFDFB;
+  }
+
+  .svg-node.active .node-box {
+    fill: var(--accent-primary-soft);
+    stroke: var(--accent-primary);
+    stroke-width: 2.6;
+  }
+
+  .svg-node .node-badge {
+    fill: #EFEAE0;
+    transition: fill 0.2s ease;
+  }
+
+  .svg-node.active .node-badge {
+    fill: var(--accent-primary);
+  }
+
+  .svg-node .node-badge-text {
+    fill: #57534E;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  .svg-node.active .node-badge-text {
+    fill: #FFFFFF;
+  }
+
+  .svg-node .node-title {
+    fill: var(--text-main);
+    font-family: var(--font-sans);
+    font-size: 13.5px;
+    font-weight: 700;
+  }
+
+  .svg-node .node-sub {
+    fill: var(--text-sub);
+    font-family: var(--font-sans);
+    font-size: 12px;
+  }
+
+  .step-detail-card {
+    margin-top: 16px;
+    background: var(--bg-highlight);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-md);
+    padding: 16px 20px;
+  }
+
+  .step-detail-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+
+  .step-tag {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 700;
+    background: var(--accent-primary);
+    color: #fff;
+    padding: 2px 9px;
+    border-radius: 999px;
+  }
+
+  .step-tips-ref {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--accent-secondary);
+    background: var(--accent-secondary-soft);
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-weight: 600;
+  }
+
+  .step-detail-card p {
+    margin: 0 0 8px;
+    font-size: 14.5px;
+    color: var(--text-main);
+  }
+
+  .step-detail-meta {
+    font-size: 13px;
+    color: var(--text-sub);
+    border-top: 1px dashed var(--border-strong);
+    padding-top: 8px;
+    margin-top: 8px;
+  }
+
+  /* Filter tabs for 12 practices */
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+
+  .filter-btn {
+    appearance: none;
+    border: 1px solid var(--border-strong);
+    background: var(--bg-card);
+    color: var(--text-sub);
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 6px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .filter-btn:hover {
+    border-color: var(--accent-primary);
+    color: var(--text-main);
+  }
+
+  .filter-btn.active {
+    background: var(--text-main);
+    border-color: var(--text-main);
+    color: #FAF8F5;
+  }
+
+  /* Practice Cards */
+  .tips-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .tip-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-md);
+    padding: 18px 20px;
+    box-shadow: var(--shadow-card);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+  }
+
+  .tip-card.wide {
+    grid-column: 1 / -1;
+  }
+
+  .tip-card.hidden {
+    display: none;
+  }
+
+  .tip-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .tip-num-badge {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--accent-primary);
+    background: var(--accent-primary-soft);
+    padding: 2px 8px;
+    border-radius: 4px;
+    flex-shrink: 0;
+  }
+
+  .tip-cat-badge {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--text-muted);
+    background: var(--bg-paper);
+    border: 1px solid var(--border-light);
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+
+  .tip-card h3 {
+    margin: 2px 0 0;
+    font-size: 1.05rem;
+  }
+
+  .tip-card p {
+    margin: 0;
+    font-size: 14px;
+    color: var(--text-sub);
+  }
+
+  .tip-note {
+    background: var(--bg-paper);
+    border-left: 3px solid var(--accent-secondary);
+    padding: 9px 12px;
+    font-size: 13.5px;
+    color: var(--text-main);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  }
+
+  /* Bad vs Good prompt */
+  .prompt-compare {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 4px;
+  }
+
+  .prompt-box {
+    border-radius: var(--radius-sm);
+    padding: 12px 14px;
+    font-size: 13px;
+    line-height: 1.65;
+  }
+
+  .prompt-box.bad {
+    background: #FDF2F2;
+    border: 1px solid #EBC7C7;
+  }
+
+  .prompt-box.good {
+    background: var(--accent-secondary-soft);
+    border: 1px solid #C2DEC9;
+  }
+
+  .prompt-box-label {
+    font-family: var(--font-sans);
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    display: block;
+  }
+
+  .prompt-box.bad .prompt-box-label { color: #991B1B; }
+  .prompt-box.good .prompt-box-label { color: var(--accent-secondary); }
+
+  .prompt-quote {
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    color: var(--text-main);
+    margin: 0 0 6px;
+    word-break: break-word;
+  }
+
+  .prompt-ja {
+    font-size: 12.5px;
+    color: var(--text-sub);
+    margin: 0;
+  }
+
+  /* Docs triad */
+  .docs-triad {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .doc-pill {
+    background: var(--bg-paper);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    padding: 10px 12px;
+  }
+
+  .doc-pill code {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--accent-primary);
+    margin-bottom: 4px;
+  }
+
+  .doc-pill span {
+    font-size: 12.5px;
+    color: var(--text-sub);
+  }
+
+  /* Scale-up list */
+  .scale-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .scale-item {
+    background: var(--bg-paper);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-sm);
+    padding: 10px 12px;
+    font-size: 13px;
+  }
+
+  .scale-from {
+    color: var(--text-muted);
+    text-decoration: line-through;
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  .scale-to {
+    color: var(--text-main);
+    font-weight: 600;
+    display: block;
+  }
+
+  /* Code block & Details accordion */
+  details.accordion {
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    background: var(--bg-paper);
+    margin-top: 6px;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  details.accordion + details.accordion {
+    margin-top: 12px;
+  }
+
+  details.accordion summary {
+    cursor: pointer;
+    padding: 11px 14px;
+    font-weight: 600;
+    font-size: 13.5px;
+    color: var(--text-main);
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  details.accordion summary > span {
+    flex: 1;
+    min-width: 0;
+  }
+
+  details.accordion summary::-webkit-details-marker {
+    display: none;
+  }
+
+  details.accordion summary::after {
+    content: "+";
+    font-family: var(--font-mono);
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--accent-primary);
+    flex-shrink: 0;
+  }
+
+  details.accordion[open] summary::after {
+    content: "−";
+  }
+
+  details.accordion .accordion-body {
+    padding: 0 14px 14px;
+    border-top: 1px solid var(--border-light);
+    font-size: 13.5px;
+    color: var(--text-sub);
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .code-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 10px 0 6px;
+    font-family: var(--font-sans);
+    font-size: 12.5px;
+    color: var(--text-muted);
+  }
+
+  .copy-btn {
+    border: 1px solid var(--border-strong);
+    background: var(--bg-card);
+    color: var(--text-main);
+    font-size: 11.5px;
+    padding: 3px 9px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-family: var(--font-sans);
+  }
+
+  .copy-btn:hover {
+    background: var(--bg-highlight);
+  }
+
+  pre.code-block {
+    margin: 0;
+    padding: 12px 14px;
+    background: var(--bg-code);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-sm);
+    overflow-x: auto;
+    max-width: 100%;
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: var(--text-main);
+  }
+
+  code.inline-code {
+    font-family: var(--font-mono);
+    font-size: 0.88em;
+    background: var(--bg-highlight);
+    padding: 1px 5px;
+    border-radius: 4px;
+    color: var(--text-main);
+    overflow-wrap: anywhere;
+  }
+
+  .badge-suppl {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--accent-warn);
+    background: var(--accent-warn-soft);
+    border: 1px solid #EBD599;
+    padding: 1px 7px;
+    border-radius: 4px;
+    margin-right: 6px;
+  }
+
+  /* Inline list */
+  .compact-list {
+    margin: 6px 0 0;
+    padding-left: 18px;
+    font-size: 13.5px;
+    color: var(--text-sub);
+  }
+
+  .compact-list li {
+    margin-bottom: 4px;
+  }
+
+  /* Action Checklist */
+  .checklist-panel {
+    background: var(--bg-card);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-lg);
+    padding: 20px 24px;
+    box-shadow: var(--shadow-card);
+  }
+
+  .progress-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 10px;
+    font-size: 13.5px;
+    font-weight: 600;
+  }
+
+  .progress-track {
+    height: 8px;
+    background: var(--bg-highlight);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--accent-secondary);
+    transition: width 0.25s ease;
+  }
+
+  .check-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .check-item label {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 12px;
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-sm);
+    background: var(--bg-paper);
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+  }
+
+  .check-item label:hover {
+    border-color: var(--accent-secondary);
+  }
+
+  .check-item input[type="checkbox"] {
+    margin-top: 4px;
+    width: 16px;
+    height: 16px;
+    accent-color: var(--accent-secondary);
+    flex-shrink: 0;
+  }
+
+  .check-item.done label {
+    background: var(--accent-secondary-soft);
+    border-color: #C2DEC9;
+  }
+
+  .check-item.done .check-title {
+    text-decoration: line-through;
+    color: var(--text-muted);
+  }
+
+  .check-title {
+    display: block;
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--text-main);
+  }
+
+  .check-desc {
+    display: block;
+    font-size: 13px;
+    color: var(--text-sub);
+  }
+
+  /* Glossary Term Tooltip */
+  .term {
+    border-bottom: 1.5px dashed var(--accent-primary);
+    color: var(--text-main);
+    font-weight: 600;
+    cursor: help;
+    padding: 0 1px;
+    border-radius: 2px;
+  }
+
+  .term:hover,
+  .term:focus {
+    background: var(--accent-primary-soft);
+    outline: none;
+  }
+
+  .tooltip-popover {
+    position: fixed;
+    z-index: 1000;
+    max-width: 300px;
+    background: #1F1D1A;
+    color: #FAF8F5;
+    padding: 10px 13px;
+    border-radius: var(--radius-sm);
+    font-size: 12.5px;
+    line-height: 1.58;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+    pointer-events: none;
+    opacity: 0;
+    transform: translateY(4px);
+    transition: opacity 0.14s ease, transform 0.14s ease;
+  }
+
+  .tooltip-popover.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .tooltip-popover .tt-head {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    color: #F4A98B;
+    display: block;
+    margin-bottom: 3px;
+  }
+
+  /* Footer */
+  .editorial-footer {
+    margin-top: 56px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border-strong);
+    font-size: 13px;
+    color: var(--text-muted);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .editorial-footer a {
+    color: var(--accent-primary);
+  }
+
+  /* Responsive */
+  @media (max-width: 780px) {
+    .page-wrap {
+      padding: 24px 16px 56px;
+    }
+    .tldr-grid,
+    .tips-grid,
+    .prompt-compare,
+    .docs-triad,
+    .scale-list {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .tip-card.wide {
+      grid-column: auto;
+    }
+    .tldr-box,
+    .diagram-panel,
+    .checklist-panel {
+      padding: 16px;
+    }
+  }
+
+  /* Print */
+  @media print {
+    body {
+      background: #FFFFFF;
+      font-size: 12pt;
+    }
+    .diagram-toolbar,
+    .filter-bar,
+    .copy-btn,
+    .tooltip-popover {
+      display: none !important;
+    }
+    .tip-card.hidden {
+      display: flex !important;
+    }
+    .page-wrap {
+      max-width: 100%;
+      padding: 0;
+    }
+    .tip-card,
+    .diagram-panel,
+    .checklist-panel {
+      box-shadow: none;
+      break-inside: avoid;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="page-wrap">
+
+  <!-- Header -->
+  <header class="editorial-header">
+    <div class="kicker">Field Notes / AI Engineering Workflow</div>
+    <h1><span class="keep-phrase">Claude Code作者の最新運用法：</span><wbr><span class="keep-phrase">12の実践ワークフロー</span></h1>
+    <p class="subtitle"><span class="keep-phrase">ローカル端末での手動管理から、</span><wbr><span class="keep-phrase">クラウド上のProjects・Auto Mode・Routinesを軸とした自律運用への変化</span></p>
+    <div class="meta-bar">
+      <span>著者：<strong>Boris Cherny</strong> (<code class="inline-code">@bcherny</code> / Claude Code 作者)</span>
+      <span>公開日：<strong>2026-12-24</strong></span>
+      <span>原文：<a href="https://x.com/bcherny/status/2135821781680509089" target="_blank" rel="noopener noreferrer">X スレッド全14投稿（英語）</a></span>
+    </div>
+  </header>
+
+  <!-- TL;DR -->
+  <section class="tldr-box" aria-label="冒頭サマリー">
+    <div class="tldr-label"><span class="tldr-badge">TL;DR</span><span>30秒で掴むこの記事の要点</span></div>
+    <p style="margin:0; font-size:15px;">
+      2024年にClaude Codeを作成したBoris Cherny氏自身の使い方は、新機能の追加とモデルの性能向上（Opus 4 → Opus 4.8 → Opus 5.6）に伴い、1年前から大きく変わった。現在の運用は以下の3点を軸に構成されている。
+    </p>
+    <div class="tldr-grid">
+      <div class="tldr-card">
+        <div class="tldr-card-title"><span class="tldr-card-num">1</span>クラウド上の自律稼働</div>
+        <p>作業の95%を <span class="term" tabindex="0" data-term="Projects" data-def="Claude DesktopのCodeタブで使う作業単位。大きなタスクを割り当てるとサブエージェントを統括して進め、確認が必要なときだけ開発者へ上げる。">Projects</span>、残り5%をSlackのTagで行い、ローカル限定タスク以外はすべてクラウドで実行する。<span class="term" tabindex="0" data-term="Auto Mode" data-def="第2のClaudeがツール・コマンド実行の可否を自動判定する承認モード。全プランに無料で標準搭載され、/permissions で許可設定を追加できる。">Auto Mode</span> と <span class="term" tabindex="0" data-term="Routines" data-def="開発者が都度確認しなくても、スケジュール通りに保守タスクを実行する定期自動化機能。">Routines</span> で数時間から数週間の連続稼働が可能になった。</p>
+      </div>
+      <div class="tldr-card">
+        <div class="tldr-card-title"><span class="tldr-card-num">2</span>目標提示とコンテキスト共有</div>
+        <p>手順を細かく指定する代わりに、同僚へ依頼するように高水準な目標を渡す。<span class="term" tabindex="0" data-term="MCP" data-def="Model Context Protocol。GitHub・Datadog・Slack・BigQuery・Google Docsなどの外部ツールをClaudeに接続し、業務コンテキストへアクセスさせる仕組み。">MCP</span> と原則文書・<span class="term" tabindex="0" data-term="Threat Model" data-def="脅威モデル。セキュリティ上「何を守り、何を脅威とみなすか」を明文化したもの。記載がないとAIが最悪のケースを想定して過度に保守的な判断をする場合がある。">脅威モデル</span>で判断に必要な情報を補う。</p>
+      </div>
+      <div class="tldr-card">
+        <div class="tldr-card-title"><span class="tldr-card-num">3</span>依頼するタスク規模の拡大</div>
+        <p>使い始めた当時のモデル性能を前提にした小さな依頼を続けがちだが、数ヶ月ごとにモデルの能力は上がっている。単一バグ修正にとどめず、フィードバックキュー全体の監視・修正・検証まで任せる。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 1: Before / After -->
+  <section id="paradigm-shift">
+    <div class="section-head">
+      <span class="section-num">01</span>
+      <h2>1年前と現在の運用比較</h2>
+    </div>
+    <p class="section-lead">
+      以前はローカル端末で複数タブを切り替えながら並列作業するのが一般的だったが、タブ切り替えの負荷で集中が分断されやすかった。現在との違いを6つの観点で整理する。
+    </p>
+    <div class="table-wrap">
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>観点</th>
+            <th>従来の運用（2024〜2025年 / Opus 4 時代）</th>
+            <th class="col-now">現在の運用（2026年末 / Opus 5.6 時代）</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="col-key">作業UI</td>
+            <td class="col-old">同一リポジトリを複数チェックアウトしたターミナルタブを手動で切り替え</td>
+            <td class="col-now">95%を <strong>Projects</strong>（サブエージェント統括）、5%を Slack の <strong>Tag</strong>（CLIを好む同僚も存在）</td>
+          </tr>
+          <tr>
+            <td class="col-key">実行環境</td>
+            <td class="col-old">ローカルPC（スリープ不可、古い <code class="inline-code">git worktree</code> の整理、並列 <code class="inline-code">tsc</code> によるクラッシュ）</td>
+            <td class="col-now">ローカル限定タスク以外はすべて <strong>Cloud</strong>（数時間〜数週間の無人稼働）</td>
+          </tr>
+          <tr>
+            <td class="col-key">権限承認</td>
+            <td class="col-old">コマンド実行のたびに開発者が手動で許可</td>
+            <td class="col-now"><strong>Auto Mode</strong>（第2のClaudeが自動判定）＋ <code class="inline-code">/permissions</code> で許可ルールを調整</td>
+          </tr>
+          <tr>
+            <td class="col-key">プロンプト粒度</td>
+            <td class="col-old">ステップごとの細かい手順指示と常時監視</td>
+            <td class="col-now">同僚へ頼むような高水準な目標と条件の提示</td>
+          </tr>
+          <tr>
+            <td class="col-key">レビュー・保守</td>
+            <td class="col-old">開発者がPRレビュー・テスト修正・定常保守を都度実施</td>
+            <td class="col-now">CIでの自動レビュー・<span class="term" tabindex="0" data-term="Stewarding" data-def="PRをマージ可能な状態にするため、テスト・ビルドの失敗修正やレビュー指摘への対応を行う作業。">Stewarding</span>・PR承認 ＋ <strong>Routines</strong> で週次自動保守</td>
+          </tr>
+          <tr>
+            <td class="col-key">依頼する規模</td>
+            <td class="col-old">単一テスト修正、単一バグ修正、システムの一部実装</td>
+            <td class="col-now">全テストの健全化、フィードバックキュー全体の処理、システム全体の設計・実装</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Section 2: Interactive SVG Loop -->
+  <section id="workflow-diagram">
+    <div class="section-head">
+      <span class="section-num">02</span>
+      <h2>12のプラクティスが連動する自律開発サイクル</h2>
+    </div>
+    <p class="section-lead">
+      投稿で紹介された12のプラクティスは、目標投入からクラウド実行、自己検証、自動レビュー・最適化、週次保守までがつながる循環フローを構成している。ノードをクリックするか、操作ボタンで各段階を確認できる。
+    </p>
+
+    <div class="diagram-panel">
+      <div class="diagram-toolbar">
+        <div class="diagram-controls">
+          <button type="button" class="btn" id="btn-prev">← 戻る</button>
+          <button type="button" class="btn btn-primary" id="btn-play" aria-pressed="false">▶ 自動再生</button>
+          <button type="button" class="btn" id="btn-next">次へ →</button>
+        </div>
+        <div class="step-indicator" id="step-indicator">STEP 1 / 5</div>
+      </div>
+
+      <div class="svg-scroll-wrap">
+        <svg class="workflow-svg" viewBox="0 0 880 330" role="img" aria-label="Claude Code 自律開発サイクルの5ステップ図解">
+          <defs>
+            <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#C9C0B3"></path>
+            </marker>
+            <marker id="arrow-active" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#C85A32"></path>
+            </marker>
+          </defs>
+
+          <!-- Connecting Paths -->
+          <path id="edge-0" class="flow-edge" d="M 260 76 L 319 76" marker-end="url(#arrow-muted)"></path>
+          <path id="edge-1" class="flow-edge" d="M 555 76 L 614 76" marker-end="url(#arrow-muted)"></path>
+          <path id="edge-2" class="flow-edge" d="M 735 120 L 735 164 Q 735 170 729 170 L 616 170 Q 610 170 610 176 L 610 212" marker-end="url(#arrow-muted)"></path>
+          <path id="edge-3" class="flow-edge" d="M 485 262 L 401 262" marker-end="url(#arrow-muted)"></path>
+          <path id="edge-4" class="flow-edge" d="M 270 218 L 270 176 Q 270 170 264 170 L 151 170 Q 145 170 145 164 L 145 126" marker-end="url(#arrow-muted)"></path>
+
+          <!-- Center Cycle Label -->
+          <rect x="356" y="153" width="168" height="32" rx="16" fill="#F3EDE2" stroke="#D6CFC2" stroke-width="1.2"></rect>
+          <text x="440" y="174" text-anchor="middle" fill="#57534E" font-size="12.5" font-weight="700" font-family="Noto Sans JP, BIZ UDPGothic, Hiragino Kaku Gothic ProN, Yu Gothic Medium, sans-serif">継続的な自律開発ループ</text>
+
+          <!-- Node 1 -->
+          <g class="svg-node" data-step="0" tabindex="0" role="button" aria-label="ステップ1：高水準の目標を投入">
+            <rect class="node-box" x="30" y="32" width="230" height="88" rx="10"></rect>
+            <rect class="node-badge" x="44" y="44" width="60" height="22" rx="11"></rect>
+            <text class="node-badge-text" x="74" y="59" text-anchor="middle">STEP 1</text>
+            <text class="node-title" x="145" y="86" text-anchor="middle">高水準の目標を投入</text>
+            <text class="node-sub" x="145" y="106" text-anchor="middle">Projects / Tag / 大きなタスク</text>
+          </g>
+
+          <!-- Node 2 -->
+          <g class="svg-node" data-step="1" tabindex="0" role="button" aria-label="ステップ2：クラウド実行とコンテキスト接続">
+            <rect class="node-box" x="325" y="32" width="230" height="88" rx="10"></rect>
+            <rect class="node-badge" x="339" y="44" width="60" height="22" rx="11"></rect>
+            <text class="node-badge-text" x="369" y="59" text-anchor="middle">STEP 2</text>
+            <text class="node-title" x="440" y="86" text-anchor="middle">クラウド実行とコンテキスト</text>
+            <text class="node-sub" x="440" y="106" text-anchor="middle">Cloud / MCP / 原則・脅威モデル</text>
+          </g>
+
+          <!-- Node 3 -->
+          <g class="svg-node" data-step="2" tabindex="0" role="button" aria-label="ステップ3：自動承認とE2E自己検証">
+            <rect class="node-box" x="620" y="32" width="230" height="88" rx="10"></rect>
+            <rect class="node-badge" x="634" y="44" width="60" height="22" rx="11"></rect>
+            <text class="node-badge-text" x="664" y="59" text-anchor="middle">STEP 3</text>
+            <text class="node-title" x="735" y="86" text-anchor="middle">自動承認とE2E自己検証</text>
+            <text class="node-sub" x="735" y="106" text-anchor="middle">Auto Mode / verifyスキル</text>
+          </g>
+
+          <!-- Node 4 -->
+          <g class="svg-node" data-step="3" tabindex="0" role="button" aria-label="ステップ4：レビュー・最適化・可視化">
+            <rect class="node-box" x="485" y="218" width="250" height="88" rx="10"></rect>
+            <rect class="node-badge" x="499" y="230" width="60" height="22" rx="11"></rect>
+            <text class="node-badge-text" x="529" y="245" text-anchor="middle">STEP 4</text>
+            <text class="node-title" x="610" y="272" text-anchor="middle">レビュー・最適化・可視化</text>
+            <text class="node-sub" x="610" y="292" text-anchor="middle">CI自動承認 / 性能改善 / Artifact</text>
+          </g>
+
+          <!-- Node 5 -->
+          <g class="svg-node" data-step="4" tabindex="0" role="button" aria-label="ステップ5：週次保守の自動実行">
+            <rect class="node-box" x="145" y="218" width="250" height="88" rx="10"></rect>
+            <rect class="node-badge" x="159" y="230" width="60" height="22" rx="11"></rect>
+            <text class="node-badge-text" x="189" y="245" text-anchor="middle">STEP 5</text>
+            <text class="node-title" x="270" y="272" text-anchor="middle">週次保守の自動実行</text>
+            <text class="node-sub" x="270" y="292" text-anchor="middle">Routines（保守・Flaky修正）</text>
+          </g>
+        </svg>
+      </div>
+
+      <div class="step-detail-card" id="step-detail-card" aria-live="polite">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: 12 Practices -->
+  <section id="twelve-practices">
+    <div class="section-head">
+      <span class="section-num">03</span>
+      <h2>12の実践ノウハウ詳解</h2>
+    </div>
+    <p class="section-lead">
+      全12項目を4つの領域に分類した。上部のタブから関心のある領域だけに絞り込める。
+    </p>
+
+    <div class="filter-bar" role="tablist" aria-label="プラクティスのカテゴリ絞り込み">
+      <button type="button" class="filter-btn active" data-filter="all" role="tab" aria-selected="true">すべて (12)</button>
+      <button type="button" class="filter-btn" data-filter="infra" role="tab" aria-selected="false">実行基盤 (#1〜#3)</button>
+      <button type="button" class="filter-btn" data-filter="autonomy" role="tab" aria-selected="false">自律検証とコンテキスト (#4, #5, #7, #8)</button>
+      <button type="button" class="filter-btn" data-filter="quality" role="tab" aria-selected="false">レビュー・最適化・可視化 (#9〜#11)</button>
+      <button type="button" class="filter-btn" data-filter="mindset" role="tab" aria-selected="false">プロンプトとタスク規模 (#6, #12)</button>
+    </div>
+
+    <div class="tips-grid" id="tips-grid">
+
+      <!-- Tip 1 -->
+      <article class="tip-card" data-category="infra">
+        <div class="tip-top">
+          <span class="tip-num-badge">TIP #1</span>
+          <span class="tip-cat-badge">実行基盤</span>
+        </div>
+        <h3>作業の95%は Projects、5%は Slack の Tag を使う</h3>
+        <p>
+          複数ターミナルタブで同一リポジトリを巡回すると集中が分断され、タブの切り替えに時間を取られやすい。現在はClaude DesktopのCodeタブにある <strong>Projects</strong> で複数の大きなタスク（例：「ローカルのegress proxyを構築する」）を並行して進め、サブエージェント統括をClaudeに任せて判断が必要なときだけ応答している。
+        </p>
+        <div class="tip-note">
+          添付画面の実例では、<code class="inline-code">CC Sandboxing</code> プロジェクト上で Opus 5.6 が <strong>58件のサブタスク</strong> を管理し、確認が必要な項目を <code class="inline-code">Waiting on you</code> として表示していた。CLIを好む同僚も多く、全員に当てはまる唯一のやり方はない。
+        </div>
+      </article>
+
+      <!-- Tip 2 -->
+      <article class="tip-card" data-category="infra">
+        <div class="tip-top">
+          <span class="tip-num-badge">TIP #2</span>
+          <span class="tip-cat-badge">実行基盤</span>
+        </div>
+        <h3>ローカル限定タスク以外はすべてクラウドで実行する</h3>
+        <p>
+          ローカル実行には、ノートPCを開き続ける必要があること、複数のチェックアウトや古い <code class="inline-code">git worktree</code> の整理が必要なこと、並列実行した <code class="inline-code">tsc</code> でPCがクラッシュすることなどの負担がある。約6ヶ月前に全面的にクラウド実行へ移行してからは、数時間から数週間にわたり無人稼働できるようになった。
+        </p>
+        <div class="tip-note">
+          使い分け：遅いWi-Fiの調査やHDDの整理といったローカル環境固有の作業のみ <code class="inline-code">Local</code> を使い、それ以外は <code class="inline-code">Runs on: Cloud</code> で実行する。
+        </div>
+      </article>
+
+      <!-- Tip 3 -->
+      <article class="tip-card" data-category="infra">
+        <div class="tip-top">
+          <span class="tip-num-badge">TIP #3</span>
+          <span class="tip-cat-badge">実行基盤</span>
+        </div>
+        <h3>すべての作業で Auto Mode を使う</h3>
+        <p>
+          コマンド実行のたびに手動で許可を押し続ける手間を省くため、第2のClaudeがツール呼び出しの可否を自動判定する <strong>Auto Mode</strong> を全面的に使っている。無料で、Pro・Max・Ultra・Teamの全プランに標準で含まれる。
+        </p>
+        <div class="tip-note">
+          本来許可したい操作がブロックされたときは、<code class="inline-code">/permissions</code> を実行して「今回のみ許可」または「今後常に許可」を設定できるため、運用を重ねるほど誤ブロックが減る。
+        </div>
+      </article>
+
+      <!-- Tip 7 -->
+      <article class="tip-card" data-category="autonomy">
+        <div class="tip-top">
+          <span class="tip-num-badge">TIP #7</span>
+          <span class="tip-cat-badge">自律検証とコンテキスト</span>
+        </div>
+        <h3>普段使う業務ツールと MCP をClaudeへ接続する</h3>
+        <p>
+          Claudeが誤った判断をしたり全体像を捉えきれなかったりする原因は、多くの場合コンテキスト不足にある。問題が起きたときは<strong>「より良い判断をするために何の情報が必要だったか」</strong>を確認し、開発者が普段使うツールをMCP経由で接続する。
+        </p>
+        <div class="tip-note">
+          全セッションで接続しているMCPの例：<strong>GitHub / Datadog / Slack / BigQuery / Google Docs</strong> など。開発者が参照している情報へClaudeからも直接アクセスできるようにする。
+        </div>
+      </article>
+
+      <!-- Tip 4 (wide with actual SKILL.md) -->
+      <article class="tip-card wide" data-category="autonomy">
+        <div class="tip-top">
+          <span class="tip-num-badge">TIP #4</span>
+          <span class="tip-cat-badge">自律検証とコンテキスト</span>
+        </div>
+        <h3>Claude自身が成果物を検証できる手段を用意する（1年前から変わらず有効）</h3>
+        <p>
+          Claude Desktop内蔵のiOSシミュレータ、Webサイトを操作できるClaude Chrome拡張、対象サービスを起動するDockerコンテナなど、<strong>自分の変更をエンドツーエンドでテストできる環境</strong>を用意すると、バグ検出・エッジケース確認・表示崩れ修正の精度が大きく向上する。最も確実な方法は、リポジトリ内の適切な <code class="inline-code">.claude/skills/</code> フォルダに <code class="inline-code">verify</code> スキルを置くこと（複数配置やネストも可能）。
+        </p>
+        <details class="accordion">
+          <summary><span>投稿添付の実物コード：<code class="inline-code">.claude/skills/verify/SKILL.md</code>（ドキュメントやテストのみの変更は対象外）</span></summary>
+          <div class="accordion-body">
+            <div class="code-header">
+              <span>apps/cli 向けの verify スキル定義</span>
+              <button type="button" class="copy-btn" data-copy-target="verify-skill-code">コピー</button>
+            </div>
+            <pre class="code-block" id="verify-skill-code">---
+name: verify
+description: "Check a change to the Claude Code CLI by running the built CLI and trying to break it. Use before shipping any change to what the CLI does, but not for docs or tests alone."
+user-invocable: true
+---
+
+Run everything from apps/cli.
+
+1. Build: bun run build
+2. Use a workflow to find edge cases. Run the CLI and try to break your changes: odd or huge input, Escape halfway, the same thing twice, `--resume`, `-p`, the flag off
+3. Say what you ran and what it showed. If it didn't build or start, give the error.</pre>
+          </div>
+        </details>
+      </article>
+
+      <!-- Tip 5 -->
+      <article class="tip-card" data-category="autonomy">
+        <div class="tip-top">
+          <span class="tip-num-badge">TIP #5</span>
+          <span class="tip-cat-badge">自律検証とコンテキスト</span>
+        </div>
+        <h3>Routines（スケジュール実行）を積極的に使う</h3>
+        <p>
+          開発者が都度確認しなくても、スケジュール通りに作業を実行する機能。厳密なプロンプトを作り込む必要はなく、ClaudeやTagに依頼すれば意図した内容で設定できる。
+        </p>
+        <ul class="compact-list">
+          <li>デッドコードの削除 / リリース済み実験フラグのインライン化</li>
+          <li>クラッシュ検出のためのアプリFuzzing / <span class="term" tabindex="0" data-term="Flaky Tests" data-def="コード変更がないのに実行ごとに成功・失敗が不安定に変わるテスト。">Flaky Tests</span> の修正</li>
+          <li>CI時間の最適化 / バンドルサイズの削減 / ドキュメントの更新</li>
+        </ul>
+      </article>
+
+      <!-- Tip 9 -->
+      <article class="tip-card" data-category="quality">
+        <div class="tip-top">
+          <span class="tip-num-badge">TIP #9</span>
+          <span class="tip-cat-badge">レビュー・最適化・可視化</span>
+        </div>
+        <h3>コードレビュー・Stewarding・PR承認を自動化する</h3>
+        <p>
+          Anthropic社内では、コードレビュー、<strong>Stewarding</strong>（PRをマージ可能にするためのテスト・ビルド修正やレビュー指摘への対応）、PR承認の大半をClaudeが担っている。開発者の負担が減るだけでなく、人間より網羅的に確認できるため信頼性と品質も向上した。
+        </p>
+        <div class="tip-note">
+          セッション内では <code class="inline-code">/code-review medium</code> のようにエフォートレベルを指定して実行できる（低コスト・高速に済ませたい場合は <code class="inline-code">low</code>）。著者自身はすべてCI上で実行しているが、Codeセッション内で実行する人もいる。
+        </div>
+      </article>
+
+      <!-- Tip 8 (wide) -->
+      <article class="tip-card wide" data-category="autonomy">
+        <div class="tip-top">
+          <span class="tip-num-badge">TIP #8</span>
+          <span class="tip-cat-badge">自律検証とコンテキスト</span>
+        </div>
+        <h3>製品原則・設計原則・脅威モデルをリポジトリ内に文書化する</h3>
+        <p>
+          チームメンバーとClaudeの間で開発方針を共有し、一般的な推測ではなくチームの方針に沿って動作させるため、以下の原則文書をリポジトリへ配置する試みを始めている。
+        </p>
+        <div class="docs-triad">
+          <div class="doc-pill">
+            <code>docs/PRODUCT.md</code>
+            <span>製品の判断基準・優先順位・仕様方針を記した文書</span>
+          </div>
+          <div class="doc-pill">
+            <code>docs/DESIGN.md</code>
+            <span>UIや設計スタイルの一貫性を保つための規約</span>
+          </div>
+          <div class="doc-pill">
+            <code>docs/SECURITY.md</code>
+            <span>セキュリティ上の前提と保護対象を明文化した脅威モデル</span>
+          </div>
+        </div>
+        <div class="tip-note">
+          <strong>脅威モデルを明文化する理由：</strong>記載がないとClaudeが最悪のケースを想定して過度に保守的な判断をする場合がある。セキュリティ上重視する点を明確にすると、より適切な判断を下す傾向がある。
+        </div>
+      </article>
+
+      <!-- Tip 10 -->
+      <article class="tip-card" data-category="quality">
+        <div class="tip-top">
+          <span class="tip-num-badge">TIP #10</span>
+          <span class="tip-cat-badge">レビュー・最適化・可視化</span>
+        </div>
+        <h3>各種パフォーマンスの最適化をClaudeに任せる</h3>
+        <p>
+          Opus 4.8以降、Claudeは最適化タスクで高い成果を出している。CI時間の短縮、バンドルサイズ削減、製品パフォーマンス改善などに幅広く使える。プロファイリングとエンドツーエンド検証を反復させるため、<strong>Tip #4（検証手段の提供）との組み合わせが特に重要</strong>になる。
+        </p>
+        <div class="tip-note">
+          プロンプト例：<br>
+          • 「CI時間の90パーセンタイルを <strong>5分未満</strong> に最適化し、毎週チューニングを続けて」<br>
+          • 「青いボタンをクリックしたときのページ読み込みを <strong>500ms未満</strong> にして。達成するまでテストと改善を繰り返して」
+        </div>
+      </article>
+
+      <!-- Tip 11 -->
+      <article class="tip-card" data-category="quality">
+        <div class="tip-top">
+          <span class="tip-num-badge">TIP #11</span>
+          <span class="tip-cat-badge">レビュー・最適化・可視化</span>
+        </div>
+        <h3>解説動画やインタラクティブなArtifactを生成させる</h3>
+        <p>
+          新しいコードベースを把握するときや複雑なシステムを実装させたときに、全体像を掴む目的でインタラクティブなArtifactや解説動画を生成させる。ホワイトボードの前で同僚とペア作業をする感覚に近く、トレードオフや設計判断、主要コンポーネントについて追加質問もできる。
+        </p>
+        <div class="tip-note">
+          生成したArtifactはコードレビューに添付したり、技術設計の議論のために同僚へ共有したりしている（投稿ではOSS <code class="inline-code">json-schema-to-typescript</code> の16秒解説動画を例示）。
+        </div>
+      </article>
+
+      <!-- Tip 6 (wide: Bad vs Good Prompt) -->
+      <article class="tip-card wide" data-category="mindset">
+        <div class="tip-top">
+          <span class="tip-num-badge">TIP #6</span>
+          <span class="tip-cat-badge">プロンプトとタスク規模</span>
+        </div>
+        <h3>求める結果は伝えるが、手順を細かく指定しすぎない</h3>
+        <p>
+          旧モデルではステップごとの細かい指示と進捗監視が必要だったが、現在のモデルでは<strong>同僚に仕事を頼むように高水準な目標と条件だけを伝える</strong>方が適している。
+        </p>
+        <div class="prompt-compare">
+          <div class="prompt-box bad">
+            <span class="prompt-box-label">✗ BAD PROMPT（手順を細かく指定しすぎた例）</span>
+            <p class="prompt-quote">"audit every unit test in tests/unit/ and run them 5 times to find flaky tests. record results in results.txt. then start a new agent to check each result. then give me the list so I can confirm and tell you which tests to fix."</p>
+            <p class="prompt-ja">tests/unit/ の各ユニットテストを5回実行して results.txt に記録し、別エージェントで結果を確認して一覧を出し、承認後に修正対象を指示する…</p>
+          </div>
+          <div class="prompt-box good">
+            <span class="prompt-box-label">✓ GOOD PROMPT（目標と条件を端的に伝えた例）</span>
+            <p class="prompt-quote">"fix the root causes for all our flakies. use the data from ci to find flakes. be exhaustive. do it weekly."</p>
+            <p class="prompt-ja">すべてのFlakyテストの根本原因を修正して。CIデータから不安定なテストを特定し、網羅的に対応すること。これを毎週実行して。</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Tip 12 (wide: Scale-up) -->
+      <article class="tip-card wide" data-category="mindset">
+        <div class="tip-top">
+          <span class="tip-num-badge">TIP #12</span>
+          <span class="tip-cat-badge">プロンプトとタスク規模</span>
+        </div>
+        <h3>難しすぎると感じるタスクをあえて依頼する</h3>
+        <p>
+          多くの人が陥りやすい誤りとして、LLMを使い始めた当時のモデル性能を前提にした頼み方を続けてしまう点が挙げられる。モデルは数ヶ月ごとに性能が上がっており、Opus 5.6 に任せられる仕事は Opus 4 時代の小さなタスクとは大きく異なる。<strong>現時点で対応できなくても、1〜2ヶ月後に再試行するとできるようになっている可能性がある。</strong>
+        </p>
+        <div class="scale-list">
+          <div class="scale-item">
+            <span class="scale-from">1つのテストを修正する</span>
+            <span class="scale-to">→ すべてのテストを修正し、壊れない状態を維持させる</span>
+          </div>
+          <div class="scale-item">
+            <span class="scale-from">1つのバグを修正する</span>
+            <span class="scale-to">→ フィードバックキューを監視し、各バグの修正と検証まで任せる</span>
+          </div>
+          <div class="scale-item">
+            <span class="scale-from">システムの一部を実装する</span>
+            <span class="scale-to">→ 全体を設計・実装させ、重要なアーキテクチャ判断のみ開発者へ相談させる</span>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- Section 4: Supplementary & Action Checklist -->
+  <section id="action-section">
+    <div class="section-head">
+      <span class="section-num">04</span>
+      <h2>背景補足 ＆ 実務導入チェックリスト</h2>
+    </div>
+
+    <details class="accordion" style="margin-bottom: 24px;">
+      <summary><span><span class="badge-suppl">背景補足</span>記事内に登場するモデル名・機能名の前提について</span></summary>
+      <div class="accordion-body">
+        <p style="margin:10px 0 0;">
+          本解説は <strong>2026年12月24日</strong> に公開されたBoris Cherny氏の投稿内容に基づいています。記事内で言及されるモデル世代（<code class="inline-code">Opus 4</code> → <code class="inline-code">Opus 4.8</code> → <code class="inline-code">Opus 5.6</code>）や製品機能（デスクトップ版 <code class="inline-code">Projects</code>、Slack上の <code class="inline-code">Tag</code>、クラウド実行、<code class="inline-code">Auto Mode</code>、<code class="inline-code">Routines</code>）は、同時点のClaude Code環境における実運用事例です。なお、「検証スキルの配置」「原則・脅威モデルの明文化」「目標ベースのプロンプト」「定期保守の自動化」といった設計方針は、他のAI開発ツールでも応用できます。
+        </p>
+      </div>
+    </details>
+
+    <div class="checklist-panel">
+      <div class="progress-row">
+        <span>自分の開発環境へ取り入れる実践チェックリスト</span>
+        <span id="checklist-progress-text" style="font-family:var(--font-sans); font-variant-numeric:tabular-nums; color:var(--accent-secondary);">0 / 6 完了</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="checklist-progress-fill"></div>
+      </div>
+
+      <ul class="check-list" id="action-checklist">
+        <li class="check-item">
+          <label>
+            <input type="checkbox">
+            <span>
+              <span class="check-title">1. リポジトリに <code class="inline-code">.claude/skills/verify/SKILL.md</code> を配置する</span>
+              <span class="check-desc">ビルドコマンドとエッジケースの検証手順を明記し、Claude自身が変更をエンドツーエンドでテストできる環境を整える（Tip #4）。</span>
+            </span>
+          </label>
+        </li>
+        <li class="check-item">
+          <label>
+            <input type="checkbox">
+            <span>
+              <span class="check-title">2. <code class="inline-code">docs/PRODUCT.md</code>・<code class="inline-code">DESIGN.md</code>・<code class="inline-code">SECURITY.md</code> を整備する</span>
+              <span class="check-desc">製品・設計原則と脅威モデルを明文化し、過度な保守化や方針のずれを防ぐ（Tip #8）。</span>
+            </span>
+          </label>
+        </li>
+        <li class="check-item">
+          <label>
+            <input type="checkbox">
+            <span>
+              <span class="check-title">3. 普段使う業務ツールを MCP で接続する</span>
+              <span class="check-desc">GitHub・監視ツール・チャット・ドキュメント等を接続し、判断に必要なコンテキスト不足を解消する（Tip #7）。</span>
+            </span>
+          </label>
+        </li>
+        <li class="check-item">
+          <label>
+            <input type="checkbox">
+            <span>
+              <span class="check-title">4. Auto Mode とクラウド実行を有効にする</span>
+              <span class="check-desc">誤ってブロックされた操作は <code class="inline-code">/permissions</code> で許可設定を追加し、手動承認とローカルPCへの依存を減らす（Tip #2, #3）。</span>
+            </span>
+          </label>
+        </li>
+        <li class="check-item">
+          <label>
+            <input type="checkbox">
+            <span>
+              <span class="check-title">5. 週次の保守タスクを1つ Routine（定期実行）化する</span>
+              <span class="check-desc">Flakyテスト修正、デッドコード削除、ドキュメント更新など、定常的な保守作業から自動化を始める（Tip #5）。</span>
+            </span>
+          </label>
+        </li>
+        <li class="check-item">
+          <label>
+            <input type="checkbox">
+            <span>
+              <span class="check-title">6. 次の依頼を「手順指定なし・1段階大きな目標」で試す</span>
+              <span class="check-desc">細かいステップ指定をやめ、数値目標や完了条件だけを伝えて現在のモデルでどこまで対応できるか確かめる（Tip #6, #10, #12）。</span>
+            </span>
+          </label>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="editorial-footer">
+    <span>出典：Boris Cherny (<a href="https://x.com/bcherny/status/2135821781680509089" target="_blank" rel="noopener noreferrer">https://x.com/bcherny/status/2135821781680509089</a>)</span>
+    <span>LearnForge Editorial Theme v2 / 単一HTML完結版</span>
+  </footer>
+
+</div>
+
+<!-- Shared Tooltip Popover -->
+<div class="tooltip-popover" id="tooltip-popover" role="tooltip" aria-hidden="true"></div>
+
+<script>
+(function () {
+  /* ===== 1. Step-by-step SVG Workflow Diagram ===== */
+  const steps = [
+    {
+      badge: "STEP 1 / 5",
+      tips: "Tip #1, #6, #12",
+      title: "高水準の目標を投入（Projects / Tag）",
+      desc: "開発者が Claude Desktop の Projects（95%）または Slack の Tag（5%）へ、手順を細かく指定せず高水準な目標と条件を投入する。Claudeがサブエージェント群を統括して作業を進め、判断が必要なときだけ開発者へ確認を上げる。",
+      meta: "要点：1つのバグ修正にとどめず、フィードバックキュー全体の監視・修正のように、あえて大きな規模で依頼する。"
+    },
+    {
+      badge: "STEP 2 / 5",
+      tips: "Tip #2, #7, #8",
+      title: "クラウド実行とコンテキスト接続（Cloud / MCP / 原則文書）",
+      desc: "ローカル限定タスク以外はクラウド上で稼働させ、数時間から数週間の連続実行を行う。GitHub・Datadog・Slack・BigQuery・Google Docs などの MCP と、リポジトリ内の PRODUCT.md / DESIGN.md / SECURITY.md を参照することで判断精度を高める。",
+      meta: "要点：誤判断の多くはコンテキスト不足が原因。脅威モデルを明記しておくと、過度な保守化を抑えやすい。"
+    },
+    {
+      badge: "STEP 3 / 5",
+      tips: "Tip #3, #4",
+      title: "自動承認とE2E自己検証（Auto Mode / verifyスキル）",
+      desc: "第2のClaudeがコマンド実行の可否を判定する Auto Mode により手動承認の手間を省く。さらに .claude/skills/verify/SKILL.md や iOSシミュレータ・Chrome拡張・Docker を用いて、Claude自身が変更を検証・修正する。",
+      meta: "要点：本来許可したい操作がブロックされたときは /permissions で許可設定を追加できる。"
+    },
+    {
+      badge: "STEP 4 / 5",
+      tips: "Tip #9, #10, #11",
+      title: "自動レビュー・最適化・可視化（CI / 最適化 / Artifact）",
+      desc: "CI上のClaudeがコードレビュー、Stewarding（テスト修正・指摘対応）、PR承認を担う。検証環境と組み合わせて CI時間（5分未満）やページ読み込み（500ms未満）を反復最適化し、複雑な構造は解説動画やインタラクティブなArtifactで把握する。",
+      meta: "要点：人間より網羅的なレビューにより、負担軽減に加えて信頼性と品質も向上する。"
+    },
+    {
+      badge: "STEP 5 / 5",
+      tips: "Tip #5",
+      title: "週次保守の自動実行（Routines）",
+      desc: "デッドコード削除、アプリFuzzing、リリース済み実験フラグのインライン化、Flakyテストの根本修正、バンドルサイズ削減、ドキュメント更新を Routines で毎週スケジュール実行し、コードベースの健全性を維持する。",
+      meta: "要点：厳密なプロンプトを作り込む必要はなく、ClaudeやTagに依頼すれば定期タスクとして設定できる。"
+    }
+  ];
+
+  let currentStep = 0;
+  let timerId = null;
+
+  const nodes = Array.from(document.querySelectorAll(".svg-node"));
+  const edges = Array.from(document.querySelectorAll(".flow-edge"));
+  const detailCard = document.getElementById("step-detail-card");
+  const indicator = document.getElementById("step-indicator");
+  const btnPrev = document.getElementById("btn-prev");
+  const btnNext = document.getElementById("btn-next");
+  const btnPlay = document.getElementById("btn-play");
+
+  function renderStep(index) {
+    currentStep = (index + steps.length) % steps.length;
+    const s = steps[currentStep];
+
+    nodes.forEach((node, i) => {
+      node.classList.toggle("active", i === currentStep);
+    });
+
+    edges.forEach((edge, i) => {
+      const isActive = i === currentStep;
+      edge.classList.toggle("active", isActive);
+      edge.setAttribute("marker-end", isActive ? "url(#arrow-active)" : "url(#arrow-muted)");
+    });
+
+    indicator.textContent = s.badge;
+    detailCard.innerHTML =
+      '<div class="step-detail-head">' +
+        '<span class="step-tag">' + s.badge + '</span>' +
+        '<strong style="font-size:15.5px;">' + s.title + '</strong>' +
+        '<span class="step-tips-ref">' + s.tips + '</span>' +
+      '</div>' +
+      '<p>' + s.desc + '</p>' +
+      '<div class="step-detail-meta">' + s.meta + '</div>';
+  }
+
+  function stopAutoPlay() {
+    if (timerId !== null) {
+      clearInterval(timerId);
+      timerId = null;
+    }
+    btnPlay.textContent = "▶ 自動再生";
+    btnPlay.setAttribute("aria-pressed", "false");
+  }
+
+  function toggleAutoPlay() {
+    if (timerId !== null) {
+      stopAutoPlay();
+    } else {
+      btnPlay.textContent = "❚❚ 停止";
+      btnPlay.setAttribute("aria-pressed", "true");
+      timerId = setInterval(function () {
+        renderStep(currentStep + 1);
+      }, 3200);
+    }
+  }
+
+  btnPrev.addEventListener("click", function () {
+    stopAutoPlay();
+    renderStep(currentStep - 1);
+  });
+
+  btnNext.addEventListener("click", function () {
+    stopAutoPlay();
+    renderStep(currentStep + 1);
+  });
+
+  btnPlay.addEventListener("click", toggleAutoPlay);
+
+  nodes.forEach(function (node) {
+    const idx = Number(node.getAttribute("data-step"));
+    node.addEventListener("click", function () {
+      stopAutoPlay();
+      renderStep(idx);
+    });
+    node.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        stopAutoPlay();
+        renderStep(idx);
+      }
+    });
+  });
+
+  renderStep(0);
+
+  /* ===== 2. Category Filter for 12 Practices ===== */
+  const filterBtns = Array.from(document.querySelectorAll(".filter-btn"));
+  const tipCards = Array.from(document.querySelectorAll(".tip-card"));
+
+  filterBtns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      const cat = btn.getAttribute("data-filter");
+      filterBtns.forEach(function (b) {
+        const active = b === btn;
+        b.classList.toggle("active", active);
+        b.setAttribute("aria-selected", active ? "true" : "false");
+      });
+      tipCards.forEach(function (card) {
+        const match = cat === "all" || card.getAttribute("data-category") === cat;
+        card.classList.toggle("hidden", !match);
+      });
+    });
+  });
+
+  /* ===== 3. Copy Code Button ===== */
+  document.querySelectorAll(".copy-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      const targetId = btn.getAttribute("data-copy-target");
+      const codeEl = document.getElementById(targetId);
+      if (!codeEl) return;
+      const text = codeEl.textContent || "";
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () {
+          const orig = btn.textContent;
+          btn.textContent = "コピー完了";
+          setTimeout(function () { btn.textContent = orig; }, 1600);
+        });
+      }
+    });
+  });
+
+  /* ===== 4. Action Checklist Progress ===== */
+  const checklistItems = Array.from(document.querySelectorAll("#action-checklist .check-item"));
+  const progressText = document.getElementById("checklist-progress-text");
+  const progressFill = document.getElementById("checklist-progress-fill");
+
+  function updateChecklist() {
+    let doneCount = 0;
+    checklistItems.forEach(function (item) {
+      const cb = item.querySelector('input[type="checkbox"]');
+      const checked = cb && cb.checked;
+      item.classList.toggle("done", checked);
+      if (checked) doneCount += 1;
+    });
+    const pct = Math.round((doneCount / checklistItems.length) * 100);
+    progressText.textContent = doneCount + " / " + checklistItems.length + " 完了";
+    progressFill.style.width = pct + "%";
+  }
+
+  checklistItems.forEach(function (item) {
+    const cb = item.querySelector('input[type="checkbox"]');
+    if (cb) cb.addEventListener("change", updateChecklist);
+  });
+
+  /* ===== 5. Accessible Glossary Tooltips ===== */
+  const popover = document.getElementById("tooltip-popover");
+  const terms = Array.from(document.querySelectorAll(".term"));
+
+  function showTooltip(el) {
+    const termName = el.getAttribute("data-term") || "";
+    const def = el.getAttribute("data-def") || "";
+    popover.innerHTML = '<span class="tt-head">' + termName + '</span>' + def;
+    popover.setAttribute("aria-hidden", "false");
+    popover.classList.add("visible");
+
+    const rect = el.getBoundingClientRect();
+    const popRect = popover.getBoundingClientRect();
+    const margin = 10;
+
+    let left = rect.left + rect.width / 2 - popRect.width / 2;
+    if (left < margin) left = margin;
+    if (left + popRect.width > window.innerWidth - margin) {
+      left = window.innerWidth - popRect.width - margin;
+    }
+
+    let top = rect.top - popRect.height - 8;
+    if (top < margin) {
+      top = rect.bottom + 8;
+    }
+
+    popover.style.left = Math.round(left) + "px";
+    popover.style.top = Math.round(top) + "px";
+  }
+
+  function hideTooltip() {
+    popover.classList.remove("visible");
+    popover.setAttribute("aria-hidden", "true");
+  }
+
+  terms.forEach(function (el) {
+    el.addEventListener("mouseenter", function () { showTooltip(el); });
+    el.addEventListener("mouseleave", hideTooltip);
+    el.addEventListener("focus", function () { showTooltip(el); });
+    el.addEventListener("blur", hideTooltip);
+  });
+
+  window.addEventListener("scroll", hideTooltip, { passive: true });
+})();
+</script>
+</body>
+</html>

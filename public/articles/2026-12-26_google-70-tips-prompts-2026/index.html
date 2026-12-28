@@ -1,0 +1,1827 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Google公式：2026年 最も役立つAI活用ヒント＆プロンプト70選 — インタラクティブ解説図鑑</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      /* explorable theme tokens */
+      --bg-page: #FFFFFF;
+      --bg-surface: #F7F7F8;
+      --bg-surface-hover: #F0F0F3;
+      --border: #E4E4E7;
+      --border-strong: #D4D4D8;
+      --text-main: #18181B;
+      --text-sub: #52525B;
+      --text-muted: #71717A;
+      --accent: #4F46E5;
+      --accent-hover: #4338CA;
+      --accent-soft: #EEF2FF;
+      --accent-border: #C7D2FE;
+      --success: #10B981;
+      --success-soft: #ECFDF5;
+      --warning: #F59E0B;
+      --warning-soft: #FFFBEB;
+
+      --font-sans: "Noto Sans JP", "BIZ UDPGothic", "Hiragino Kaku Gothic ProN", "Yu Gothic Medium", "Meiryo", system-ui, sans-serif;
+      --font-mono: "JetBrains Mono", "Cascadia Mono", Consolas, "BIZ UDGothic", ui-monospace, monospace;
+
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --shadow-sm: 0 1px 2px rgba(24, 24, 27, 0.05);
+      --shadow-md: 0 6px 20px rgba(24, 24, 27, 0.07);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg-page);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.85;
+      text-autospace: normal;
+      line-break: strict;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Typography helpers */
+    h1, h2, h3, .lead {
+      word-break: auto-phrase;
+      overflow-wrap: break-word;
+      font-feature-settings: "palt" 1;
+      line-height: 1.38;
+      letter-spacing: -0.01em;
+    }
+
+    .keep-phrase {
+      display: inline-block;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+    }
+
+    /* Top Nav */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 56px;
+      padding: 8px 0;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--text-main);
+    }
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .nav-links a {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-sub);
+      padding: 6px 10px;
+      border-radius: 999px;
+      transition: background 0.15s, color 0.15s;
+    }
+    .nav-links a:hover {
+      background: var(--bg-surface);
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 48px 0 36px;
+      border-bottom: 1px solid var(--border);
+    }
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
+    }
+    .badge-neutral {
+      background: var(--bg-surface);
+      color: var(--text-sub);
+      border: 1px solid var(--border);
+    }
+    .hero h1 {
+      margin: 0 0 16px;
+      font-size: clamp(26px, 4vw, 38px);
+      font-weight: 700;
+      color: var(--text-main);
+    }
+    .hero .lead {
+      margin: 0 0 24px;
+      font-size: 16px;
+      color: var(--text-sub);
+      max-width: 78ch;
+    }
+
+    /* TL;DR Box */
+    .tldr-card {
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      border-radius: var(--radius-lg);
+      padding: 22px 24px;
+      margin-bottom: 28px;
+    }
+    .tldr-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.04em;
+      margin-bottom: 10px;
+    }
+    .tldr-list {
+      margin: 0;
+      padding-left: 20px;
+      color: var(--text-main);
+      font-size: 15px;
+    }
+    .tldr-list li + li {
+      margin-top: 8px;
+    }
+
+    /* Key Metrics Grid */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+    }
+    .metric-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+    .metric-value {
+      font-family: var(--font-mono);
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--accent);
+      line-height: 1.2;
+      margin-bottom: 4px;
+    }
+    .metric-label {
+      font-size: 12.5px;
+      color: var(--text-sub);
+      line-height: 1.45;
+    }
+
+    /* Section Styling */
+    section.block {
+      padding: 48px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    section.block:last-of-type {
+      border-bottom: none;
+    }
+    .section-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .section-title {
+      margin: 0 0 10px;
+      font-size: clamp(21px, 3vw, 27px);
+      font-weight: 700;
+    }
+    .section-desc {
+      margin: 0 0 24px;
+      color: var(--text-sub);
+      font-size: 15px;
+    }
+
+    /* Interactive Stepper & SVG */
+    .diagram-shell {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+    }
+    .diagram-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .step-indicator {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-sub);
+    }
+    .step-indicator strong {
+      font-family: var(--font-mono);
+      color: var(--accent);
+    }
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      background: #FFFFFF;
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+    .btn:hover {
+      background: var(--bg-surface-hover);
+      border-color: var(--accent);
+    }
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .scroll-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border-radius: var(--radius-md);
+    }
+
+    .arch-svg {
+      display: block;
+      width: 100%;
+      min-width: 760px;
+      height: auto;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+    }
+    .svg-node {
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+    .svg-node .node-box {
+      fill: #FFFFFF;
+      stroke: #D4D4D8;
+      stroke-width: 1.5;
+      transition: fill 0.25s, stroke 0.25s, stroke-width 0.25s;
+    }
+    .svg-node .node-pill {
+      fill: #F4F4F5;
+      transition: fill 0.25s;
+    }
+    .svg-node .node-pill-text {
+      fill: #52525B;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .svg-node .node-title {
+      fill: #18181B;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .svg-node .node-sub {
+      fill: #52525B;
+      font-family: var(--font-sans);
+      font-size: 12px;
+    }
+    .svg-node.is-active .node-box {
+      fill: #EEF2FF;
+      stroke: #4F46E5;
+      stroke-width: 2.5;
+    }
+    .svg-node.is-active .node-pill {
+      fill: #4F46E5;
+    }
+    .svg-node.is-active .node-pill-text {
+      fill: #FFFFFF;
+    }
+
+    .flow-line {
+      fill: none;
+      stroke: #CBD5E1;
+      stroke-width: 2;
+      stroke-dasharray: 6 6;
+    }
+    .flow-line.is-active {
+      stroke: #4F46E5;
+      stroke-width: 2.5;
+      animation: dashFlow 1.2s linear infinite;
+    }
+    @keyframes dashFlow {
+      from { stroke-dashoffset: 24; }
+      to { stroke-dashoffset: 0; }
+    }
+
+    .step-detail {
+      margin-top: 16px;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+    }
+    .step-detail-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .step-detail-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+    }
+    .step-detail-body {
+      margin: 0 0 12px;
+      font-size: 14.5px;
+      color: var(--text-sub);
+    }
+    .step-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .step-tag {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+    }
+
+    /* Comparison Table */
+    table.compare-table {
+      width: 100%;
+      min-width: 640px;
+      border-collapse: collapse;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      font-size: 14.5px;
+    }
+    table.compare-table th,
+    table.compare-table td {
+      text-align: left;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    table.compare-table thead th {
+      background: var(--bg-surface);
+      font-weight: 700;
+      color: var(--text-main);
+      font-size: 13.5px;
+    }
+    table.compare-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+    .col-area {
+      font-weight: 700;
+      width: 17%;
+      white-space: nowrap;
+    }
+    .col-before {
+      color: var(--text-sub);
+      width: 36%;
+    }
+    .col-after {
+      color: var(--text-main);
+      background: #FAFBFF;
+      width: 47%;
+    }
+    .after-strong {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    /* Dev Spotlight 2-col */
+    .spotlight-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
+      margin-top: 24px;
+    }
+    .spotlight-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+    }
+    .spotlight-card h3 {
+      margin: 0 0 10px;
+      font-size: 17px;
+      font-weight: 700;
+    }
+    .spotlight-card p {
+      margin: 0 0 14px;
+      font-size: 14px;
+      color: var(--text-sub);
+    }
+    .bar-row {
+      margin-bottom: 12px;
+    }
+    .bar-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+    .bar-track {
+      height: 10px;
+      background: #E4E4E7;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+    .bar-fill.success {
+      background: var(--success);
+    }
+
+    .mini-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+    }
+    .mini-table th, .mini-table td {
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+    .mini-table thead th {
+      background: #F4F4F5;
+      font-weight: 700;
+    }
+    .mini-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Tooltip */
+    .term {
+      border-bottom: 1.5px dashed var(--accent);
+      color: var(--accent);
+      font-weight: 600;
+      cursor: help;
+      padding: 0 1px;
+      border-radius: 3px;
+      transition: background 0.15s;
+    }
+    .term:hover, .term:focus {
+      background: var(--accent-soft);
+      outline: none;
+    }
+    .tooltip-popover {
+      position: fixed;
+      z-index: 100;
+      max-width: 320px;
+      background: #18181B;
+      color: #FAFAFA;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      line-height: 1.6;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.22);
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.15s ease, transform 0.15s ease;
+    }
+    .tooltip-popover.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .tooltip-title {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: #A5B4FC;
+      margin-bottom: 4px;
+    }
+
+    /* 70 Tips Explorer */
+    .explorer-controls {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      margin-bottom: 20px;
+    }
+    .search-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .search-input {
+      flex: 1 1 240px;
+      padding: 10px 14px;
+      font-family: var(--font-sans);
+      font-size: 14.5px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: #FFFFFF;
+      color: var(--text-main);
+    }
+    .search-input:focus {
+      outline: 2px solid var(--accent-soft);
+      border-color: var(--accent);
+    }
+    .toggle-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-sub);
+      background: #FFFFFF;
+      border: 1px solid var(--border-strong);
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      user-select: none;
+    }
+    .toggle-pill input {
+      accent-color: var(--accent);
+      width: 15px;
+      height: 15px;
+      margin: 0;
+    }
+    .cat-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .cat-tab {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--text-sub);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .cat-tab:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .cat-tab.is-active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+    .result-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+      font-size: 13.5px;
+      color: var(--text-sub);
+    }
+    .result-bar strong {
+      font-family: var(--font-mono);
+      color: var(--text-main);
+    }
+
+    .tips-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 14px;
+    }
+    .tip-card {
+      display: flex;
+      flex-direction: column;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .tip-card:hover {
+      border-color: var(--accent-border);
+      box-shadow: var(--shadow-sm);
+    }
+    .tip-card.is-pick {
+      border-top: 3px solid var(--accent);
+    }
+    .tip-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .tip-num {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .tip-cat-label {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+    .tip-title {
+      margin: 0 0 8px;
+      font-size: 15.5px;
+      font-weight: 700;
+      line-height: 1.45;
+      color: var(--text-main);
+    }
+    .tip-desc {
+      margin: 0 0 12px;
+      font-size: 13.8px;
+      color: var(--text-sub);
+      line-height: 1.72;
+      flex: 1;
+    }
+    .tip-prompt-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: var(--text-main);
+    }
+    .tip-prompt-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+    .copy-btn {
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      background: #FFFFFF;
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .copy-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .copy-btn.copied {
+      background: var(--success-soft);
+      border-color: var(--success);
+      color: #065F46;
+    }
+    .tip-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+    }
+    .tip-tool {
+      font-weight: 600;
+      color: var(--text-sub);
+    }
+    .tip-link {
+      font-weight: 600;
+      color: var(--accent);
+    }
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 36px 20px;
+      background: var(--bg-surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+      color: var(--text-sub);
+    }
+
+    /* Checklist */
+    .checklist-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      margin-bottom: 20px;
+    }
+    .checklist-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .checklist-head h3 {
+      margin: 0;
+      font-size: 17px;
+    }
+    .progress-badge {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #065F46;
+      background: var(--success-soft);
+      border: 1px solid #A7F3D0;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .check-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 10px;
+    }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      cursor: pointer;
+    }
+    .check-item input {
+      margin-top: 4px;
+      width: 17px;
+      height: 17px;
+      accent-color: var(--success);
+      flex-shrink: 0;
+    }
+    .check-item.is-done {
+      background: var(--success-soft);
+      border-color: #A7F3D0;
+    }
+    .check-item.is-done .check-title {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+    .check-title {
+      font-weight: 700;
+      font-size: 14.5px;
+      display: block;
+    }
+    .check-sub {
+      font-size: 13px;
+      color: var(--text-sub);
+    }
+
+    /* Details Accordion */
+    details.acc {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+    details.acc summary {
+      padding: 15px 18px;
+      font-weight: 700;
+      font-size: 15px;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--bg-surface);
+    }
+    details.acc summary::-webkit-details-marker {
+      display: none;
+    }
+    details.acc summary::after {
+      content: "+";
+      font-family: var(--font-mono);
+      font-size: 18px;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+    details.acc[open] summary::after {
+      content: "−";
+    }
+    .acc-body {
+      padding: 18px;
+      font-size: 14.5px;
+      color: var(--text-sub);
+      border-top: 1px solid var(--border);
+    }
+    .note-tag {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--warning-soft);
+      color: #92400E;
+      border: 1px solid #FDE68A;
+      margin-right: 6px;
+    }
+
+    /* Footer */
+    footer.site-footer {
+      padding: 36px 0 56px;
+      border-top: 1px solid var(--border);
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    /* Mobile adjustments */
+    @media (max-width: 640px) {
+      .container {
+        padding: 0 16px;
+      }
+      .hero {
+        padding: 32px 0 28px;
+      }
+      section.block {
+        padding: 34px 0;
+      }
+      .tips-grid {
+        grid-template-columns: 1fr;
+      }
+      .spotlight-grid {
+        grid-template-columns: 1fr;
+      }
+      .nav-links {
+        display: none;
+      }
+    }
+
+    /* Print */
+    @media print {
+      .topbar, .diagram-toolbar, .explorer-controls, .copy-btn, .tooltip-popover {
+        display: none !important;
+      }
+      body {
+        font-size: 12pt;
+        line-height: 1.6;
+      }
+      section.block {
+        padding: 18px 0;
+        break-inside: avoid;
+      }
+      .tip-card {
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>LearnForge インタラクティブ解説</span>
+      </div>
+      <nav class="nav-links" aria-label="ページ内ナビゲーション">
+        <a href="#overview">4層ループ図解</a>
+        <a href="#compare">従来 vs 2026年</a>
+        <a href="#explorer">全70選図鑑</a>
+        <a href="#action">実務アクション</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero & TL;DR -->
+    <div class="hero">
+      <div class="container">
+        <div class="meta-row">
+          <span class="badge">Google公式まとめ</span>
+          <span class="badge badge-neutral">全9カテゴリ・70項目</span>
+          <span>出典: <a href="https://x.com/NewsFromGoogle/status/2135763894199050439" target="_blank" rel="noopener noreferrer">@NewsFromGoogle（X Article）</a></span>
+          <span>公開日: <span class="mono">2026-12-24</span></span>
+        </div>
+
+        <h1>
+          <span class="keep-phrase">Google公式：</span><wbr><span class="keep-phrase">2026年</span><wbr><span class="keep-phrase">最も役立つ</span><wbr><span class="keep-phrase">AI活用ヒント＆</span><wbr><span class="keep-phrase">プロンプト70選</span>
+        </h1>
+
+        <p class="lead">
+          <span class="keep-phrase">原題：70 of our most helpful tips and prompts of 2026。</span><wbr><span class="keep-phrase">最新Geminiモデル、</span><wbr><span class="keep-phrase">AI Mode、</span><wbr><span class="keep-phrase">Workspace、</span><wbr><span class="keep-phrase">Google Antigravity、</span><wbr><span class="keep-phrase">Gemma 4まで、</span><wbr><span class="keep-phrase">2026年のGoogle AIエコシステムを</span><wbr><span class="keep-phrase">実務と暮らしの視点で</span><wbr><span class="keep-phrase">整理・探索できる図鑑です。</span>
+        </p>
+
+        <div class="tldr-card">
+          <div class="tldr-label">30秒サマリー（TL;DR）</div>
+          <ul class="tldr-list">
+            <li><strong>単発チャットから「文脈連動・自律実行」へ：</strong><span class="term" tabindex="0" data-term="Personal Intelligence">Personal Intelligence</span> や Notebooks で個人データ・資料を統合し、<span class="term" tabindex="0" data-term="Auto Browse">Auto Browse</span>・Gemini Agent・Antigravity が複数ステップの作業を裏で進める設計が主軸に。</li>
+            <li><strong>開発者・実務者にとっての最大トピック：</strong><span class="term" tabindex="0" data-term="Model Context Protocol (MCP)">Gemini Docs MCP</span>＋<span class="term" tabindex="0" data-term="Agent Skills">Agent Skills</span> によるコーディング精度大幅向上（正答率 <strong>96.3%</strong>・トークン <strong>63%削減</strong>）、<span class="term" tabindex="0" data-term="File Slicing Controls">File Slicing Controls</span>、Gemma 4のオフライン実行、Chromeのワンクリック Skills。</li>
+            <li><strong>全70項目をインタラクティブに探索可能：</strong>下の図鑑セクションでは、9カテゴリ切替・キーワード検索・プロンプト例コピー・公式一次記事リンクで必要なTipsを即座に引き出せます。</li>
+          </ul>
+        </div>
+
+        <div class="metrics-grid" aria-label="記事内の主要数値">
+          <div class="metric-card">
+            <div class="metric-value">96.3%</div>
+            <div class="metric-label">Docs MCP + Skills 併用時の正答率（トークン63%減）</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-value">63言語</div>
+            <div class="metric-label">Google Meet リアルタイム音声翻訳（Gemini 4 Live）</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-value">3,000</div>
+            <div class="metric-label">Sheets <span class="mono">=AI</span> 1回で自動入力できる最大セル数（出典付）</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-value">3億件</div>
+            <div class="metric-label">Ask Maps が参照する最新スポット情報</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-value">99%+</div>
+            <div class="metric-label">Gemini支援で表示前にブロックした違反広告の割合</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 1: Interactive 4-Step SVG Architecture -->
+    <section id="overview" class="block">
+      <div class="container">
+        <div class="section-eyebrow">STEP 01 / ARCHITECTURE OVERVIEW</div>
+        <h2 class="section-title">70個のTipsを貫く「4ステップの進化ループ」</h2>
+        <p class="section-desc">
+          70個の機能はバラバラに見えるものの、すべて<strong>「文脈接続 → 現実入力 → 自律実行 → 人間承認と安全網」</strong>の4段階につながっています。ノードをクリックするか再生ボタンで流れを確認できます。
+        </p>
+
+        <div class="diagram-shell">
+          <div class="diagram-toolbar">
+            <div class="step-indicator">現在のステップ: <strong id="stepCounter">1 / 4</strong></div>
+            <div class="btn-group">
+              <button type="button" class="btn" id="prevStepBtn">← 戻る</button>
+              <button type="button" class="btn btn-primary" id="autoPlayBtn">▶ 自動再生</button>
+              <button type="button" class="btn" id="nextStepBtn">次へ →</button>
+            </div>
+          </div>
+
+          <div class="scroll-wrap">
+            <svg class="arch-svg" viewBox="0 0 920 265" role="img" aria-label="2026年Google AIエコシステムの4ステップ進化ループ図">
+              <defs>
+                <marker id="arrowGray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#94A3B8"></path>
+                </marker>
+                <marker id="arrowAccent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#4F46E5"></path>
+                </marker>
+              </defs>
+
+              <!-- Connecting Arrows (placed strictly in gaps between nodes) -->
+              <path id="flow-0" class="flow-line is-active" d="M 212 115 L 244 115" marker-end="url(#arrowAccent)"></path>
+              <path id="flow-1" class="flow-line" d="M 438 115 L 470 115" marker-end="url(#arrowGray)"></path>
+              <path id="flow-2" class="flow-line" d="M 664 115 L 696 115" marker-end="url(#arrowGray)"></path>
+              <!-- Feedback return loop along the bottom -->
+              <path id="flow-3" class="flow-line" d="M 795 190 L 795 232 L 118 232 L 118 194" marker-end="url(#arrowGray)"></path>
+              <text x="456" y="222" text-anchor="middle" fill="#71717A" font-size="12" font-family="Noto Sans JP, sans-serif">学習・承認結果を文脈とメモリへフィードバック</text>
+
+              <!-- Node 1 -->
+              <g class="svg-node is-active" data-step="0" tabindex="0" role="button" aria-label="ステップ1 文脈を統合する">
+                <rect class="node-box" x="24" y="42" width="186" height="146" rx="12"></rect>
+                <rect class="node-pill" x="38" y="56" width="66" height="22" rx="11"></rect>
+                <text class="node-pill-text" x="71" y="71" text-anchor="middle">STEP 1</text>
+                <text class="node-title" x="38" y="106">文脈を統合する</text>
+                <text class="node-sub" x="38" y="130">Personal Intelligence</text>
+                <text class="node-sub" x="38" y="149">Gemini Notebooks</text>
+                <text class="node-sub" x="38" y="168">File Slicing / MCP</text>
+              </g>
+
+              <!-- Node 2 -->
+              <g class="svg-node" data-step="1" tabindex="0" role="button" aria-label="ステップ2 現実世界を渡す">
+                <rect class="node-box" x="250" y="42" width="186" height="146" rx="12"></rect>
+                <rect class="node-pill" x="264" y="56" width="66" height="22" rx="11"></rect>
+                <text class="node-pill-text" x="297" y="71" text-anchor="middle">STEP 2</text>
+                <text class="node-title" x="264" y="106">現実世界を渡す</text>
+                <text class="node-sub" x="264" y="130">Gemini Live / 画面共有</text>
+                <text class="node-sub" x="264" y="149">Search Live / Lens</text>
+                <text class="node-sub" x="264" y="168">Eyewear / 音声入力</text>
+              </g>
+
+              <!-- Node 3 -->
+              <g class="svg-node" data-step="2" tabindex="0" role="button" aria-label="ステップ3 自律実行と生成">
+                <rect class="node-box" x="476" y="42" width="186" height="146" rx="12"></rect>
+                <rect class="node-pill" x="490" y="56" width="66" height="22" rx="11"></rect>
+                <text class="node-pill-text" x="523" y="71" text-anchor="middle">STEP 3</text>
+                <text class="node-title" x="490" y="106">自律実行・生成</text>
+                <text class="node-sub" x="490" y="130">Gemini Agent / Auto</text>
+                <text class="node-sub" x="490" y="149">Antigravity /swarm</text>
+                <text class="node-sub" x="490" y="168">Canvas / Nano Banana</text>
+              </g>
+
+              <!-- Node 4 -->
+              <g class="svg-node" data-step="3" tabindex="0" role="button" aria-label="ステップ4 承認と安全網">
+                <rect class="node-box" x="702" y="42" width="194" height="146" rx="12"></rect>
+                <rect class="node-pill" x="716" y="56" width="66" height="22" rx="11"></rect>
+                <text class="node-pill-text" x="749" y="71" text-anchor="middle">STEP 4</text>
+                <text class="node-title" x="716" y="106">人間承認と安全網</text>
+                <text class="node-sub" x="716" y="130">重要操作の事前確認</text>
+                <text class="node-sub" x="716" y="149">セル出典 / SynthID</text>
+                <text class="node-sub" x="716" y="168">Passkey / 詐欺検出</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="step-detail" id="stepDetail" aria-live="polite">
+            <div class="step-detail-head">
+              <span class="badge mono" id="stepDetailBadge">STEP 1</span>
+              <h3 class="step-detail-title" id="stepDetailTitle">文脈を統合する（ゼロから説明しない）</h3>
+            </div>
+            <p class="step-detail-body" id="stepDetailBody">
+              Gmail・Drive・Photos・Wallet をオプトイン連携する Personal Intelligence や、PDF・過去チャットを束ねる Gemini Notebooks により、毎回前提を打ち込む手間を解消。API側では File Slicing Controls や Gemini Docs MCP が「今必要な箇所だけ」を正確に供給します。
+            </p>
+            <div class="step-tags" id="stepDetailTags">
+              <span class="step-tag">#10 Notebooks</span>
+              <span class="step-tag">#11 履歴インポート</span>
+              <span class="step-tag">#31 Docs MCP</span>
+              <span class="step-tag">#32 File Slicing</span>
+              <span class="step-tag">#34 Personal Intelligence</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Comparison & Developer Spotlights -->
+    <section id="compare" class="block">
+      <div class="container">
+        <div class="section-eyebrow">STEP 02 / BEFORE &amp; AFTER</div>
+        <h2 class="section-title">従来ワークフロー vs 2026年Google AI活用</h2>
+        <p class="section-desc">
+          「何が本質的に変わったのか」を、実務・開発・日常の5領域で対比しました。
+        </p>
+
+        <div class="scroll-wrap">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>領域</th>
+                <th>従来のやり方（Before）</th>
+                <th>2026年 Google AIワークフロー（After）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="col-area">コーディング・API開発</td>
+                <td class="col-before">学習カットオフで古いSDKコードが生成され、ドキュメントを見て手修正。長大なPDF丸投げでトークン浪費。</td>
+                <td class="col-after"><span class="after-strong">Gemini Docs MCP＋Agent Skills</span>で正答率96.3%・トークン63%減。<span class="after-strong">File Slicing</span>で必要箇所のみ課金。<span class="after-strong">Antigravity</span>のクラウドVM＆<span class="mono">/swarm</span>で並列実装。</td>
+              </tr>
+              <tr>
+                <td class="col-area">ブラウザ・定型作業</td>
+                <td class="col-before">毎回同じプロンプトをコピペし、複数タブを行き来して比較。予約や定期注文は手動で何画面も操作。</td>
+                <td class="col-after"><span class="after-strong">Chrome Skills</span>（<span class="mono">/</span> や <span class="mono">+</span>）で定番プロンプトを1クリック実行。<span class="after-strong">Auto Browse</span>が複数ステップ操作を代行し重要確定前のみ確認。</td>
+              </tr>
+              <tr>
+                <td class="col-area">ドキュメント・会議</td>
+                <td class="col-before">Markdownは別エディタで管理し変換して共有。長い議事録を読み返し、タスクを手動転記。</td>
+                <td class="col-after">Docs/Driveで<span class="after-strong">.md ネイティブ共同編集</span>。Meetは<span class="after-strong">63言語リアルタイム翻訳</span>＋1ページ要約Quick notes＋ワンクリックでTasks連携。</td>
+              </tr>
+              <tr>
+                <td class="col-area">情報収集・検索</td>
+                <td class="col-before">キーワード検索で複数記事を巡回し、チケット発売や価格変動を自分で毎日チェック。</td>
+                <td class="col-after">AI Modeが<span class="after-strong">サイト・フォーラムを継続監視して通知</span>。Sheetsの<span class="mono">=AI</span>関数は最大3,000セルをWeb出典リンク付きで一括調査。</td>
+              </tr>
+              <tr>
+                <td class="col-area">安全・信頼性</td>
+                <td class="col-before">AI生成画像の真偽や不審なSMS・着信を人間の勘で判断。</td>
+                <td class="col-after"><span class="after-strong"><span class="term" tabindex="0" data-term="SynthID">SynthID</span> Detector</span>で透かし検証、Circle to Search/LensでSMS詐欺診断、Pixel 11のAI会話着信スクリーニングで防御。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="spotlight-grid">
+          <div class="spotlight-card">
+            <h3>開発者注目①：Docs MCP ＋ Agent Skills の効果（#31）</h3>
+            <p>
+              2026年4月のGoogle評価では、最新のAPI仕様を配信する <strong>Gemini Docs MCP</strong> と最新SDKパターンを導く <strong>Agent Skills</strong> を組み合わせることで、素のプロンプト比で精度とコストが劇的に改善しました。
+            </p>
+            <div class="bar-row">
+              <div class="bar-meta">
+                <span>MCP + Skills 正答率（Pass Rate）</span>
+                <span class="mono">96.3%</span>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill success" style="width: 96.3%;"></div>
+              </div>
+            </div>
+            <div class="bar-row" style="margin-bottom: 0;">
+              <div class="bar-meta">
+                <span>正解あたりトークン削減率（対Vanilla比）</span>
+                <span class="mono">-63%</span>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill" style="width: 63%;"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="spotlight-card">
+            <h3>開発者注目②：Gemma 4 オフライン実行ライン（#33）</h3>
+            <p>
+              <strong>Apache 2.0</strong> ライセンスで公開されたオープンモデル群。エッジ端末からローカルPCまで、オフラインでコード・論理推論・エージェント処理を実行できます。
+            </p>
+            <table class="mini-table">
+              <thead>
+                <tr>
+                  <th>モデル</th>
+                  <th>動作環境目安</th>
+                  <th>主な用途</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="mono"><strong>E2B / E4B</strong></td>
+                  <td>スマホ・Raspberry Pi等</td>
+                  <td>エッジ端末オフライン動作</td>
+                </tr>
+                <tr>
+                  <td class="mono"><strong>12B</strong></td>
+                  <td>VRAM / 統合メモリ 16GB</td>
+                  <td>ノートPCでのローカル実行</td>
+                </tr>
+                <tr>
+                  <td class="mono"><strong>26B MoE / 31B</strong></td>
+                  <td>コンシューマーGPU（量子化）</td>
+                  <td>コードエディタ・開発支援</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Full 70 Tips Interactive Explorer -->
+    <section id="explorer" class="block">
+      <div class="container">
+        <div class="section-eyebrow">STEP 03 / COMPLETE 70-TIP EXPLORER</div>
+        <h2 class="section-title">全70選インタラクティブ図鑑</h2>
+        <p class="section-desc">
+          元記事の全9カテゴリ・全70項目を欠落なく収録しています。カテゴリタブやキーワード検索（「<span class="mono">Chrome</span>」「<span class="mono">Pixel</span>」「<span class="mono">Canvas</span>」「翻訳」など）で絞り込み、プロンプト例はワンクリックでコピーできます。
+        </p>
+
+        <div class="explorer-controls">
+          <div class="search-row">
+            <input type="search" id="tipSearch" class="search-input" placeholder="キーワードで絞り込み（例：MCP, Chrome, 翻訳, 予算, Pixel, 動画）..." aria-label="ヒントをキーワード検索">
+            <label class="toggle-pill">
+              <input type="checkbox" id="promptOnlyToggle">
+              <span>プロンプト例ありのみ</span>
+            </label>
+          </div>
+          <div class="cat-tabs" id="catTabs" role="tablist" aria-label="カテゴリフィルター"></div>
+        </div>
+
+        <div class="result-bar">
+          <div>表示中: <strong id="resultCount">70</strong> / 70 件</div>
+          <button type="button" class="btn" id="resetFilterBtn" style="padding: 4px 10px; font-size: 12px;">フィルターをリセット</button>
+        </div>
+
+        <div class="tips-grid" id="tipsGrid"></div>
+      </div>
+    </section>
+
+    <!-- Section 4: Action Checklist & Details Accordions -->
+    <section id="action" class="block">
+      <div class="container">
+        <div class="section-eyebrow">STEP 04 / ACTION &amp; DEEP DIVE</div>
+        <h2 class="section-title">今日から試せる実務アクション＆補足</h2>
+        <p class="section-desc">
+          記事の70項目の中から、ソフトウェア開発や日々の業務効率にすぐ効く6つを実践チェックリストにまとめました。
+        </p>
+
+        <div class="checklist-box">
+          <div class="checklist-head">
+            <h3>実務導入チェックリスト（クリックして完了チェック）</h3>
+            <span class="progress-badge" id="checkProgress">0 / 6 完了</span>
+          </div>
+          <ul class="check-list" id="actionChecklist">
+            <li class="check-item">
+              <input type="checkbox" id="chk1">
+              <label for="chk1">
+                <span class="check-title">コーディングエージェントに Gemini Docs MCP と Agent Skills を接続する（#31）</span>
+                <span class="check-sub">古いSDKコード生成を防ぎ、正答率向上とトークン削減を狙う。</span>
+              </label>
+            </li>
+            <li class="check-item">
+              <input type="checkbox" id="chk2">
+              <label for="chk2">
+                <span class="check-title">よく使う要約・比較プロンプトを Chrome の「Skills」に登録する（#6）</span>
+                <span class="check-sub">/ または + のワンクリック呼び出しで毎回のコピペをゼロにする。</span>
+              </label>
+            </li>
+            <li class="check-item">
+              <input type="checkbox" id="chk3">
+              <label for="chk3">
+                <span class="check-title">進行中プロジェクトの資料を Gemini Notebooks に集約する（#10）</span>
+                <span class="check-sub">PDF・過去チャット・カスタム指示を1箇所にまとめ、文脈の再入力をなくす。</span>
+              </label>
+            </li>
+            <li class="check-item">
+              <input type="checkbox" id="chk4">
+              <label for="chk4">
+                <span class="check-title">長大ドキュメントや動画のAPI処理に File Slicing Controls を適用する（#32）</span>
+                <span class="check-sub">必要なページ・セル・区間だけを送信して文脈ノイズと課金を抑える。</span>
+              </label>
+            </li>
+            <li class="check-item">
+              <input type="checkbox" id="chk5">
+              <label for="chk5">
+                <span class="check-title">Google Docs / Drive のネイティブ Markdown 編集でプロンプト資産を共同管理する（#5）</span>
+                <span class="check-sub">.md のままコメント・バージョン履歴・レンダリングプレビューを活用する。</span>
+              </label>
+            </li>
+            <li class="check-item">
+              <input type="checkbox" id="chk6">
+              <label for="chk6">
+                <span class="check-title">Google Security Checkup で不要連携を整理し、パスキーと復旧連絡先を設定する（#65, #70）</span>
+                <span class="check-sub">2分でアカウント防御を固め、最大10人の信頼できる連絡先を登録しておく。</span>
+              </label>
+            </li>
+          </ul>
+        </div>
+
+        <details class="acc">
+          <summary><span><span class="note-tag">背景補足</span>なぜ「MCP ＋ Agent Skills ＋ File Slicing」が開発現場で効くのか？</span></summary>
+          <div class="acc-body">
+            <p style="margin-top:0;">
+              <em>※本セクションは元記事の理解を助けるための背景補足です。</em>
+            </p>
+            <p>
+              AIコーディングエージェントを実務導入する際の2大ボトルネックは、<strong>①モデルの学習カットオフによる古いAPI・SDK記述の混入</strong>と、<strong>②長大な仕様書・PDF・動画を丸ごと渡すことによるコンテキスト希薄化とトークンコスト増</strong>です。
+            </p>
+            <p style="margin-bottom:0;">
+              元記事の #31（Docs MCP ＋ Agent Skills）は①を「最新ドキュメントの動的取得＋推奨パターンの注入」で解消し、#32（File Slicing Controls）は②を「必要なページ・セル・時間区間だけの部分送信」で解消します。さらに #33（Gemma 4）によるローカル実行や #27（Antigravity <span class="mono">/swarm</span>）による並列協調を組み合わせることで、クラウドとローカルを使い分ける実用的な開発パイプラインが完成します。
+            </p>
+          </div>
+        </details>
+
+        <details class="acc">
+          <summary>記事内に掲載された主要プロンプト原文＆日本語訳まとめ</summary>
+          <div class="acc-body">
+            <ul style="margin:0; padding-left: 20px; display: grid; gap: 10px;">
+              <li><strong>#1 履歴書改善：</strong>“Act as a professional resume writer. Use my raw, unedited notes about my past work and turn it into four high-impact resume bullets for a _____ role. Start each bullet with a strong action verb. Keep the tone executive, clear, and ATS-friendly.”（プロの履歴書ライターとして、未整理の職務メモから指定職種向けの強力な箇条書き4点を強い動詞始まり・ATS対応で作成）</li>
+              <li><strong>#13 朝の予定・メール確認：</strong>“What emails and events do I need to know about today?”（今日把握すべきメールと予定は？）</li>
+              <li><strong>#28 スケッチからアプリ化：</strong>“Can you code this app?”（この手書きアプリのコードを書ける？）</li>
+              <li><strong>#36 サブスク棚卸し：</strong>“Find all recurring subscription receipts in my Gmail from the last 6 months. List the service, the monthly cost and the next renewal date.”（過去6ヶ月のGmailから定期課金領収書を抽出し、サービス名・月額・次回更新日を一覧化）</li>
+              <li><strong>#42 部屋模様替え：</strong>“Based on my living room, what kind of couch would you recommend? The wall is 84 inches wide.”（このリビング写真をもとに、壁幅84インチに合うソファを提案して）</li>
+              <li><strong>#45 余り物レシピ：</strong>“I have leftover [ingredient 1], [ingredient 2], and [ingredient 3] in the fridge. Give me 3 easy, crowd-pleasing recipes I can make with that combination in under 30 minutes.”（冷蔵庫の余り物3品で30分以内に作れる簡単レシピを3案）</li>
+              <li><strong>#54 予算比較旅行：</strong>“Create a 5-day camping and national park itinerary in the Southwest for around $350 a day — and give me variations for a solo wellness retreat and for budget backpacking.”（1日$350目安で南西部5日間キャンプ旅と、ソロウェルネス案・格安バックパック案を比較作成）</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        原典: <a href="https://x.com/NewsFromGoogle/status/2135763894199050439" target="_blank" rel="noopener noreferrer">News from Google — 70 of our most helpful tips and prompts of 2026</a>（2026-12-24公開）
+      </div>
+      <div>
+        Generated by LearnForge · Single-file interactive edition
+      </div>
+    </div>
+  </footer>
+
+  <!-- Dynamic Tooltip Popover -->
+  <div class="tooltip-popover" id="tooltipPopover" role="tooltip" aria-hidden="true">
+    <div class="tooltip-title" id="tooltipTitle"></div>
+    <div id="tooltipText"></div>
+  </div>
+
+  <script>
+    // 1. Glossary tooltips (hover + focus, viewport-clamped)
+    const GLOSSARY = {
+      "Personal Intelligence": "オプトインでGoogle Wallet・Drive・Photos等の個人データをGeminiやAI Modeに接続し、家計・確定申告・生活に寄り添ったパーソナル回答を得る仕組み。",
+      "Model Context Protocol (MCP)": "AIエージェントを最新の外部ドキュメント（Gemini Docs MCP）やツールへ標準接続するプロトコル。学習カットオフによる古いAPIコード生成を防ぐ。",
+      "Agent Skills": "コーディングエージェントに最新SDKのベストプラクティスを注入する再利用可能な指示セット。Chromeでは定番プロンプトを / や + で1クリック呼び出しする機能もSkillsと呼ぶ。",
+      "File Slicing Controls": "PDF・Office文書・音声・動画の必要なページ、スプレッドシートのタブ/セル、時間区間だけをGemini APIへ送信し、検査部分のみ課金する機能。",
+      "Gemini Canvas": "チャットの横に開く対話型ワークスペース。手書きスケッチのWebアプリ化、クイズ、計算機、旅行日程表などをその場でプレビュー＆ライブ編集できる。",
+      "Auto Browse": "Gemini in Chromeが予約や定期注文更新など複数ステップのWeb操作を代行する機能。決済など重要な確定操作前にはユーザー確認を挟む。",
+      "SynthID": "GoogleやパートナーのAIツールで生成・編集された画像・動画・音声に埋め込まれる電子透かし。SynthID Detectorにアップロードして検出できる。"
+    };
+
+    const popover = document.getElementById("tooltipPopover");
+    const popoverTitle = document.getElementById("tooltipTitle");
+    const popoverText = document.getElementById("tooltipText");
+
+    function showTooltip(el) {
+      const key = el.getAttribute("data-term");
+      if (!GLOSSARY[key]) return;
+      popoverTitle.textContent = key;
+      popoverText.textContent = GLOSSARY[key];
+      popover.classList.add("is-visible");
+      popover.setAttribute("aria-hidden", "false");
+
+      const rect = el.getBoundingClientRect();
+      const popRect = popover.getBoundingClientRect();
+      const margin = 12;
+
+      let left = rect.left + (rect.width / 2) - (popRect.width / 2);
+      left = Math.max(margin, Math.min(left, window.innerWidth - popRect.width - margin));
+
+      let top = rect.top - popRect.height - 10;
+      if (top < margin) {
+        top = rect.bottom + 10;
+      }
+      popover.style.left = `${left}px`;
+      popover.style.top = `${top}px`;
+    }
+
+    function hideTooltip() {
+      popover.classList.remove("is-visible");
+      popover.setAttribute("aria-hidden", "true");
+    }
+
+    document.querySelectorAll(".term").forEach(el => {
+      el.addEventListener("mouseenter", () => showTooltip(el));
+      el.addEventListener("mouseleave", hideTooltip);
+      el.addEventListener("focus", () => showTooltip(el));
+      el.addEventListener("blur", hideTooltip);
+      el.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") hideTooltip();
+      });
+    });
+
+    // 2. Stepper SVG Diagram
+    const STEPS = [
+      {
+        badge: "STEP 1",
+        title: "文脈を統合する（ゼロから説明しない）",
+        body: "Gmail・Drive・Photos・Wallet をオプトイン連携する Personal Intelligence や、PDF・過去チャットを束ねる Gemini Notebooks により、毎回前提を打ち込む手間を解消。API側では File Slicing Controls や Gemini Docs MCP が「今必要な箇所だけ」を正確に供給します。",
+        tags: ["#10 Notebooks", "#11 履歴インポート", "#31 Docs MCP", "#32 File Slicing", "#34 Personal Intelligence"]
+      },
+      {
+        badge: "STEP 2",
+        title: "現実世界をそのまま渡す（視覚・音声・現場入力）",
+        body: "テキスト入力だけに頼らず、Gemini Live のカメラ・画面共有、Search Live、Google Lens、Circle to Search、さらに70言語超を耳元翻訳する Intelligent Eyewear で、目の前の説明書・商品・街並み・会話をそのままAIへ渡します。",
+        tags: ["#12 Gemini Liveカメラ", "#18 Search Live", "#25 複数囲って検索", "#49 Intelligent Eyewear"]
+      },
+      {
+        badge: "STEP 3",
+        title: "裏側で自律実行・生成する（エージェント＆Canvas）",
+        body: "Gemini Agent や Chrome Auto Browse が複数ステップのWeb作業や日常タスクを裏側で処理。開発領域では Google Antigravity の Remote Agents と /swarm がクラウドVM上で並列コーディングとテストを進め、Canvas や Nano Banana 3・Omni 1.2 がアプリ・画像・動画を生成します。",
+        tags: ["#6 Chrome Skills", "#15 Auto Browse", "#16 Gemini Agent", "#27 Antigravity /swarm", "#28 Canvasアプリ化"]
+      },
+      {
+        badge: "STEP 4",
+        title: "人間が承認し、安全を守る（Human-in-the-Loop）",
+        body: "重要な予約・送信の前は音声やワンタップで人間が確認。Sheets のセル単位Web出典、SynthID Detector によるAI透かし検証、Passkey・復旧連絡先、Pixel 11 の会話着信スクリーニングとSMS詐欺診断で「安心して任せられる」基盤を固めます。",
+        tags: ["#4 Sheets出典リンク", "#63 SynthID検出", "#65 Passkey", "#67 Pixel着信保護", "#68 SMS詐欺診断"]
+      }
+    ];
+
+    let currentStep = 0;
+    let autoTimer = null;
+
+    const svgNodes = document.querySelectorAll(".svg-node");
+    const flowLines = [0, 1, 2, 3].map(i => document.getElementById(`flow-${i}`));
+    const stepCounter = document.getElementById("stepCounter");
+    const stepDetailBadge = document.getElementById("stepDetailBadge");
+    const stepDetailTitle = document.getElementById("stepDetailTitle");
+    const stepDetailBody = document.getElementById("stepDetailBody");
+    const stepDetailTags = document.getElementById("stepDetailTags");
+    const autoPlayBtn = document.getElementById("autoPlayBtn");
+
+    function renderStep(idx) {
+      currentStep = (idx + STEPS.length) % STEPS.length;
+      svgNodes.forEach((node, i) => {
+        node.classList.toggle("is-active", i === currentStep);
+      });
+      flowLines.forEach((line, i) => {
+        const active = i === currentStep;
+        line.classList.toggle("is-active", active);
+        line.setAttribute("marker-end", active ? "url(#arrowAccent)" : "url(#arrowGray)");
+      });
+      const data = STEPS[currentStep];
+      stepCounter.textContent = `${currentStep + 1} / ${STEPS.length}`;
+      stepDetailBadge.textContent = data.badge;
+      stepDetailTitle.textContent = data.title;
+      stepDetailBody.textContent = data.body;
+      stepDetailTags.innerHTML = data.tags.map(t => `<span class="step-tag">${t}</span>`).join("");
+    }
+
+    function stopAutoPlay() {
+      if (autoTimer) {
+        clearInterval(autoTimer);
+        autoTimer = null;
+        autoPlayBtn.textContent = "▶ 自動再生";
+      }
+    }
+
+    document.getElementById("prevStepBtn").addEventListener("click", () => {
+      stopAutoPlay();
+      renderStep(currentStep - 1);
+    });
+    document.getElementById("nextStepBtn").addEventListener("click", () => {
+      stopAutoPlay();
+      renderStep(currentStep + 1);
+    });
+    autoPlayBtn.addEventListener("click", () => {
+      if (autoTimer) {
+        stopAutoPlay();
+      } else {
+        autoPlayBtn.textContent = "⏸ 停止";
+        autoTimer = setInterval(() => renderStep(currentStep + 1), 3200);
+      }
+    });
+    svgNodes.forEach((node, i) => {
+      node.addEventListener("click", () => {
+        stopAutoPlay();
+        renderStep(i);
+      });
+      node.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          stopAutoPlay();
+          renderStep(i);
+        }
+      });
+    });
+
+    // 3. Complete 70 Tips Dataset
+    const CATEGORIES = [
+      { id: "all", label: "すべて (70)" },
+      { id: "pick", label: "開発・仕事ピックアップ" },
+      { id: "work", label: "1. 仕事 (9)" },
+      { id: "productivity", label: "2. 日々の生産性 (10)" },
+      { id: "learning", label: "3. 学習・リサーチ (8)" },
+      { id: "coding", label: "4. 開発・モノづくり (6)" },
+      { id: "shopping", label: "5. 買い物・お金 (8)" },
+      { id: "home", label: "6. 暮らし・健康 (6)" },
+      { id: "travel", label: "7. 旅行 (9)" },
+      { id: "photos", label: "8. 写真・画像編集 (5)" },
+      { id: "safety", label: "9. 安全・家族 (9)" }
+    ];
+
+    const CAT_NAME = {
+      work: "仕事",
+      productivity: "日々の生産性",
+      learning: "学習・リサーチ",
+      coding: "開発・モノづくり",
+      shopping: "買い物・お金",
+      home: "暮らし・健康",
+      travel: "旅行",
+      photos: "写真・画像編集",
+      safety: "安全・家族"
+    };
+
+    const TIPS = [
+      // Section 1: Work (1-9)
+      { id: 1, cat: "work", pick: false, tool: "Geminiアプリ", title: "粗い実績メモから洗練された履歴書を作成", desc: "未整理の職務メモと求人票を渡し、強い動詞・定量化された成果・ATS対応の箇条書き4点に整形する。", prompt: "Act as a professional resume writer. Use my raw, unedited notes about my past work and turn it into four high-impact resume bullets for a _____ role. Start each bullet with a strong action verb. Keep the tone executive, clear, and ATS-friendly.", url: "https://blog.google/innovation-and-ai/products/gemini-app/update-resume-with-gemini/" },
+      { id: 2, cat: "work", pick: false, tool: "Workspace音声機能", title: "Gmail・Docs・Keepをハンズフリーで音声操作", desc: "移動中でも自然に話すだけで文書の下書き作成、受信トレイからの情報抽出、アイデアメモが可能。", prompt: "", url: "https://blog.google/products-and-platforms/products/workspace/voice-features-gmail-docs-keep/" },
+      { id: 3, cat: "work", pick: true, tool: "Google Meet", title: "63言語をリアルタイム音声翻訳（Gemini 4 Live）", desc: "Gemini 4 Live Translateにより1対1・チーム会議で63言語の任意ペアを音声翻訳＆字幕化。各参加者が個別に有効化できる。", prompt: "", url: "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/" },
+      { id: 4, cat: "work", pick: true, tool: "Google Sheets", title: "最大3,000セルをWeb出典付きで一括自動入力", desc: "Fill with Geminiと =AI 関数で1リクエスト最大3,000セルの入力・分類・調査を実行。セル単位でクリック可能なWeb出典が付く。", prompt: "", url: "https://sheets.google.com/" },
+      { id: 5, cat: "work", pick: true, tool: "Google Docs / Drive", title: "Markdown (.md) を変換なしでネイティブ共同編集", desc: "AIプロンプトや技術文書に欠かせない .md をDocs/Driveで直接プレビュー・編集・リアルタイムコメント・履歴管理できる。", prompt: "", url: "https://workspace.google.com/blog/product-announcements/october-workspace-drops-edit-markdown-talk-to-gmail-and-docs-translate-meetings-and-more" },
+      { id: 6, cat: "work", pick: true, tool: "Gemini in Chrome", title: "定番プロンプトをワンクリックの「Skills」化", desc: "チャット履歴や内蔵ライブラリからプロンプトを保存し、/ または + で任意のページから即実行。複数タブのスペック比較等にも有効。", prompt: "", url: "https://blog.google/products-and-platforms/products/chrome/skills-in-chrome/" },
+      { id: 7, cat: "work", pick: false, tool: "Gemini in Gmail", title: "自然言語でメール検索＆長文スレッド要約", desc: "キーワードではなく自然な質問でAI Overviewsを取得。個人向けGmailでも長文スレッドをAI要約できる。", prompt: "", url: "https://workspaceupdates.googleblog.com/2026/09/gmail-searchs-ai-overviews-now-available-globally.html" },
+      { id: 8, cat: "work", pick: true, tool: "Google Meet", title: "1ページ要約「Quick notes」＆会議後ワンクリック連携", desc: "議事録自動作成が標準で1ページの要点メモ（全書き起こしは別タブ保存）に。会議後画面からフォローメール下書きやGoogle Tasks同期を1クリック実行。", prompt: "", url: "https://workspaceupdates.googleblog.com/2026/09/quick-notes-in-take-notes-for-me.html" },
+      { id: 9, cat: "work", pick: false, tool: "Google Vids", title: "Omni 1.2 Flashで高品質・長尺AI動画を生成", desc: "精密編集と1080pアップスケーリングに対応。2027年1月31日まで、全Googleアカウントで月間生成枠が6倍（月4本→25本）に拡大。", prompt: "", url: "https://blog.google/products-and-platforms/products/workspace/omni-1-2-flash-google-vids/" },
+
+      // Section 2: Everyday productivity (10-19)
+      { id: 10, cat: "productivity", pick: true, tool: "Gemini Notebooks", title: "プロジェクト単位でチャットと資料を束ねるNotebooks", desc: "サイドパネルから専用ノートを作成し、過去チャット・PDF・メモ・カスタム指示を1箇所に保持しながらWeb検索と併用できる。", prompt: "", url: "https://blog.google/innovation-and-ai/products/gemini-app/notebooks-gemini-notebooklm/" },
+      { id: 11, cat: "productivity", pick: false, tool: "Gemini Import", title: "他社AIのチャット履歴と好みをそのまま移行", desc: "インポート設定の専用プロンプトを旧AIに実行し、出力ZIPをアップロードすることで文脈を引き継いでGeminiへ乗り換え可能。", prompt: "", url: "https://blog.google/innovation-and-ai/products/gemini-app/switch-ai-assistants-transfer-history" },
+      { id: 12, cat: "productivity", pick: false, tool: "Gemini Live", title: "カメラ＆画面共有で見えているものをリアルタイム解決", desc: "エラーコードや説明書を見せて手順案内を受けたり、比較中の商品をDocs/Sheetsに裏でまとめて完了通知を受け取れる。", prompt: "", url: "https://blog.google/products-and-platforms/products/gemini/gemini-live-camera-how-to/" },
+      { id: 13, cat: "productivity", pick: false, tool: "Gemini Live", title: "音声で1日の予定把握＆受信トレイ仕分け", desc: "Gmailとカレンダーの要点を音声で聞き、検索・要約・スター・アーカイブ・削除までハンズフリーで操作可能。", prompt: "What emails and events do I need to know about today?", url: "https://blog.google/innovation-and-ai/products/gemini-app/productivity-features-gemini-live/" },
+      { id: 14, cat: "productivity", pick: false, tool: "Pixel", title: "ホーム画面に自然言語でカスタムウィジェット作成", desc: "ホーム長押し→Widgets→Createから「2027年目標トラッカー」や支出記録などを言葉で説明して即生成。", prompt: "", url: "https://store.google.com/category/phones" },
+      { id: 15, cat: "productivity", pick: true, tool: "Chrome Auto Browse", title: "複数ステップのWeb作業をAuto Browseに委任", desc: "駐車場予約や定期注文更新などの煩雑なブラウザ操作を代行。重要な確定ステップの前には必ずユーザー確認が入る。", prompt: "", url: "https://blog.google/products-and-platforms/products/chrome/gemini-in-chrome-android-auto-browse" },
+      { id: 16, cat: "productivity", pick: true, tool: "Gemini Agent", title: "新「Agent」タブで日常タスクをバックグラウンド管理", desc: "カレンダー登録やGmail下書き作成、朝の要約配信を1つの連続会話で管理。Activityで進捗確認し音声・ワンタップで承認。", prompt: "", url: "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/" },
+      { id: 17, cat: "productivity", pick: false, tool: "Pixel / Rambler", title: "音声入力のフィラー語を自動除去して清書", desc: "Pixel 10/11およびmotorola signature 27向け。自然に話した内容を「えー」等のフィラーなしで読みやすい文に自動整形。", prompt: "", url: "https://blog.google/products-and-platforms/platforms/android/gemini-intelligence-november-features-devices" },
+      { id: 18, cat: "productivity", pick: false, tool: "Search Live", title: "音声＋カメラで対話しながらライブ検索", desc: "GoogleアプリのLiveアイコンからリアルタイム音声対話。カメラ映像を見せながら手順や近隣店舗・Webリンクを画面表示。", prompt: "", url: "https://blog.google/products-and-platforms/products/search/search-live-visual-responses-gemini-4-live/" },
+      { id: 19, cat: "productivity", pick: false, tool: "AI Mode in Search", title: "気になるトピックを継続監視してアラート通知", desc: "チケット発売・週末イベント・値下げなどを指示すると、Searchがサイトやフォーラムを巡回し新着時にアプリ通知。", prompt: "", url: "https://x.com/rmstein/status/2104720139971404016" },
+
+      // Section 3: Learning and research (20-27)
+      { id: 20, cat: "learning", pick: false, tool: "Gemini Canvas", title: "講義PDFからクイズ・料金計算機・清書文書を作成", desc: "チャット横の対話ワークスペースでPDFをフラッシュカード化したり、表を料金計算機化・選択部分のトーン調整ができる。", prompt: "", url: "https://blog.google/innovation-and-ai/products/gemini-app/gemini-canvas-tasks" },
+      { id: 21, cat: "learning", pick: false, tool: "Gemini Notebook", title: "モバイル音声レコーダーで講義を録音しソース化", desc: "手書きノート写真に加え、講義やアイデアを録音してそのまま資料群と横断チャット・引用・継続編集が可能。", prompt: "", url: "https://blog.google/innovation-and-ai/products/gemini-notebook/new-study-tools-september-2026/" },
+      { id: 22, cat: "learning", pick: false, tool: "Gemini Notebook", title: "資料からスライド＆ナレーション解説動画を共同制作", desc: "アップロード資料からスライドや解説動画を生成。レンダリング前に構成アウトラインとデザインスタイルを編集できる。", prompt: "", url: "https://blog.google/innovation-and-ai/products/gemini-notebook/co-create-slides-videos/" },
+      { id: 23, cat: "learning", pick: false, tool: "Geminiアプリ", title: "複雑な概念を回転できる3Dモデル＆シミュレーション化", desc: "月の満ち欠け、回転する分子、物理シミュレーションなどをチャット内で操作可能なインタラクティブ3Dモデルとして表示。", prompt: "", url: "https://blog.google/innovation-and-ai/products/gemini-app/3d-models-charts/" },
+      { id: 24, cat: "learning", pick: false, tool: "Google Search", title: "あらゆる分野・資格試験の解説付き練習クイズを生成", desc: "SAT等の試験対策を含め、解説付きのインタラクティブ練習問題セットを検索から即生成できる。", prompt: "create a quiz with the most commonly tested vocab words to help me prep for the SAT.", url: "https://blog.google/products-and-platforms/products/search/back-to-school-study-tools/" },
+      { id: 25, cat: "learning", pick: false, tool: "Circle to Search", title: "画像内の複数オブジェクトをまとめて一括質問", desc: "Android画面上で複数の対象を囲み、「これらの魚の種類と共存関係は？」のように1度に質問可能。", prompt: "what are all these fish, and how do they coexist?", url: "https://blog.google/products-and-platforms/products/search/circle-to-search-february-2026/" },
+      { id: 26, cat: "learning", pick: false, tool: "Google Translate", title: "AI発音フィードバック付きの語学トレーニング", desc: "レベル・目標別のリスニング＆スピーキング練習に対応。Android版（米・印で英/西/ヒンディー語）は発音をAI解析し即時助言。", prompt: "", url: "https://blog.google/products-and-platforms/products/translate/fun-facts-google-translate-20-years" },
+      { id: 27, cat: "learning", pick: true, tool: "Google Antigravity", title: "クラウドVMのRemote Agents＆/swarm並列開発", desc: "デスクトップ＆CLIで最新Geminiモデルを活用。Remote AgentsがクラウドVMでリファクタや機能実装を進め、テスト通過済みPRを準備。大規模案件は /swarm で隔離ワークスペース並列協調。", prompt: "", url: "https://blog.google/innovation-and-ai/technology/developers-tools/google-antigravity-varun-mohan/" },
+
+      // Section 4: Coding and building (28-33)
+      { id: 28, cat: "coding", pick: true, tool: "Gemini Canvas", title: "手書きスケッチ写真から動くWebアプリを即生成", desc: "紙に描いた習慣トラッカーや家計簿を撮影してCanvasへ渡すと動くプレビューを生成し、色や機能をライブ編集可能。", prompt: "Can you code this app?", url: "https://blog.google/innovation-and-ai/products/gemini-app/turn-drawings-into-apps-gemini" },
+      { id: 29, cat: "coding", pick: true, tool: "Google AI Studio", title: "Web＆ネイティブAndroidアプリをブラウザ完結で開発", desc: "FirebaseでDB・認証を統合。Kotlin＋Jetpack ComposeのAndroidアプリもブラウザ内エミュレータで確認でき、対象ビルダーはGoogle Cloudへ無料デプロイ可能。", prompt: "", url: "https://blog.google/innovation-and-ai/technology/developers-tools/full-stack-vibe-coding-google-ai-studio/" },
+      { id: 30, cat: "coding", pick: false, tool: "Project Genie", title: "テキストや写真から探索可能な3D世界を生成", desc: "感覚的な説明や写真から世界とキャラをNano Banana 3で調整し、1人称・3人称視点でリアルタイム探索できる。", prompt: "an underwater scene with lots of coral", url: "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/tips-prompt-writing-project-genie" },
+      { id: 31, cat: "coding", pick: true, tool: "Gemini API / MCP", title: "Docs MCP＋Agent Skillsで開発エージェント精度向上", desc: "最新APIドキュメント接続とベストプラクティス指示により、2026年4月評価で正答率96.3%、正解あたりトークン63%削減を達成。", prompt: "", url: "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-docsmcp-agent-skills/" },
+      { id: 32, cat: "coding", pick: true, tool: "Gemini API", title: "File Slicing Controlsでファイルの必要箇所だけ課金", desc: "PDF・Office/OpenDocument・音声・動画の指定ページ・シート/セル・区間だけを渡して文脈を絞り、検査部分のみ課金。", prompt: "", url: "https://blog.google/innovation-and-ai/technology/developers-tools/file-slicing-controls/" },
+      { id: 33, cat: "coding", pick: true, tool: "Gemma 4", title: "Apache 2.0のオープンモデルGemma 4をオフライン実行", desc: "E2B/E4B（スマホ・Pi）、12B（16GBメモリPC）、量子化26B MoE/31B（コンシューマーGPU）をHugging Face/Kaggle/Ollamaで導入可能。", prompt: "", url: "https://blog.google/innovation-and-ai/technology/developers-tools/gemma-4/" },
+
+      // Section 5: Shopping and money (34-41)
+      { id: 34, cat: "shopping", pick: false, tool: "Personal Intelligence", title: "Wallet・Drive・Photos連携で家計や確定申告を支援", desc: "オプトイン連携により、散らばったDrive書類の確定申告向け整理や自分の支出に沿った家計アドバイスを得られる。", prompt: "", url: "https://blog.google/products-and-platforms/products/search/personal-intelligence-expansion/" },
+      { id: 35, cat: "shopping", pick: true, tool: "Gemini in Chrome", title: "タブを切り替えず長文レポート要約＆返品規定チェック", desc: "ツールバーのAsk Geminiからサイドパネルを開き、閲覧中ページの手数料・期限・複数商品の違いをその場で整理。", prompt: "", url: "https://blog.google/innovation-and-ai/products/gemini-app/research-with-gemini-in-chrome" },
+      { id: 36, cat: "shopping", pick: false, tool: "Gemini in Gmail", title: "忘れがちなサブスクリプションをGmailから自動抽出", desc: "Gmailサイドパネルで過去6ヶ月の定期課金領収書を洗い出し、サービス名・月額・次回更新日を一覧化。", prompt: "Find all recurring subscription receipts in my Gmail from the last 6 months. List the service, the monthly cost and the next renewal date.", url: "https://blog.google/innovation-and-ai/products/gemini-app/gemini-budget-planning-tips/" },
+      { id: 37, cat: "shopping", pick: false, tool: "Google Lens", title: "古着・ヴィンテージの年代・デザイナー・相場を即調査", desc: "店頭で写真を撮るだけで、いつの時代のアイテムか、相場価格やコーディネート例をその場で確認できる。", prompt: "What decade is this sweater from?", url: "https://blog.google/products-and-platforms/products/search/thrifting-tips/" },
+      { id: 38, cat: "shopping", pick: false, tool: "Geminiアプリ", title: "厳密な予算上限と趣味からパーソナルギフトを考案", desc: "相手の趣味2〜3個と明確な金額上限を指定することで、ありきたりでない具体的ギフト案を絞り込んで提案。", prompt: "Give me 5 creative gift ideas under $100 for an outdoorsy dad who has everything, and 5 thoughtful gift ideas under $100 for a mom who loves gardening and cozy weekends.", url: "https://blog.google/innovation-and-ai/products/gemini-app/holiday-trends-tips-prompts-2026/" },
+      { id: 39, cat: "shopping", pick: false, tool: "Universal Cart", title: "複数店舗の欲しい物・クーポン・最適カードを一元管理", desc: "別々のECサイトの商品を一括保存し、値下げ・再入荷通知やプロモコード確認、Google Walletの特典最適カード選択が可能。", prompt: "", url: "https://blog.google/products-and-platforms/products/shopping/universal-cart-launch/" },
+      { id: 40, cat: "shopping", pick: false, tool: "Price Insights", title: "店舗間の価格水準チェック＆セール通知を自動追跡", desc: "現在価格が「安い／標準／高い」かを比較確認し、Track priceで値下がり時の通知を受け取れる。", prompt: "", url: "https://blog.google/products-and-platforms/products/shopping/black-friday-cyber-monday-shopping-tips-2026" },
+      { id: 41, cat: "shopping", pick: false, tool: "Gemini for Home", title: "「Hey Google」不要で連続会話できる自宅アシスタント", desc: "Continued Conversationをオンにすると会話文脈を保持し、周囲の雑談を除外しながら自然な追加質問ができる。", prompt: "Hey Google, what’s the news today? → Tell me more about the second story.", url: "https://blog.google/products-and-platforms/devices/how-to-use-gemini-continued-conversation/" },
+
+      // Section 6: Home, style, and wellness (42-47)
+      { id: 42, cat: "home", pick: false, tool: "AI Mode in Search", title: "部屋写真1枚と壁幅から家具・塗装・配置を提案", desc: "リビング等の写真と寸法を伝えると、空間の雰囲気とサイズに合うソファや配色アイデアを提案してくれる。", prompt: "Based on my living room, what kind of couch would you recommend? The wall is 84 inches wide.", url: "https://blog.google/products-and-platforms/products/search/home-decor-tips/" },
+      { id: 43, cat: "home", pick: false, tool: "Geminiアプリ", title: "自分の写真＋服スクショで全身コーデを事前試着", desc: "購入前に全身の着用イメージを可視化し、トップスの色違い比較など細かな調整も依頼できる。", prompt: "", url: "https://blog.google/products-and-platforms/products/gemini/stylist-outfit-tips-gemini/" },
+      { id: 44, cat: "home", pick: false, tool: "Google Photos", title: "過去写真からデジタルクローゼット構築＆バーチャル試着", desc: "所有している服を自動でカテゴリ分類し、ムードボードで組み合わせを作って「Try it on」で試着プレビュー。", prompt: "", url: "https://blog.google/products-and-platforms/products/photos/google-photos-wardrobe-feature" },
+      { id: 45, cat: "home", pick: false, tool: "Geminiアプリ", title: "調理中の代用食材＆冷蔵庫の余り物30分レシピ", desc: "手が汚れていても音声等で卵・ブイヨン等の代用を聞け、余り物3品から30分以内の夕食レシピを3案生成。", prompt: "I have leftover [ingredient 1], [ingredient 2], and [ingredient 3] in the fridge. Give me 3 easy, crowd-pleasing recipes I can make with that combination in under 30 minutes.", url: "https://blog.google/innovation-and-ai/products/gemini-app/holiday-trends-tips-prompts-2026/" },
+      { id: 46, cat: "home", pick: false, tool: "Google Health Coach", title: "運動・睡眠・ケガ状況に適応するパーソナル健康コーチ", desc: "Pixel Watch・Fitbit・他社端末に対応。Premiumでは運動・睡眠・栄養・周期分析や柔軟な週間プラン作成が可能。", prompt: "", url: "https://blog.google/products-and-platforms/products/google-health/google-health-coach/" },
+      { id: 47, cat: "home", pick: false, tool: "Ask YouTube / Music", title: "気分別カスタムフィード＆週間ポッドキャスト要約", desc: "今の気分でYouTubeホームを最適化し、Ask YouTube / Ask Musicの即時推薦やPodcast Lineup要約を利用可能。", prompt: "", url: "https://blog.google/products-and-platforms/products/youtube/made-on-youtube-updates-2026/" },
+
+      // Section 7: Travel (48-56)
+      { id: 48, cat: "travel", pick: false, tool: "Canvas in AI Mode", title: "思いつきメモからフライト・ホテル込みの旅程表を生成", desc: "同行者・予算・ペース・ペット可否などを投げると、Canvasサイドパネルに日別日程ドラフトを作成し対話修正できる。", prompt: "", url: "https://blog.google/products-and-platforms/products/search/tips-prompts-ai-mode-canvas-travel-planning" },
+      { id: 49, cat: "travel", pick: false, tool: "Intelligent Eyewear", title: "メガネの耳元で70言語超ライブ翻訳＆音声ナビ", desc: "タッチパッド長押しで「start live translation」と言うと70言語以上を耳元翻訳。徒歩・自転車・車のMaps音声案内にも対応。", prompt: "start live translation", url: "https://blog.google/innovation-and-ai/technology/xr-ar/google-intelligent-eyewear-on-shelf/" },
+      { id: 50, cat: "travel", pick: false, tool: "Google Flights", title: "曖昧な理想条件から格安航空券を探すFlight Deals", desc: "数百の航空会社・予約サイトのリアルタイムデータから、思いがけない穴場都市を含めてお得な航空券を発見。", prompt: "week-long trip this winter to a city with great food, nonstop only.", url: "https://blog.google/products-and-platforms/products/search/google-flights-ai-flight-deals/" },
+      { id: 51, cat: "travel", pick: false, tool: "Ask Maps", title: "3億スポットの最新情報で実世界の複雑な質問に回答", desc: "ナイター照明付きコートの有無など具体的な条件で会話検索でき、出発前の天気・駐車場・豆知識も提示。", prompt: "Is there a public tennis court with lights on that I can play at tonight?", url: "https://blog.google/products-and-platforms/products/maps/ask-maps-immersive-navigation/" },
+      { id: 52, cat: "travel", pick: false, tool: "Ask Maps", title: "保存済みGoogle Mapsリストから空き状況を秒速検索", desc: "数百の保存ピンをスクロールする代わりに、リアルタイム空き状況を踏まえて今から入れる店を即抽出。", prompt: "Which spots saved in my lists have availability for five people in the next 30 minutes?", url: "https://blog.google/products-and-platforms/products/maps/ask-maps-holiday-travel-features-2026/" },
+      { id: 53, cat: "travel", pick: false, tool: "Google Mapsナビ", title: "運転・徒歩・自転車中のハンズフリー周辺検索", desc: "ナビ画面を離れず「今どのエリア？」「近くの高評価レストランは？」と音声で寄り道検索や到着時刻共有が可能。", prompt: "OK Google, what neighborhood am I in?", url: "https://blog.google/products-and-platforms/products/maps/gemini-navigation-biking-walking/" },
+      { id: 54, cat: "travel", pick: false, tool: "Geminiアプリ", title: "予算上限付きで複数パターンの旅行スタイルを比較", desc: "1日あたりの予算枠を伝え、キャンプ・ソロウェルネス・バックパック等の別案を横並び比較して意思決定。", prompt: "Create a 5-day camping and national park itinerary in the Southwest for around $350 a day — and give me variations for a solo wellness retreat and for budget backpacking.", url: "https://blog.google/innovation-and-ai/products/gemini-app/holiday-trends-tips-prompts-2026/" },
+      { id: 55, cat: "travel", pick: false, tool: "AI Mode in Search", title: "会話で頼むだけの航空券価格トラッキング", desc: "目的地と日程を伝えて価格監視を依頼すると、運賃変動時にメールで自動通知が届く。", prompt: "track these flight prices for me", url: "https://blog.google/products-and-platforms/products/search/book-travel-ai-mode/" },
+      { id: 56, cat: "travel", pick: false, tool: "Google Photos", title: "Video Remix（Gemini Omni）で日常動画を映画・絵画調に", desc: "Createタブからシネマティックな再照明、背景差し替え、水彩・スケッチ・油絵風エフェクトを数タップで適用。", prompt: "", url: "https://blog.google/products-and-platforms/products/photos/video-remix" },
+
+      // Section 8: Photos and image editing (57-61)
+      { id: 57, cat: "photos", pick: false, tool: "Google Photos", title: "BGMのビートに自動同期するハイライト動画作成", desc: "Createタブのvideo makerに作りたい動画を説明し、テンプレートとスマートビート同期でテンポ良くカット編集。", prompt: "", url: "https://blog.google/products-and-platforms/products/photos/google-photos-video-maker/" },
+      { id: 58, cat: "photos", pick: false, tool: "Ask Photos", title: "言葉で頼むだけの単発〜複数ステップ写真編集", desc: "「もっと良くして」「反射を消して目を開けて」などの自然な指示で複雑なレタッチを自動実行。", prompt: "remove the reflections and open my eyes", url: "https://blog.google/products-and-platforms/products/photos/ask-button-ask-photos-tips/" },
+      { id: 59, cat: "photos", pick: false, tool: "Google Photos", title: "Gemini強化版「2026 Recap」で1年を振り返る", desc: "キュレーションストーリー・遊び心あるテーマ・個別キャプション付きの年間総集編を生成し、写真差し替えやBGM選択も可能。", prompt: "", url: "https://blog.google/products-and-platforms/products/photos/google-photos-recap-2026/" },
+      { id: 60, cat: "photos", pick: false, tool: "Nano Banana", title: "自分の好みと写真ライブラリを反映した画像生成", desc: "Personal Intelligence連携により手動アップロード不要で自分の生活感を反映したオリジナル画像を生成。", prompt: "Create a picture of my desert island essentials.", url: "https://blog.google/innovation-and-ai/products/gemini-app/personal-intelligence-nano-banana/" },
+      { id: 61, cat: "photos", pick: false, tool: "Nano Banana 3", title: "画像の特定パーツだけ精密変更＆透過ステッカー化", desc: "ジャケットや看板など1箇所だけ変更し他を維持。16進カラーコードでの色指定や透過背景ステッカー生成にも対応。", prompt: "", url: "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/" },
+
+      // Section 9: Online safety and family (62-70)
+      { id: 62, cat: "safety", pick: false, tool: "Ask Family Link", title: "チャットで子どもの端末利用制限を即座に変更", desc: "デジタル利用状況の確認から、就寝モード変更・夕食時ロック・30分延長まで会話でそのまま反映できる。", prompt: "Lock Alex’s phone for dinner / Adjust downtime to 8 p.m. / Grant 30 minutes of bonus screen time.", url: "https://blog.google/innovation-and-ai/technology/families/ask-family-link-parental-controls/" },
+      { id: 63, cat: "safety", pick: true, tool: "SynthID Detector", title: "AI生成・加工メディアの電子透かしを即チェック", desc: "画像・動画・音声をアップロードし、GoogleやパートナーAIツールによるSynthID透かしの有無を検証できる。", prompt: "", url: "https://blog.google/technology/ai/google-synthid-ai-content-detector/" },
+      { id: 64, cat: "safety", pick: false, tool: "My Ad Center", title: "広告のAI利用開示を確認し表示トピックを管理", desc: "広告メニュー（…）から広告主認証や「How this ad was made（生成AI利用開示）」を確認し、My Ad Centerで好みを調整。", prompt: "", url: "https://blog.google/products/ads-commerce/google-ads-ai-transparency-labels/" },
+      { id: 65, cat: "safety", pick: true, tool: "Security Checkup", title: "2分でサードパーティ連携棚卸し＆パスキー移行", desc: "Google Security Checkupで不要な外部アプリ連携を削除し、フィッシング耐性の高いパスキーを設定する。", prompt: "", url: "https://blog.google/innovation-and-ai/technology/safety-security/google-security-checkup/" },
+      { id: 66, cat: "safety", pick: false, tool: "Google Ads Safety", title: "最新広告詐欺の見分け方とワンクリック報告", desc: "Gemini支援で99%超の違反広告を表示前ブロック。うますぎる話やURLを確認し、不審広告はメニューから報告。", prompt: "", url: "https://blog.google/products/ads-commerce/how-to-spot-scam-ads/" },
+      { id: 67, cat: "safety", pick: false, tool: "Pixel 11", title: "不審な着信をGeminiが自然な会話でスクリーニング", desc: "知らない番号からの着信をGeminiが対話対応し、リアルタイム文字起こしを見ながら出るか切るか判断できる。", prompt: "", url: "https://blog.google/security/new-android-security-features-dec-2026/" },
+      { id: 68, cat: "safety", pick: false, tool: "Circle to Search / Lens", title: "怪しいSMS・メッセージの詐欺リスクをリンク前に診断", desc: "Androidは囲って検索、iOS/AndroidはスクショをLensにかけてAI Overviewで詐欺兆候と対処法を確認。", prompt: "", url: "https://blog.google/innovation-and-ai/technology/safety-security/circle-to-search-android-text-message-scams/" },
+      { id: 69, cat: "safety", pick: false, tool: "Android 17", title: "OS設定内蔵のPIN保護ペアレンタルコントロール", desc: "Android 17の設定画面から1日の利用時間、夜間ロック、Google Play年齢制限、アプリブロックを一元管理。", prompt: "", url: "https://blog.google/products-and-platforms/platforms/android/new-expanded-android-parental-controls/" },
+      { id: 70, cat: "safety", pick: false, tool: "Recovery Contacts", title: "最大10人の信頼できる連絡先でアカウント復旧保護", desc: "端末紛失やロックアウト時に友人・家族が本人確認を支援（最大10人、アカウント内容へのアクセス権は一切付与されない）。", prompt: "", url: "https://blog.google/innovation-and-ai/technology/safety-security/world-password-day-2026/" }
+    ];
+
+    let activeCat = "all";
+    let searchQuery = "";
+    let promptOnly = false;
+
+    const catTabsEl = document.getElementById("catTabs");
+    const tipsGridEl = document.getElementById("tipsGrid");
+    const resultCountEl = document.getElementById("resultCount");
+    const tipSearchEl = document.getElementById("tipSearch");
+    const promptOnlyEl = document.getElementById("promptOnlyToggle");
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderCatTabs() {
+      catTabsEl.innerHTML = CATEGORIES.map(c => `
+        <button type="button" role="tab" aria-selected="${c.id === activeCat}" class="cat-tab ${c.id === activeCat ? "is-active" : ""}" data-cat="${c.id}">
+          ${escapeHtml(c.label)}
+        </button>
+      `).join("");
+      catTabsEl.querySelectorAll(".cat-tab").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeCat = btn.getAttribute("data-cat");
+          renderCatTabs();
+          renderTips();
+        });
+      });
+    }
+
+    function renderTips() {
+      const q = searchQuery.trim().toLowerCase();
+      const filtered = TIPS.filter(t => {
+        if (activeCat === "pick" && !t.pick) return false;
+        if (activeCat !== "all" && activeCat !== "pick" && t.cat !== activeCat) return false;
+        if (promptOnly && !t.prompt) return false;
+        if (q) {
+          const hay = `${t.id} ${t.title} ${t.desc} ${t.tool} ${t.prompt} ${CAT_NAME[t.cat]}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      resultCountEl.textContent = String(filtered.length);
+
+      if (filtered.length === 0) {
+        tipsGridEl.innerHTML = `<div class="empty-state">条件に一致するヒントが見つかりませんでした。検索語を変えるかフィルターをリセットしてください。</div>`;
+        return;
+      }
+
+      tipsGridEl.innerHTML = filtered.map(t => `
+        <article class="tip-card ${t.pick ? "is-pick" : ""}">
+          <div class="tip-head">
+            <span class="tip-num">#${String(t.id).padStart(2, "0")}</span>
+            <span class="tip-cat-label">${escapeHtml(CAT_NAME[t.cat])}${t.pick ? " · 注目" : ""}</span>
+          </div>
+          <h3 class="tip-title">${escapeHtml(t.title)}</h3>
+          <p class="tip-desc">${escapeHtml(t.desc)}</p>
+          ${t.prompt ? `
+            <div class="tip-prompt-box">
+              <div class="tip-prompt-head">
+                <span>プロンプト例（原文）</span>
+                <button type="button" class="copy-btn" data-copy="${escapeHtml(t.prompt)}">コピー</button>
+              </div>
+              <div class="mono" style="font-size:12px; word-break:break-word;">${escapeHtml(t.prompt)}</div>
+            </div>
+          ` : ""}
+          <div class="tip-footer">
+            <span class="tip-tool">${escapeHtml(t.tool)}</span>
+            <a class="tip-link" href="${escapeHtml(t.url)}" target="_blank" rel="noopener noreferrer">公式詳細 ↗</a>
+          </div>
+        </article>
+      `).join("");
+
+      tipsGridEl.querySelectorAll(".copy-btn").forEach(btn => {
+        btn.addEventListener("click", async () => {
+          const text = btn.getAttribute("data-copy");
+          try {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              await navigator.clipboard.writeText(text);
+            } else {
+              const ta = document.createElement("textarea");
+              ta.value = text;
+              document.body.appendChild(ta);
+              ta.select();
+              document.execCommand("copy");
+              document.body.removeChild(ta);
+            }
+            btn.textContent = "コピー済 ✓";
+            btn.classList.add("copied");
+            setTimeout(() => {
+              btn.textContent = "コピー";
+              btn.classList.remove("copied");
+            }, 1600);
+          } catch (_) {
+            btn.textContent = "選択してコピー";
+          }
+        });
+      });
+    }
+
+    tipSearchEl.addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      renderTips();
+    });
+    promptOnlyEl.addEventListener("change", (e) => {
+      promptOnly = e.target.checked;
+      renderTips();
+    });
+    document.getElementById("resetFilterBtn").addEventListener("click", () => {
+      activeCat = "all";
+      searchQuery = "";
+      promptOnly = false;
+      tipSearchEl.value = "";
+      promptOnlyEl.checked = false;
+      renderCatTabs();
+      renderTips();
+    });
+
+    // 4. Action Checklist Progress
+    const checkboxes = document.querySelectorAll("#actionChecklist input[type='checkbox']");
+    const checkProgress = document.getElementById("checkProgress");
+
+    function updateChecklist() {
+      let done = 0;
+      checkboxes.forEach(cb => {
+        const li = cb.closest(".check-item");
+        if (cb.checked) {
+          done++;
+          li.classList.add("is-done");
+        } else {
+          li.classList.remove("is-done");
+        }
+      });
+      checkProgress.textContent = `${done} / ${checkboxes.length} 完了`;
+    }
+    checkboxes.forEach(cb => cb.addEventListener("change", updateChecklist));
+
+    // Initial render
+    renderStep(0);
+    renderCatTabs();
+    renderTips();
+    updateChecklist();
+  </script>
+</body>
+</html>

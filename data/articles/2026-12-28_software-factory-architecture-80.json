@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "2026-12-28_software-factory-architecture-80",
+  "title": "ソフトウェアファクトリー構築の80%はアーキテクチャで決まる",
+  "summary": "AIエージェントによる「ソフトウェアファクトリー」を構築できるかどうかは、アーキテクチャ（技術選定）が80%を決め、コンテキスト（10%）や従来のハーネス・プロンプト（10%）の比重は相対的に小さい。 優れたアーキテクチャを各レイヤーに配置すれば、コードベース全体で「統一された書き方」「決定論」「検証」を強制でき、あとは Isolate（実行環境・権限・コンフリクトが起こらない並列タスク化）を決めるだけでファクトリーが成立する。",
+  "category": "AIエージェント設計",
+  "tags": [
+    "AIエージェント",
+    "アーキテクチャ",
+    "Software Factory",
+    "自動検証"
+  ],
+  "createdAt": "2026-12-28",
+  "updatedAt": "2026-12-28",
+  "registeredAt": "2026-12-28T12:50:11.144Z",
+  "path": "articles/2026-12-28_software-factory-architecture-80/index.html",
+  "sourceUrl": "https://x.com/cu30rry_/status/2137157296086200373?Ki=kEahHCPz92xMl7N-Xwg",
+  "sourceAuthor": "kaito（`@cu30rry_`） / X（旧Twitter）",
+  "theme": "blueprint",
+  "origin": "learnforge",
+  "sourceRef": "2026-12-28_software-factory-architecture-80",
+  "contentHash": "d29a5b216f5878cdae5d6552f0f74d21c1b83bfda1016a213697a12e2f8899fc",
+  "assets": []
+}

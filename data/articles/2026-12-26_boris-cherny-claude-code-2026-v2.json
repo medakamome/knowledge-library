@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "2026-12-26_boris-cherny-claude-code-2026-v2",
+  "title": "Claude Code作者の最新運用法：12の実践ワークフロー",
+  "summary": "2024年にClaude Codeを作成した著者自身の使い方は、新機能の追加とモデルの性能向上（Opus 4 → Opus 4.8 → Opus 5.6）により、1年前から大きく変化している。 現在は作業の95%をClaude Desktopの Projects（残り5%はSlackの Tag）で行い、ローカル限定タスク以外はすべてクラウド上で実行する。Auto Mode・verify スキル・Routines を組み合わせることで、人間の手動操作を減らし、数時間から数週間の連続稼働を実現している。",
+  "category": "AI活用ワークフロー",
+  "tags": [
+    "Claude Code",
+    "AIエージェント",
+    "ワークフロー",
+    "自動化"
+  ],
+  "createdAt": "2026-12-26",
+  "updatedAt": "2026-12-26",
+  "registeredAt": "2026-12-28T12:50:10.913Z",
+  "path": "articles/2026-12-26_boris-cherny-claude-code-2026-v2/index.html",
+  "sourceUrl": "https://x.com/bcherny/status/2135821781680509089",
+  "sourceAuthor": "Boris Cherny (`@bcherny`, Claude Code 作者) / X (Twitter) スレッド（全14投稿）",
+  "theme": "editorial",
+  "origin": "learnforge",
+  "sourceRef": "2026-12-26_boris-cherny-claude-code-2026-v2",
+  "contentHash": "8fd2d82a42298d3a07e930a3f89b8c8e1e462adf358c86166a9272d022962d44",
+  "assets": []
+}

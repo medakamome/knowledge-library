@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "2026-12-26_harness-loop-graph",
+  "title": "Harness・Loop・Graph：AIエージェントを動かす3つの層",
+  "summary": "AIエージェントが失敗したとき、多くの開発者はプロンプトを書き換えたりモデルを切り替えたりするが、2026年時点ではモデル自体がボトルネックであることは稀であり、周囲の制御インフラが壊れていることがほとんど。 すべてのAIエージェントは入れ子になった3つの層で動く：Harness（空間：何を見て触り証明できるか）、Loop（時間：どう試行・検証・停止するか）、Graph（構造：どの順序で誰が次を決めるか）。",
+  "category": "AIエージェント設計",
+  "tags": [
+    "AIエージェント",
+    "アーキテクチャ",
+    "Harness",
+    "ワークフロー"
+  ],
+  "createdAt": "2026-12-26",
+  "updatedAt": "2026-12-26",
+  "registeredAt": "2026-12-28T12:50:11.066Z",
+  "path": "articles/2026-12-26_harness-loop-graph/index.html",
+  "sourceUrl": "https://x.com/akarixbt/status/2129927765109416007?Ow=VSCrBY4stj7LqacpHdg",
+  "sourceAuthor": "akari (`@akarixbt`) / X Articles（読了時間：27分）",
+  "theme": "blueprint",
+  "origin": "learnforge",
+  "sourceRef": "2026-12-26_harness-loop-graph",
+  "contentHash": "292f64b42abcac56f694ccec9b9f689ced35ab56542d3245cb0dffb4a0727d45",
+  "assets": []
+}

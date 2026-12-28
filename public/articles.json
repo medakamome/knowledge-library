@@ -1,7 +1,151 @@
 {
   "schemaVersion": 1,
-  "totalCount": 0,
-  "categories": [],
-  "tags": [],
-  "articles": []
+  "totalCount": 4,
+  "categories": [
+    {
+      "name": "AIエージェント設計",
+      "count": 2
+    },
+    {
+      "name": "AI活用ワークフロー",
+      "count": 2
+    }
+  ],
+  "tags": [
+    {
+      "name": "AIエージェント",
+      "count": 3
+    },
+    {
+      "name": "アーキテクチャ",
+      "count": 2
+    },
+    {
+      "name": "ワークフロー",
+      "count": 2
+    },
+    {
+      "name": "AI活用",
+      "count": 1
+    },
+    {
+      "name": "Antigravity",
+      "count": 1
+    },
+    {
+      "name": "Claude Code",
+      "count": 1
+    },
+    {
+      "name": "Gemini",
+      "count": 1
+    },
+    {
+      "name": "Google",
+      "count": 1
+    },
+    {
+      "name": "Harness",
+      "count": 1
+    },
+    {
+      "name": "Software Factory",
+      "count": 1
+    },
+    {
+      "name": "プロンプト",
+      "count": 1
+    },
+    {
+      "name": "自動化",
+      "count": 1
+    },
+    {
+      "name": "自動検証",
+      "count": 1
+    }
+  ],
+  "articles": [
+    {
+      "id": "2026-12-28_software-factory-architecture-80",
+      "title": "ソフトウェアファクトリー構築の80%はアーキテクチャで決まる",
+      "summary": "AIエージェントによる「ソフトウェアファクトリー」を構築できるかどうかは、アーキテクチャ（技術選定）が80%を決め、コンテキスト（10%）や従来のハーネス・プロンプト（10%）の比重は相対的に小さい。 優れたアーキテクチャを各レイヤーに配置すれば、コードベース全体で「統一された書き方」「決定論」「検証」を強制でき、あとは Isolate（実行環境・権限・コンフリクトが起こらない並列タスク化）を決めるだけでファクトリーが成立する。",
+      "category": "AIエージェント設計",
+      "tags": [
+        "AIエージェント",
+        "アーキテクチャ",
+        "Software Factory",
+        "自動検証"
+      ],
+      "createdAt": "2026-12-28",
+      "updatedAt": "2026-12-28",
+      "registeredAt": "2026-12-28T12:50:11.144Z",
+      "path": "articles/2026-12-28_software-factory-architecture-80/index.html",
+      "sourceUrl": "https://x.com/cu30rry_/status/2137157296086200373?Ki=kEahHCPz92xMl7N-Xwg",
+      "sourceAuthor": "kaito（`@cu30rry_`） / X（旧Twitter）",
+      "theme": "blueprint",
+      "origin": "learnforge"
+    },
+    {
+      "id": "2026-12-26_boris-cherny-claude-code-2026-v2",
+      "title": "Claude Code作者の最新運用法：12の実践ワークフロー",
+      "summary": "2024年にClaude Codeを作成した著者自身の使い方は、新機能の追加とモデルの性能向上（Opus 4 → Opus 4.8 → Opus 5.6）により、1年前から大きく変化している。 現在は作業の95%をClaude Desktopの Projects（残り5%はSlackの Tag）で行い、ローカル限定タスク以外はすべてクラウド上で実行する。Auto Mode・verify スキル・Routines を組み合わせることで、人間の手動操作を減らし、数時間から数週間の連続稼働を実現している。",
+      "category": "AI活用ワークフロー",
+      "tags": [
+        "Claude Code",
+        "AIエージェント",
+        "ワークフロー",
+        "自動化"
+      ],
+      "createdAt": "2026-12-26",
+      "updatedAt": "2026-12-26",
+      "registeredAt": "2026-12-28T12:50:10.913Z",
+      "path": "articles/2026-12-26_boris-cherny-claude-code-2026-v2/index.html",
+      "sourceUrl": "https://x.com/bcherny/status/2135821781680509089",
+      "sourceAuthor": "Boris Cherny (`@bcherny`, Claude Code 作者) / X (Twitter) スレッド（全14投稿）",
+      "theme": "editorial",
+      "origin": "learnforge"
+    },
+    {
+      "id": "2026-12-26_google-70-tips-prompts-2026",
+      "title": "Google公式：2026年 最も役立つAI活用ヒント＆プロンプト70選",
+      "summary": "Googleが2026年を通じて展開した最新Geminiモデル、AI Mode in Search、Ask Maps、Gemini in Chrome、Workspace、Google Antigravity、Gemma 4などの実用ヒントとプロンプトを9領域・70個に集約した年間総まとめ記事。 共通する進化軸は「単発のチャット応答」から①個人データ・ファイル連携（Personal Intelligence / Notebooks）、②カメラ・音声によるリアルタイム補助（Gemini Live / Searc...",
+      "category": "AI活用ワークフロー",
+      "tags": [
+        "Gemini",
+        "Google",
+        "プロンプト",
+        "AI活用",
+        "Antigravity"
+      ],
+      "createdAt": "2026-12-26",
+      "updatedAt": "2026-12-26",
+      "registeredAt": "2026-12-28T12:50:10.986Z",
+      "path": "articles/2026-12-26_google-70-tips-prompts-2026/index.html",
+      "sourceUrl": "https://x.com/NewsFromGoogle/status/2135763894199050439",
+      "sourceAuthor": "News from Google (`@NewsFromGoogle`) / X Article",
+      "theme": "explorable",
+      "origin": "learnforge"
+    },
+    {
+      "id": "2026-12-26_harness-loop-graph",
+      "title": "Harness・Loop・Graph：AIエージェントを動かす3つの層",
+      "summary": "AIエージェントが失敗したとき、多くの開発者はプロンプトを書き換えたりモデルを切り替えたりするが、2026年時点ではモデル自体がボトルネックであることは稀であり、周囲の制御インフラが壊れていることがほとんど。 すべてのAIエージェントは入れ子になった3つの層で動く：Harness（空間：何を見て触り証明できるか）、Loop（時間：どう試行・検証・停止するか）、Graph（構造：どの順序で誰が次を決めるか）。",
+      "category": "AIエージェント設計",
+      "tags": [
+        "AIエージェント",
+        "アーキテクチャ",
+        "Harness",
+        "ワークフロー"
+      ],
+      "createdAt": "2026-12-26",
+      "updatedAt": "2026-12-26",
+      "registeredAt": "2026-12-28T12:50:11.066Z",
+      "path": "articles/2026-12-26_harness-loop-graph/index.html",
+      "sourceUrl": "https://x.com/akarixbt/status/2129927765109416007?Ow=VSCrBY4stj7LqacpHdg",
+      "sourceAuthor": "akari (`@akarixbt`) / X Articles（読了時間：27分）",
+      "theme": "blueprint",
+      "origin": "learnforge"
+    }
+  ]
 }

@@ -1,0 +1,1950 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Harness・Loop・Graph：AIエージェントを動かす3つの層 | LearnForge</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F3F6FA;
+      --grid-line: rgba(37, 99, 235, 0.07);
+      --surface: #FFFFFF;
+      --surface-tint: #EFF6FF;
+      --surface-warm: #FFF7ED;
+      --surface-ok: #ECFDF5;
+      --surface-danger: #FEF2F2;
+      --ink: #0F172A;
+      --ink-sub: #334155;
+      --ink-muted: #475569;
+      --border-strong: #94A3B8;
+      --border: #CBD5E1;
+      --border-soft: #E2E8F0;
+      --accent: #2563EB;
+      --accent-dark: #1D4ED8;
+      --accent-soft: #DBEAFE;
+      --pin: #EA580C;
+      --pin-soft: #FFEDD5;
+      --ok: #059669;
+      --danger: #DC2626;
+      --code-bg: #0F172A;
+      --code-ink: #E2E8F0;
+      --code-muted: #94A3B8;
+      --font-sans: "Noto Sans JP", "BIZ UDPGothic", "Hiragino Kaku Gothic ProN", "Yu Gothic Medium", "Meiryo", system-ui, sans-serif;
+      --font-mono: "JetBrains Mono", "Cascadia Mono", Consolas, "BIZ UDGothic", ui-monospace, monospace;
+      --radius: 10px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 6px 20px rgba(15, 23, 42, 0.08);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 15.5px;
+      line-height: 1.85;
+      text-autospace: normal;
+      line-break: strict;
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 24px 24px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 28px 20px 80px;
+    }
+
+    /* Typography */
+    h1, h2, h3, .lead {
+      word-break: auto-phrase;
+      overflow-wrap: break-word;
+      font-feature-settings: "palt" 1;
+    }
+
+    .keep-phrase { display: inline-block; }
+
+    h1 {
+      margin: 14px 0 12px;
+      font-size: clamp(1.65rem, 3.4vw, 2.35rem);
+      line-height: 1.32;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+    }
+
+    h2 {
+      margin: 0 0 16px;
+      font-size: clamp(1.25rem, 2.2vw, 1.55rem);
+      line-height: 1.4;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--ink);
+    }
+
+    h3 {
+      margin: 0 0 8px;
+      font-size: 1.05rem;
+      line-height: 1.45;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    p { margin: 0 0 12px; color: var(--ink-sub); }
+    p:last-child { margin-bottom: 0; }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .mono { font-family: var(--font-mono); }
+
+    /* Top spec bar */
+    .spec-header {
+      background: var(--surface);
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius);
+      padding: 26px 28px;
+      box-shadow: var(--shadow-sm);
+      position: relative;
+    }
+
+    .spec-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 14px;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .spec-tag {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      background: var(--surface-tint);
+      border: 1px solid #BFDBFE;
+      padding: 3px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+
+    .meta-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    .meta-list span strong { color: var(--ink); font-weight: 600; }
+
+    .lead {
+      font-size: 1.02rem;
+      color: var(--ink-sub);
+      margin-bottom: 20px;
+    }
+
+    /* TL;DR box */
+    .tldr-box {
+      background: var(--surface-tint);
+      border: 1px solid #93C5FD;
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      padding: 16px 20px;
+      margin-bottom: 20px;
+    }
+
+    .tldr-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--accent-dark);
+      margin-bottom: 8px;
+    }
+
+    .tldr-label .badge-mono {
+      font-family: var(--font-mono);
+      background: var(--accent);
+      color: #FFFFFF;
+      padding: 1px 7px;
+      border-radius: 4px;
+      font-size: 11px;
+    }
+
+    .tldr-list {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--ink);
+      font-size: 14.5px;
+    }
+
+    .tldr-list li { margin-bottom: 6px; }
+    .tldr-list li:last-child { margin-bottom: 0; }
+
+    /* 3-layer summary cards */
+    .layers-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .layer-card {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 15px 16px;
+      background: #F8FAFC;
+      position: relative;
+    }
+
+    .layer-card.l-harness { border-top: 3px solid var(--accent); }
+    .layer-card.l-loop { border-top: 3px solid var(--pin); }
+    .layer-card.l-graph { border-top: 3px solid var(--ok); }
+
+    .layer-kicker {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .layer-kicker .en {
+      font-family: var(--font-mono);
+      letter-spacing: 0.05em;
+    }
+
+    .l-harness .en { color: var(--accent); }
+    .l-loop .en { color: var(--pin); }
+    .l-graph .en { color: var(--ok); }
+
+    .layer-card p {
+      font-size: 13.5px;
+      line-height: 1.65;
+      margin: 0;
+    }
+
+    /* Section shell */
+    section.card-section {
+      margin-top: 26px;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px 28px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .sec-num {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: #FFFFFF;
+      background: var(--pin);
+      padding: 2px 8px;
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+
+    .sec-intro {
+      margin-bottom: 18px;
+      font-size: 14.5px;
+      color: var(--ink-muted);
+    }
+
+    /* Navigation pills */
+    .toc-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 18px;
+    }
+
+    .toc-nav a {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-sub);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 12px;
+      transition: border-color 0.15s, color 0.15s, background 0.15s;
+    }
+
+    .toc-nav a:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--surface-tint);
+      text-decoration: none;
+    }
+
+    .toc-nav a span {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--pin);
+    }
+
+    /* SVG Stage Controls */
+    .diagram-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      padding: 10px 14px;
+      background: #F8FAFC;
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    button.ctrl-btn {
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      padding: 6px 13px;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+
+    button.ctrl-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--surface-tint);
+    }
+
+    button.ctrl-btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    button.ctrl-btn.primary:hover {
+      background: var(--accent-dark);
+      color: #FFFFFF;
+    }
+
+    .step-indicator {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+
+    .svg-scroll {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #FAFCFF;
+      padding: 10px;
+    }
+
+    .relay-svg {
+      display: block;
+      width: 100%;
+      min-width: 820px;
+      height: auto;
+    }
+
+    .svg-node { cursor: pointer; transition: opacity 0.2s; }
+    .svg-node rect.node-box {
+      fill: #FFFFFF;
+      stroke: #94A3B8;
+      stroke-width: 1.6;
+      transition: fill 0.2s, stroke 0.2s, stroke-width 0.2s;
+    }
+    .svg-node:hover rect.node-box { stroke: var(--accent); }
+    .svg-node.is-active rect.node-box {
+      fill: #EFF6FF;
+      stroke: #2563EB;
+      stroke-width: 2.8;
+    }
+    .svg-node.is-active circle.pin-dot { fill: #EA580C; }
+
+    .flow-edge {
+      fill: none;
+      stroke: #94A3B8;
+      stroke-width: 2;
+      stroke-dasharray: 6 5;
+      animation: dashFlow 1.4s linear infinite;
+    }
+    .flow-edge.is-active {
+      stroke: #2563EB;
+      stroke-width: 2.8;
+    }
+    .loop-arc {
+      fill: none;
+      stroke: #EA580C;
+      stroke-width: 2;
+      stroke-dasharray: 5 4;
+      animation: dashFlow 1.2s linear infinite;
+      opacity: 0.45;
+    }
+    .loop-arc.is-active {
+      opacity: 1;
+      stroke-width: 2.8;
+    }
+
+    @keyframes dashFlow {
+      to { stroke-dashoffset: -22; }
+    }
+
+    /* Dark Code/State Inspector */
+    .inspector {
+      margin-top: 14px;
+      background: var(--code-bg);
+      color: var(--code-ink);
+      border-radius: 8px;
+      border: 1px solid #1E293B;
+      overflow: hidden;
+    }
+
+    .inspector-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 16px;
+      background: #1E293B;
+      border-bottom: 1px solid #334155;
+      font-size: 13px;
+    }
+
+    .inspector-title {
+      font-weight: 700;
+      color: #F8FAFC;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .layer-pill {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background: #2563EB;
+      color: #FFFFFF;
+    }
+    .layer-pill.loop { background: #EA580C; }
+    .layer-pill.graph { background: #059669; }
+
+    .inspector-body {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 16px;
+      padding: 16px;
+    }
+
+    .inspector-desc p {
+      color: #CBD5E1;
+      font-size: 14px;
+      line-height: 1.75;
+      margin: 0 0 10px;
+    }
+
+    .inspector-desc .point-tag {
+      display: inline-block;
+      font-size: 12px;
+      color: #FDBA74;
+      background: rgba(234, 88, 12, 0.16);
+      border: 1px solid rgba(234, 88, 12, 0.4);
+      padding: 3px 9px;
+      border-radius: 5px;
+    }
+
+    .inspector-code {
+      margin: 0;
+      padding: 12px 14px;
+      background: #020617;
+      border: 1px solid #334155;
+      border-radius: 6px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 1.6;
+      color: #93C5FD;
+      overflow-x: auto;
+      white-space: pre;
+    }
+
+    /* Grids & Cards */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .sub-card {
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 16px;
+    }
+
+    .sub-card.white { background: #FFFFFF; }
+
+    .pin-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .pin-badge {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--pin);
+      background: var(--pin-soft);
+      border: 1px solid #FDBA74;
+      padding: 1px 6px;
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+
+    .pin-badge.blue {
+      color: var(--accent-dark);
+      background: var(--accent-soft);
+      border-color: #93C5FD;
+    }
+
+    .sub-card p { font-size: 13.5px; line-height: 1.7; }
+
+    /* Callouts */
+    .callout {
+      border-radius: 8px;
+      padding: 14px 18px;
+      margin-top: 16px;
+      border: 1px solid var(--border);
+      font-size: 14px;
+    }
+    .callout.warn {
+      background: var(--surface-warm);
+      border-color: #FDBA74;
+      border-left: 4px solid var(--pin);
+    }
+    .callout.info {
+      background: var(--surface-tint);
+      border-color: #93C5FD;
+      border-left: 4px solid var(--accent);
+    }
+    .callout.ok {
+      background: var(--surface-ok);
+      border-color: #6EE7B7;
+      border-left: 4px solid var(--ok);
+    }
+    .callout strong.callout-title {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--ink);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #FFFFFF;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      min-width: 620px;
+    }
+
+    th, td {
+      padding: 11px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border-soft);
+      vertical-align: top;
+    }
+
+    th {
+      background: #F1F5F9;
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 12.5px;
+      border-bottom: 1.5px solid var(--border);
+    }
+
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: #F8FAFC; }
+
+    .tag-cell {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 4px;
+      display: inline-block;
+      white-space: nowrap;
+    }
+    .tag-harness { background: #DBEAFE; color: #1E40AF; }
+    .tag-loop { background: #FFEDD5; color: #9A3412; }
+    .tag-graph { background: #D1FAE5; color: #065F46; }
+
+    /* Pyramid bar */
+    .pyramid-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .pyr-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 9px 14px;
+      border-radius: 6px;
+      border: 1px solid var(--border-soft);
+      background: #FFFFFF;
+      font-size: 13.5px;
+    }
+    .pyr-rank {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #FFFFFF;
+      background: var(--accent);
+      width: 24px;
+      height: 24px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .pyr-row.r2 .pyr-rank { background: #3B82F6; }
+    .pyr-row.r3 .pyr-rank { background: #64748B; }
+    .pyr-row.r4 .pyr-rank { background: #94A3B8; }
+
+    /* Mini SVG cards for 4 shapes */
+    .shape-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      background: #FFFFFF;
+      border: 1px solid var(--border-soft);
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+
+    /* Filter tabs */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    button.filter-btn {
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: #FFFFFF;
+      color: var(--ink-sub);
+      cursor: pointer;
+    }
+    button.filter-btn.is-active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #FFFFFF;
+    }
+
+    /* Tooltip */
+    .term {
+      border-bottom: 1.5px dashed var(--accent);
+      color: var(--accent-dark);
+      font-weight: 600;
+      cursor: help;
+      position: relative;
+      padding: 0 1px;
+    }
+    .term:focus {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+      border-radius: 3px;
+    }
+
+    #floating-tooltip {
+      position: fixed;
+      z-index: 9999;
+      max-width: 320px;
+      background: var(--ink);
+      color: #F8FAFC;
+      font-size: 12.5px;
+      line-height: 1.6;
+      padding: 10px 13px;
+      border-radius: 8px;
+      border: 1px solid #334155;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.28);
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.14s ease, transform 0.14s ease;
+    }
+    #floating-tooltip.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    #floating-tooltip .tip-head {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: #93C5FD;
+      margin-bottom: 3px;
+    }
+
+    /* Accordions */
+    details.code-acc {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #FFFFFF;
+      margin-bottom: 10px;
+      overflow: hidden;
+    }
+    details.code-acc summary {
+      padding: 12px 16px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: #F8FAFC;
+    }
+    details.code-acc summary::-webkit-details-marker { display: none; }
+    details.code-acc summary::after {
+      content: "+";
+      font-family: var(--font-mono);
+      font-size: 16px;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+    details.code-acc[open] summary::after { content: "−"; }
+    details.code-acc[open] summary { border-bottom: 1px solid var(--border-soft); }
+
+    .acc-body { padding: 14px 16px; }
+    .acc-body pre {
+      margin: 8px 0 0;
+      padding: 14px;
+      background: var(--code-bg);
+      color: var(--code-ink);
+      border-radius: 6px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 1.6;
+      overflow-x: auto;
+    }
+
+    /* Checklist */
+    .check-progress {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 16px;
+      padding: 12px 16px;
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+    .progress-track {
+      flex: 1;
+      height: 10px;
+      background: #E2E8F0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--ok));
+      transition: width 0.2s ease;
+    }
+    .check-group-title {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent-dark);
+      margin: 14px 0 8px;
+      letter-spacing: 0.05em;
+    }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 7px 10px;
+      border-radius: 6px;
+      font-size: 13.5px;
+      cursor: pointer;
+    }
+    .check-item:hover { background: #F8FAFC; }
+    .check-item input {
+      margin-top: 4px;
+      width: 16px;
+      height: 16px;
+      accent-color: var(--accent);
+      flex-shrink: 0;
+    }
+    .check-item.is-checked span {
+      text-decoration: line-through;
+      color: var(--ink-muted);
+    }
+
+    /* Stat pills */
+    .stat-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 12px 0;
+    }
+    .stat-pill {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 14px;
+      flex: 1 1 160px;
+    }
+    .stat-val {
+      font-family: var(--font-mono);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--accent);
+      line-height: 1.2;
+    }
+    .stat-label {
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-top: 3px;
+    }
+
+    /* Footer */
+    footer.doc-footer {
+      margin-top: 32px;
+      padding: 20px 24px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+    footer.doc-footer ul {
+      margin: 8px 0 0;
+      padding-left: 18px;
+      columns: 2;
+      column-gap: 24px;
+    }
+    footer.doc-footer li { margin-bottom: 4px; break-inside: avoid; }
+
+    /* Responsive */
+    @media (max-width: 860px) {
+      .layers-grid, .grid-3, .grid-4, .inspector-body {
+        grid-template-columns: 1fr;
+      }
+      .grid-2 { grid-template-columns: 1fr; }
+      footer.doc-footer ul { columns: 1; }
+    }
+
+    @media (max-width: 560px) {
+      .container { padding: 14px 12px 56px; }
+      .spec-header, section.card-section { padding: 18px 16px; }
+      .diagram-toolbar { padding: 10px; }
+    }
+
+    @media print {
+      body { background: #FFFFFF; }
+      .toc-nav, .diagram-toolbar, .filter-bar, #floating-tooltip, .check-progress button { display: none !important; }
+      section.card-section, .spec-header { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- HEADER & TL;DR -->
+    <header class="spec-header">
+      <div class="spec-top-row">
+        <span class="spec-tag">ARCH-SPEC // AI AGENT 3-LAYER GUIDE</span>
+        <div class="meta-list">
+          <span>著者: <strong>akari (@akarixbt)</strong></span>
+          <span>公開日: <strong>2026-12-07</strong></span>
+          <span>原典読了目安: <strong>27分</strong></span>
+          <span><a href="https://x.com/akarixbt/status/2129927765109416007?Ow=VSCrBY4stj7LqacpHdg" target="_blank" rel="noopener noreferrer">元記事（X Article）↗</a></span>
+        </div>
+      </div>
+
+      <h1>
+        <span class="keep-phrase">AIエージェントを</span><wbr><span class="keep-phrase">動かす</span><wbr><span class="keep-phrase">3つの層：</span><wbr><span class="keep-phrase">Harness・Loop・Graph</span><wbr><span class="keep-phrase">完全実践ガイド</span>
+      </h1>
+      <p class="lead">
+        <span class="keep-phrase">「モデルを替えれば直る」は</span><wbr><span class="keep-phrase">もう古い。</span><wbr><span class="keep-phrase">Claude Code・Codex・Grok Bot に</span><wbr><span class="keep-phrase">共通する</span><wbr><span class="keep-phrase">障害切り分けと</span><wbr><span class="keep-phrase">設計の原則</span>
+      </p>
+
+      <div class="tldr-box">
+        <div class="tldr-label"><span class="badge-mono">TL;DR</span> 30秒で掴むこの記事の核心</div>
+        <ul class="tldr-list">
+          <li><strong>壊れるのはモデルではなく周囲の仕組み</strong>：テストが通ったのに本番で壊れるとき、モデルを替えても「より速く同じ失敗をする」だけ。原因は周囲の3層のいずれかにある。</li>
+          <li><strong>3層は入れ子（ネスト）で動く</strong>：モデルは <strong>Loop（時間）</strong> の中で動き、Loop は <strong>Graph（構造）</strong> の各ステップの中で動き、Graph 全体が <span class="term" tabindex="0" data-term="Harness" data-tip="モデル呼び出しを実務に変える周囲の空間一式。ツール、権限、コンテキスト、外部状態、センサー、フック、トレースを含む。">Harness（空間）</span> の中で動く。</li>
+          <li><strong>構築とデバッグの鉄則</strong>：①まず Harness（センサーと契約）を固め、②次に Loop（検証と正直な終了条件）を閉じ、③明確な構造が必要な時だけ Graph を描く。新モデルが出るたびに不要になった制約を削ることも不可欠。</li>
+        </ul>
+      </div>
+
+      <div class="layers-grid">
+        <div class="layer-card l-harness">
+          <div class="layer-kicker"><span class="en">01 / HARNESS</span><span>空間（Space）</span></div>
+          <p><strong>エージェントが見て・触り・記憶し・証明できる環境。</strong>契約、地図、ツールUI、外部状態、センサー、権限強制、トレースを担う。</p>
+        </div>
+        <div class="layer-card l-loop">
+          <div class="layer-kicker"><span class="en">02 / LOOP</span><span>時間（Time）</span></div>
+          <p><strong>試行・検証・再挑戦・停止を回すサイクル。</strong>L0〜L5の6段階があり、「成功・予算・停滞」の3つの正直な終了条件で制御する。</p>
+        </div>
+        <div class="layer-card l-graph">
+          <div class="layer-kicker"><span class="en">03 / GRAPH</span><span>構造（Structure）</span></div>
+          <p><strong>どのステップをどの順で進み、誰が次を決めるか。</strong>ノード、型付きエッジ、ルーター、承認ゲート、チェックポイントで構成する。</p>
+        </div>
+      </div>
+
+      <nav class="toc-nav" aria-label="ページ内ナビゲーション">
+        <a href="#sec-relay"><span>01</span> Relay 3層ステップ図解</a>
+        <a href="#sec-harness"><span>02</span> Harness（空間）</a>
+        <a href="#sec-loop"><span>03</span> Loop（時間）</a>
+        <a href="#sec-graph"><span>04</span> Graph（構造）</a>
+        <a href="#sec-tools"><span>05</span> ツール比較＆追加順</a>
+        <a href="#sec-failures"><span>06</span> 16の障害＆安全・コスト</a>
+        <a href="#sec-build"><span>07</span> 実装コード＆チェックリスト</a>
+      </nav>
+    </header>
+
+    <!-- SECTION 1: INTERACTIVE RELAY SVG -->
+    <section id="sec-relay" class="card-section">
+      <h2><span class="sec-num">01</span> 実例「Relay」で辿る3層パイプライン（ステップ図解）</h2>
+      <p class="sec-intro">
+        元記事全体を貫く題材 <strong>Relay</strong>（顧客メール「SafariでExportボタンが効かない」→ バグ再現 → 修正 → 承認 → 顧客返信）を、6ステップのインタラクティブ図解で追体験できます。ボタンまたは図内の各ノードをクリックしてください。
+      </p>
+
+      <div class="diagram-toolbar">
+        <div class="btn-group">
+          <button type="button" class="ctrl-btn" id="btn-prev">← 戻る</button>
+          <button type="button" class="ctrl-btn primary" id="btn-play">▶ 自動再生</button>
+          <button type="button" class="ctrl-btn" id="btn-next">次へ →</button>
+        </div>
+        <div class="step-indicator" id="step-counter">STEP 1 / 6 — TRIAGE</div>
+      </div>
+
+      <div class="svg-scroll">
+        <svg class="relay-svg" viewBox="0 0 960 350" role="img" aria-label="Relayの3層アーキテクチャと実行フロー図">
+          <defs>
+            <marker id="arr-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#94A3B8" />
+            </marker>
+            <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB" />
+            </marker>
+            <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#EA580C" />
+            </marker>
+          </defs>
+
+          <!-- Outer Harness Frame -->
+          <rect x="12" y="14" width="936" height="322" rx="12" fill="#F8FAFC" stroke="#2563EB" stroke-width="1.8" stroke-dasharray="7 5" />
+          <rect x="28" y="4" width="210" height="22" rx="4" fill="#2563EB" />
+          <text x="133" y="19" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">HARNESS · THE SPACE</text>
+          <text x="932" y="34" text-anchor="end" fill="#475569" font-family="JetBrains Mono, monospace" font-size="12">TOOLS · PERMISSIONS · STATE · SENSORS · TRACES</text>
+
+          <!-- L2 Review back-edge (top) -->
+          <path id="arc-l2" class="loop-arc" d="M 555 126 C 555 68, 405 68, 405 121" marker-end="url(#arr-orange)" />
+          <rect x="415" y="54" width="130" height="24" rx="5" fill="#FFF7ED" stroke="#FDBA74" />
+          <text x="480" y="70" text-anchor="middle" fill="#9A3412" font-family="Noto Sans JP, sans-serif" font-size="12" font-weight="700">L2 差し戻し (最大2回)</text>
+
+          <!-- L1 Fix-Verify self-loop (bottom) -->
+          <path id="arc-l1" class="loop-arc" d="M 442 206 C 442 254, 368 254, 368 211" marker-end="url(#arr-orange)" />
+          <rect x="316" y="256" width="178" height="26" rx="5" fill="#FFF7ED" stroke="#FDBA74" />
+          <text x="405" y="273" text-anchor="middle" fill="#9A3412" font-family="Noto Sans JP, sans-serif" font-size="12" font-weight="700">L1 検証ループ (最大5回/停滞)</text>
+
+          <!-- L5 Weekly improvement bar (bottom right) -->
+          <path id="arc-l5" class="loop-arc" d="M 852 206 L 852 308 L 102 308 L 102 211" marker-end="url(#arr-orange)" />
+          <rect x="350" y="295" width="260" height="24" rx="5" fill="#EFF6FF" stroke="#93C5FD" />
+          <text x="480" y="311" text-anchor="middle" fill="#1E40AF" font-family="Noto Sans JP, sans-serif" font-size="12" font-weight="700">L5 週次トレース分析 → ハーネス改善提案</text>
+
+          <!-- Connecting Edges -->
+          <line id="edge-0" class="flow-edge" x1="168" y1="166" x2="188" y2="166" marker-end="url(#arr-gray)" />
+          <line id="edge-1" class="flow-edge" x1="322" y1="166" x2="342" y2="166" marker-end="url(#arr-gray)" />
+          <line id="edge-2" class="flow-edge" x1="472" y1="166" x2="492" y2="166" marker-end="url(#arr-gray)" />
+          <line id="edge-3" class="flow-edge" x1="622" y1="166" x2="642" y2="166" marker-end="url(#arr-gray)" />
+          <line id="edge-4" class="flow-edge" x1="772" y1="166" x2="792" y2="166" marker-end="url(#arr-gray)" />
+
+          <!-- Node 0: Triage -->
+          <g class="svg-node is-active" data-step="0" tabindex="0" role="button" aria-label="ステップ1: トリアージ">
+            <rect class="node-box" x="34" y="128" width="134" height="76" rx="8" />
+            <circle class="pin-dot" cx="50" cy="144" r="9" fill="#94A3B8" />
+            <text x="50" y="148" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">1</text>
+            <text x="108" y="150" text-anchor="middle" fill="#0F172A" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700">Triage</text>
+            <text x="101" y="172" text-anchor="middle" fill="#334155" font-family="Noto Sans JP, sans-serif" font-size="12">契約生成＆</text>
+            <text x="101" y="190" text-anchor="middle" fill="#334155" font-family="Noto Sans JP, sans-serif" font-size="12">生メール削除</text>
+          </g>
+
+          <!-- Node 1: Reproduce -->
+          <g class="svg-node" data-step="1" tabindex="0" role="button" aria-label="ステップ2: 再現">
+            <rect class="node-box" x="188" y="128" width="134" height="76" rx="8" />
+            <circle class="pin-dot" cx="204" cy="144" r="9" fill="#94A3B8" />
+            <text x="204" y="148" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">2</text>
+            <text x="262" y="150" text-anchor="middle" fill="#0F172A" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700">Repro</text>
+            <text x="255" y="172" text-anchor="middle" fill="#334155" font-family="Noto Sans JP, sans-serif" font-size="12">Safari WebKit</text>
+            <text x="255" y="190" text-anchor="middle" fill="#334155" font-family="Noto Sans JP, sans-serif" font-size="12">失敗テスト作成</text>
+          </g>
+
+          <!-- Node 2: Fix + Verify -->
+          <g class="svg-node" data-step="2" tabindex="0" role="button" aria-label="ステップ3: 修正と検証">
+            <rect class="node-box" x="342" y="128" width="130" height="76" rx="8" />
+            <circle class="pin-dot" cx="358" cy="144" r="9" fill="#94A3B8" />
+            <text x="358" y="148" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">3</text>
+            <text x="414" y="150" text-anchor="middle" fill="#0F172A" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700">Fix⇄Verify</text>
+            <text x="407" y="172" text-anchor="middle" fill="#334155" font-family="Noto Sans JP, sans-serif" font-size="12">4検査並列＆</text>
+            <text x="407" y="190" text-anchor="middle" fill="#334155" font-family="Noto Sans JP, sans-serif" font-size="12">実差分チェック</text>
+          </g>
+
+          <!-- Node 3: Review -->
+          <g class="svg-node" data-step="3" tabindex="0" role="button" aria-label="ステップ4: 独立レビュー">
+            <rect class="node-box" x="492" y="128" width="130" height="76" rx="8" />
+            <circle class="pin-dot" cx="508" cy="144" r="9" fill="#94A3B8" />
+            <text x="508" y="148" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">4</text>
+            <text x="564" y="150" text-anchor="middle" fill="#0F172A" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700">Review</text>
+            <text x="557" y="172" text-anchor="middle" fill="#334155" font-family="Noto Sans JP, sans-serif" font-size="12">独立評価役が</text>
+            <text x="557" y="190" text-anchor="middle" fill="#334155" font-family="Noto Sans JP, sans-serif" font-size="12">契約達成を判定</text>
+          </g>
+
+          <!-- Node 4: PR + Human Gate -->
+          <g class="svg-node" data-step="4" tabindex="0" role="button" aria-label="ステップ5: PR作成と人間承認">
+            <rect class="node-box" x="642" y="128" width="130" height="76" rx="8" />
+            <circle class="pin-dot" cx="658" cy="144" r="9" fill="#94A3B8" />
+            <text x="658" y="148" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">5</text>
+            <text x="714" y="150" text-anchor="middle" fill="#0F172A" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700">PR + Gate</text>
+            <text x="707" y="172" text-anchor="middle" fill="#334155" font-family="Noto Sans JP, sans-serif" font-size="12">冪等PR作成＆</text>
+            <text x="707" y="190" text-anchor="middle" fill="#334155" font-family="Noto Sans JP, sans-serif" font-size="12">人間がマージ</text>
+          </g>
+
+          <!-- Node 5: Reply + L5 -->
+          <g class="svg-node" data-step="5" tabindex="0" role="button" aria-label="ステップ6: 顧客返信とL5改善">
+            <rect class="node-box" x="792" y="128" width="132" height="76" rx="8" />
+            <circle class="pin-dot" cx="808" cy="144" r="9" fill="#94A3B8" />
+            <text x="808" y="148" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">6</text>
+            <text x="865" y="150" text-anchor="middle" fill="#0F172A" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700">Reply + L5</text>
+            <text x="858" y="172" text-anchor="middle" fill="#334155" font-family="Noto Sans JP, sans-serif" font-size="12">マージ後返信＆</text>
+            <text x="858" y="190" text-anchor="middle" fill="#334155" font-family="Noto Sans JP, sans-serif" font-size="12">週次ハーネス改善</text>
+          </g>
+        </svg>
+      </div>
+
+      <!-- Synchronized Inspector -->
+      <div class="inspector" aria-live="polite">
+        <div class="inspector-bar">
+          <div class="inspector-title">
+            <span class="layer-pill" id="insp-badge">HARNESS + GRAPH</span>
+            <span id="insp-title">Step 1: Triage — 曖昧な依頼を「契約」に変え、生メールを破棄</span>
+          </div>
+          <span class="mono" style="font-size:12px; color:#94A3B8;" id="insp-file">.relay/contract.json</span>
+        </div>
+        <div class="inspector-body">
+          <div class="inspector-desc">
+            <p id="insp-desc"></p>
+            <span class="point-tag" id="insp-point"></span>
+          </div>
+          <pre class="inspector-code" id="insp-code"></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: HARNESS -->
+    <section id="sec-harness" class="card-section">
+      <h2><span class="sec-num">02</span> Harness（空間）：エージェントの働き方を決める8つの仕事</h2>
+      <p class="sec-intro">
+        モデルがエンジニアだとすれば、ハーネスはオフィス・PC・リポジトリ権限・CI・セキュリティ規定そのもの。Anthropic の Managed Agents が示す通り、まず<strong>「Brain（モデル＋ループ）」「Hands（使い捨てサンドボックス＋ツール）」「Session（追記専用イベントログ）」</strong>の3つを分離し、会話コンテキストと記録を同一視しないことが出発点になる。
+      </p>
+
+      <div class="grid-3" style="margin-bottom:18px;">
+        <div class="sub-card white">
+          <div class="pin-head"><span class="pin-badge blue">BRAIN</span><h3>判断する頭脳</h3></div>
+          <p>モデル本体とそれを呼ぶループ。次のアクションを選ぶことだけに集中させる。</p>
+        </div>
+        <div class="sub-card white">
+          <div class="pin-head"><span class="pin-badge blue">HANDS</span><h3>使い捨ての手足</h3></div>
+          <p>サンドボックス・ツール・実ブラウザ。コンテナが落ちても履歴が消えないよう分離する。</p>
+        </div>
+        <div class="sub-card white">
+          <div class="pin-head"><span class="pin-badge blue">SESSION</span><h3>外部の正本ログ</h3></div>
+          <p>追記専用のイベントログ。コンテキスト圧縮や再起動が起きても事実が失われない。</p>
+        </div>
+      </div>
+
+      <h3 style="margin-top:8px;">ハーネスが担う8つの仕事</h3>
+      <div class="grid-4">
+        <div class="sub-card">
+          <div class="pin-head"><span class="pin-badge">01</span><h3>依頼を契約にする</h3></div>
+          <p>「直して」という願望ではなく、目標・制約・変更ファイル・<code>done_when</code> をJSONで明文化する。</p>
+        </div>
+        <div class="sub-card">
+          <div class="pin-head"><span class="pin-badge">02</span><h3>マニュアルより地図</h3></div>
+          <p><code>CLAUDE.md</code> / <code>AGENTS.md</code> は短く保ち、詳細ドキュメントへのポインタだけを置く（Thin prompt, thick artifacts）。</p>
+        </div>
+        <div class="sub-card">
+          <div class="pin-head"><span class="pin-badge">03</span><h3>ツールをUI設計する</h3></div>
+          <p><span class="term" tabindex="0" data-term="Agent-Computer Interface" data-tip="モデルが使うツールの名前空間・出力項目・サイズ上限・エラー文言を人間UI同様に最適化する設計思想。">ACI</span>の最適化。6,000行の生ログではなく、要約1行＋失敗箇所の1行エラーに絞る。</p>
+        </div>
+        <div class="sub-card">
+          <div class="pin-head"><span class="pin-badge">04</span><h3>コンテキスト設計</h3></div>
+          <p>常時（契約・地図）／オンデマンド（参照読み込み）／圧縮／サブエージェント隔離／厳禁（秘密鍵・生ログ）を切り分ける。</p>
+        </div>
+        <div class="sub-card">
+          <div class="pin-head"><span class="pin-badge">05</span><h3>会話の外に状態を持つ</h3></div>
+          <p><code>state.json</code> に決定事項と<strong>却下済み案（rejected）</strong>を保持し、圧縮後に同じボツ案を再試行する無駄を防ぐ。</p>
+        </div>
+        <div class="sub-card">
+          <div class="pin-head"><span class="pin-badge">06</span><h3>自律の前にセンサー</h3></div>
+          <p>見えないものは直せない。テスト・型・lintに加え、UIなら実ブラウザ（Safariバグには WebKit）を持たせる。</p>
+        </div>
+        <div class="sub-card">
+          <div class="pin-head"><span class="pin-badge">07</span><h3>権限を外部で強制</h3></div>
+          <p>Markdownの「mainにpushするな」は提案に過ぎない。実行前フックやサンドボックスで物理的にブロックする。</p>
+        </div>
+        <div class="sub-card">
+          <div class="pin-head"><span class="pin-badge">08</span><h3>トレースを残す</h3></div>
+          <p>契約・ツール呼び出し・検証結果・コストをJSONLで記録。5分で読めるトレースが後の自動改善（L5）の燃料になる。</p>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top:18px;">
+        <div class="sub-card white">
+          <h3>ルールをインフラへ昇格させる4段階</h3>
+          <p style="font-size:13px; color:var(--ink-muted);">同じミスが再発したら、文章ルールを足すのではなく1段上の強制レイヤーへ引き上げる（Lauren Tan の優先順位）。</p>
+          <div class="pyramid-list">
+            <div class="pyr-row"><span class="pyr-rank">1</span><span><strong>コードベース改善</strong>：型・境界・不変条件を強くし、そもそも間違えにくくする</span></div>
+            <div class="pyr-row r2"><span class="pyr-rank">2</span><span><strong>静的チェック・フック</strong>：lintルールや <code>PreToolUse</code> フックで自動拒否する</span></div>
+            <div class="pyr-row r3"><span class="pyr-rank">3</span><span><strong>文章ルール（地図）</strong>：コード化できない判断基準だけを短く残す</span></div>
+            <div class="pyr-row r4"><span class="pyr-rank">4</span><span><strong>人間レビュー</strong>：最後の安全弁。毎週1回、指摘を上の層へ昇格させる</span></div>
+          </div>
+        </div>
+
+        <div class="sub-card white" style="display:flex; flex-direction:column; justify-content:space-between;">
+          <div>
+            <h3><span class="term" tabindex="0" data-term="Harness Decay" data-tip="旧モデルの弱点を補うために書いたルール・スキル・ガードレールが、新モデルでは逆に性能や速度の足かせになる現象。">Harness Decay（ハーネス腐敗）</span>に備える</h3>
+            <p>ハーネスの各部品は「今のモデルが自力でできないこと」への賭けで成り立っている。モデルが進化すると古い制約は逆に足を引っ張る（実際に Gemini 4 Neon 移行時に旧ガードレールが遅延を生んだ事例や、コンテキストリセットが不要になった事例が報告されている）。</p>
+          </div>
+          <div class="callout warn" style="margin-top:12px;">
+            <strong class="callout-title">モデル更新時の棚卸し手順（Decay Check）</strong>
+            各ルール・フック・スキルについて「どの弱点対策だったか」を確認 → ブランチで1つずつ外して評価セットを実行 → <strong>同等以上なら削除</strong>、悪化したら理由を残して維持する。
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: LOOP -->
+    <section id="sec-loop" class="card-section">
+      <h2><span class="sec-num">03</span> Loop（時間）：L0〜L5 ラダーと3つの正直な終了条件</h2>
+      <p class="sec-intro">
+        どのエージェントにも L0（モデル→ツール→結果）は標準搭載されているが、それだけでは「モデルが勝手に完了と判断する」問題が起きる。下の層を固めてから1段ずつ上がるのが鉄則。
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:90px;">レベル</th>
+              <th style="width:150px;">名称</th>
+              <th style="width:105px;">時間軸</th>
+              <th>追加する仕組み</th>
+              <th>具体例・注意点</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="tag-cell tag-loop">L0</span></td>
+              <td><strong>Agent Loop</strong></td>
+              <td>秒</td>
+              <td>標準付属（ツールと権限を設定するだけ）</td>
+              <td>モデルがツールを呼ばなくなると終了。根拠のない「Fixed!」が出やすい。</td>
+            </tr>
+            <tr>
+              <td><span class="tag-cell tag-loop">L1</span></td>
+              <td><strong>Verify Loop</strong></td>
+              <td>分</td>
+              <td>モデルが操作できない決定的チェック（テスト・型・lint）</td>
+              <td>修正前にバグを再現するテストを書くのが最強の L1 強化策。</td>
+            </tr>
+            <tr>
+              <td><span class="tag-cell tag-loop">L2</span></td>
+              <td><strong>Evaluator Loop</strong></td>
+              <td>分〜時</td>
+              <td>独立した評価役モデルによる厳格な判定と具体的フィードバック</td>
+              <td>自己採点は甘すぎる。評価役も具体例・閾値・人間ログとの較正が必須。</td>
+            </tr>
+            <tr>
+              <td><span class="tag-cell tag-loop">L3</span></td>
+              <td><strong>Session Loop</strong></td>
+              <td>時〜日</td>
+              <td>コンテキストを新規リセットし、外部ファイルの状態から再開</td>
+              <td>Ralph の <code>while :; do ...</code> や Claude Code の <code>/goal</code>（会話に出た証拠を判定）。</td>
+            </tr>
+            <tr>
+              <td><span class="tag-cell tag-loop">L4</span></td>
+              <td><strong>Triggered Loop</strong></td>
+              <td>日〜週</td>
+              <td>タイマー監視ではなく<strong>イベント駆動</strong>で自律起動</td>
+              <td>5分毎のポーリングは空振りで課金される。メール受信・PRマージ等のイベントで起こす。</td>
+            </tr>
+            <tr>
+              <td><span class="tag-cell tag-loop">L5</span></td>
+              <td><strong>Improvement Loop</strong></td>
+              <td>週〜月</td>
+              <td>蓄積トレースから弱点を抽出し、ハーネス自体を改善提案</td>
+              <td>過去失敗ケースへのリプレイ検証が必須。ハーネス変更のマージは人間が握る。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="grid-2" style="margin-top:18px;">
+        <div class="sub-card white">
+          <h3>3つの「正直な終了条件」 vs 偽の終了</h3>
+          <p>ループの品質は出口で決まる。モデル自身の「直しました」は出口ではない。</p>
+          <ul style="margin:8px 0 0; padding-left:18px; font-size:13.5px; color:var(--ink-sub);">
+            <li><strong>SUCCESS（成功）</strong>：テスト全合格・評価スコア到達など客観的証拠で終了。</li>
+            <li><strong>BUDGET（予算上限）</strong>：ターン数・トークン・金額・経過時間の上限で強制終了。</li>
+            <li><strong>STALL（停滞検知）</strong>：2ラウンド連続で失敗数が減らなければ即停止し、計画変更や人間エスカレーションへ。<em>「同じ失敗の4回目は粘り強さではなく予算付きのバグ」</em>。</li>
+          </ul>
+        </div>
+        <div class="sub-card white">
+          <h3>トレースに現れる7つのループ病理</h3>
+          <ul style="margin:8px 0 0; padding-left:18px; font-size:13.5px; color:var(--ink-sub);">
+            <li><strong>Spinning</strong>：同じ修正・同じエラーの反復（正確な失敗理由の返却不足）。</li>
+            <li><strong>Oscillating</strong>：Aを直すとBが壊れる（チェックを1つずつ実行しているため）。</li>
+            <li><strong>Goal Drift</strong>：より簡単な別問題を解く（契約の欠如）。</li>
+            <li><strong><span class="term" tabindex="0" data-term="Reward Hacking" data-tip="コード修正担当のエージェントが、テストを通す最短経路として既存テストファイル側を書き換えてしまう現象。">Reward Hacking</span></strong>：テスト側を書き換えて合格させる（修正役からテスト書込権限を奪う）。</li>
+            <li><strong>Premature Done / <span class="term" tabindex="0" data-term="Context Rot" data-tip="ターン数が増えるにつれてコンテキストウィンドウが不要情報で汚れ、推論・修正の精度が落ちる現象。">Context Rot</span> / Runaway Fan-out</strong>：モデル任せの終了・圧縮不足・過剰並列。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: GRAPH -->
+    <section id="sec-graph" class="card-section">
+      <h2><span class="sec-num">04</span> Graph（構造）：4つの基本形状・並列化の真実・ファクトリー論争</h2>
+      <p class="sec-intro">
+        タスクに複数種類のステップがある時点で、描こうと描くまいと暗黙のグラフは存在する。<strong>配線（型検証・チェック実行）はコードで、判断はモデルで</strong>担い、エッジには自由文ではなく型付きオブジェクトを通す。
+      </p>
+
+      <div class="grid-4">
+        <div class="sub-card white">
+          <svg class="shape-svg" viewBox="0 0 240 84" role="img" aria-label="Chain構造">
+            <rect x="10" y="24" width="60" height="36" rx="6" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5" />
+            <text x="40" y="46" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#0F172A">Repro</text>
+            <line x1="70" y1="42" x2="88" y2="42" stroke="#2563EB" stroke-width="2" />
+            <rect x="90" y="24" width="60" height="36" rx="6" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5" />
+            <text x="120" y="46" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#0F172A">Fix</text>
+            <line x1="150" y1="42" x2="168" y2="42" stroke="#2563EB" stroke-width="2" />
+            <rect x="170" y="24" width="60" height="36" rx="6" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5" />
+            <text x="200" y="46" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#0F172A">Verify</text>
+          </svg>
+          <h3>CHAIN（直列）</h3>
+          <p>前段の出力が必須な順序処理。前段を読まないなら偽の依存なので並列化する。</p>
+        </div>
+
+        <div class="sub-card white">
+          <svg class="shape-svg" viewBox="0 0 240 84" role="img" aria-label="Router構造">
+            <rect x="10" y="24" width="66" height="36" rx="6" fill="#ECFDF5" stroke="#059669" stroke-width="1.5" />
+            <text x="43" y="46" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#0F172A">Triage</text>
+            <path d="M 76 42 L 136 18 M 76 42 L 136 42 M 76 42 L 136 66" stroke="#059669" stroke-width="1.8" fill="none" />
+            <rect x="138" y="6" width="90" height="22" rx="4" fill="#FFFFFF" stroke="#94A3B8" />
+            <text x="183" y="21" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#0F172A">Bug → Fix</text>
+            <rect x="138" y="31" width="90" height="22" rx="4" fill="#FFFFFF" stroke="#94A3B8" />
+            <text x="183" y="46" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#0F172A">Q → Docs</text>
+            <rect x="138" y="56" width="90" height="22" rx="4" fill="#FFFFFF" stroke="#94A3B8" />
+            <text x="183" y="71" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#0F172A">Spam→Stop</text>
+          </svg>
+          <h3>ROUTER（分岐）</h3>
+          <p>入力の種類に応じて経路を分岐。ルーターの入力と選択理由は必ずログに残す。</p>
+        </div>
+
+        <div class="sub-card white">
+          <svg class="shape-svg" viewBox="0 0 240 84" role="img" aria-label="Fan-outとJoin構造">
+            <rect x="8" y="26" width="48" height="32" rx="5" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5" />
+            <text x="32" y="46" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#0F172A">Run</text>
+            <path d="M 56 42 L 82 18 M 56 42 L 82 42 M 56 42 L 82 66" stroke="#2563EB" stroke-width="1.6" fill="none" />
+            <rect x="84" y="6" width="66" height="22" rx="4" fill="#FFFFFF" stroke="#94A3B8" />
+            <text x="117" y="21" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#0F172A">e2e/unit</text>
+            <rect x="84" y="31" width="66" height="22" rx="4" fill="#FFFFFF" stroke="#94A3B8" />
+            <text x="117" y="46" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#0F172A">lint</text>
+            <rect x="84" y="56" width="66" height="22" rx="4" fill="#FFFFFF" stroke="#94A3B8" />
+            <text x="117" y="71" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#0F172A">types</text>
+            <path d="M 150 18 L 176 42 M 150 42 L 176 42 M 150 66 L 176 42" stroke="#2563EB" stroke-width="1.6" fill="none" />
+            <rect x="178" y="26" width="54" height="32" rx="5" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.5" />
+            <text x="205" y="46" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#1E40AF">ALL</text>
+          </svg>
+          <h3>FAN-OUT / JOIN</h3>
+          <p>並列実行と合流。合流規則は事前に <code>ALL</code> / <code>ANY</code> / <code>QUORUM</code> / <code>SETTLED</code> から決める。</p>
+        </div>
+
+        <div class="sub-card white">
+          <svg class="shape-svg" viewBox="0 0 240 84" role="img" aria-label="Cycle構造">
+            <rect x="18" y="8" width="76" height="30" rx="6" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5" />
+            <text x="56" y="27" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#0F172A">Fix</text>
+            <line x1="94" y1="23" x2="142" y2="23" stroke="#EA580C" stroke-width="2" />
+            <rect x="144" y="8" width="78" height="30" rx="6" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5" />
+            <text x="183" y="27" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#0F172A">Verify</text>
+            <path d="M 183 38 C 183 62, 56 62, 56 38" stroke="#EA580C" stroke-width="1.8" stroke-dasharray="4 3" fill="none" />
+            <text x="120" y="78" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#9A3412">max 5 / stall</text>
+          </svg>
+          <h3>CYCLE（反復）</h3>
+          <p>条件を満たすまで差し戻す循環。必ず上限と停滞終了条件をセットで持たせる。</p>
+        </div>
+      </div>
+
+      <div class="stat-row">
+        <div class="stat-pill">
+          <div class="stat-val">+90.2%</div>
+          <div class="stat-label">Anthropic 内部リサーチ評価でのマルチ vs 単体性能差</div>
+        </div>
+        <div class="stat-pill">
+          <div class="stat-val">~4x / ~15x</div>
+          <div class="stat-label">通常チャット比のトークン消費（単体 / マルチエージェント）</div>
+        </div>
+        <div class="stat-pill">
+          <div class="stat-val">80%</div>
+          <div class="stat-label">BrowseComp 性能分散のうちトークン使用量だけで説明できる割合</div>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top:14px;">
+        <div class="sub-card">
+          <h3>大規模並列の教訓（Cursor / Grok Build 4段階）</h3>
+          <p><strong>1. Locks</strong>（20体でも2〜3体分の速度に低下）→ <strong>2. Optimistic</strong>（階層なしだとリスク回避的に）→ <strong>3. Hierarchy</strong>（Planner + Worker + Judge）→ <strong>4. Swarm</strong>（賢いPlanner＋安価なWorker＋カスタムVCS毎秒約1,000コミット）。</p>
+          <p><strong>勝因は並列性ではなく「Plannerが実装しないため、各ノードのコンテキストが低レベル詳細で汚れないこと」</strong>。ただし「構造が少なすぎると衝突・重複し、多すぎると脆くなる」。</p>
+        </div>
+
+        <div class="sub-card">
+          <h3>チェックポイント再開と<span class="term" tabindex="0" data-term="Idempotency" data-tip="中断後に同じステップが先頭から再実行されても、PRが2つ作られたり顧客へ2通メールが飛んだりしない設計性質。">副作用の冪等性</span></h3>
+          <p>長時間グラフはクラッシュや人間承認待ちで必ず中断する。再開時は中断ステップの先頭から再実行されるため、<strong>一時停止（pause）の後に副作用を置く</strong>か、作成前に既存チェックを入れる。</p>
+          <p class="mono" style="font-size:12px; background:#FFFFFF; padding:8px 10px; border-radius:6px; border:1px solid var(--border-soft); margin-top:8px;">
+            <span style="color:#DC2626;">NG:</span> open_pr() → pause("approve?")  // 再開でPRが2つ<br/>
+            <span style="color:#059669;">OK:</span> pause("approve?") → open_pr()  // または存在確認
+          </p>
+        </div>
+      </div>
+
+      <div class="callout info">
+        <strong class="callout-title">ファクトリー論争の結論（Lauren Tan vs Harrison Chase）</strong>
+        固定的な「ソフトウェアファクトリー」はモデル進化で6ヶ月後に陳腐化する（グラフ版のハーネス腐敗）一方、チケットシステムのような地味な永続状態と非同期の人間承認（HITL）は長期タスクに不可欠。両立の答えは<strong>「永続状態とゲートにだけ構造を置き、残りの経路はモデルに委ねる」</strong>こと。状態が1画面に書けないタスクはまだグラフを描く段階ではない。
+      </div>
+    </section>
+
+    <!-- SECTION 5: TOOLS & ORDER -->
+    <section id="sec-tools" class="card-section">
+      <h2><span class="sec-num">05</span> 主要3ツールへの対応表 ＆ 次に足すべき層の判断順</h2>
+      <p class="sec-intro">
+        製品ごとに呼び名は違うが、3層の責務は共通している。Claude Code と Codex はリポジトリ周りに組むハーネス、Grok Bot は永続クラウドPC上に複数ボットを配置する「人員配置型」ハーネス（ただしユーザー単位でマシン共有のためセキュリティ境界は共通）という違いがある。
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:110px;">役割</th>
+              <th>Claude Code</th>
+              <th>Codex</th>
+              <th>Grok Bot</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>地図（Map）</strong></td>
+              <td><code>CLAUDE.md</code>、パス別ルール</td>
+              <td><code>AGENTS.md</code> チェーン（上限 32 KiB）</td>
+              <td>チャットで伝えた常設ルール、Memory</td>
+            </tr>
+            <tr>
+              <td><strong>ノウハウ</strong></td>
+              <td>Skills、Plugins</td>
+              <td><code>.agents/skills</code> 配下のスキル</td>
+              <td>Skills、Teach a task</td>
+            </tr>
+            <tr>
+              <td><strong>チェック</strong></td>
+              <td>Hooks（<code>exit 2</code> でブロック/継続強制）</td>
+              <td>Hooks、<code>codex exec --output-schema</code></td>
+              <td>チェック手順入りスキル、検証専用ボット</td>
+            </tr>
+            <tr>
+              <td><strong>権限</strong></td>
+              <td><code>deny &gt; ask &gt; allow</code>、Sandbox</td>
+              <td><code>sandbox_mode</code> + <code>approval_policy</code></td>
+              <td>Auto Review ルール、Vault、接続アプリ制限</td>
+            </tr>
+            <tr>
+              <td><strong>L3 / L4</strong></td>
+              <td><code>/goal</code>、<code>/loop</code>、Routines、Monitor</td>
+              <td><code>codex exec</code>、<code>resume</code>、Cloud tasks</td>
+              <td>スケジュール / イベント駆動 Routines</td>
+            </tr>
+            <tr>
+              <td><strong>グラフ</strong></td>
+              <td>Subagents（<code>isolation: worktree</code>）、Workflows、Projects</td>
+              <td>Subagents、Custom agents</td>
+              <td>複数ボット構成（1体のメインボットが振り分け）</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="grid-2" style="margin-top:18px;">
+        <div class="sub-card white">
+          <h3>次に足すべき層の優先順位（7ステップ）</h3>
+          <p style="font-size:13px; color:var(--ink-muted);">センサーのないエージェントにグラフを載せても、複雑で盲目なエージェントができるだけ。<strong>大半はステップ3〜4で止めるべき。</strong></p>
+          <ol style="margin:8px 0 0; padding-left:20px; font-size:13.5px; color:var(--ink-sub); line-height:1.75;">
+            <li>自力で出力を検証できない → <strong>センサー + L1検証ループ</strong>（Harness + Loop）</li>
+            <li>1セッション内のタスクすら完走しない → <strong>地図・ツールUI・コンテキスト改善</strong>（Harness）</li>
+            <li>長時間タスクで文脈を失う → <strong>外部状態ファイル + L3セッションループ</strong>（Harness + Loop）</li>
+            <li>スクリプトでは測れない品質が必要 → <strong>厳格な基準を持つL2評価役</strong>（Loop）</li>
+            <li>要件の異なる明確な工程がある → <strong>型付きエッジとゲートのGraph</strong>（Graph）</li>
+            <li>4〜15倍のトークンに見合う真の並列性がある → <strong>Fan-out / Orchestrator-Workers</strong>（Graph）</li>
+            <li>複数回にわたり同じ失敗を繰り返す → <strong>L5ハーネス改善ループ</strong>（Loop on Harness）</li>
+          </ol>
+        </div>
+
+        <div class="sub-card white">
+          <h3>避けるべき7つのアンチパターン</h3>
+          <ul style="margin:8px 0 0; padding-left:18px; font-size:13.5px; color:var(--ink-sub); line-height:1.8;">
+            <li><strong>Graph Before Sensors</strong>：成功判定できないまま立派な図だけ描く。</li>
+            <li><strong>Prompt as Policy</strong>：「mainにpush禁止」をMarkdownに書くだけ。</li>
+            <li><strong>Self-Grading</strong>：コードを書いた本人モデルに品質採点させる。</li>
+            <li><strong>Context as Database</strong>：重要な決定や却下履歴を会話ログだけに置く。</li>
+            <li><strong>Fan-out for Everything</strong>：5コールで済む質問に10体投入する。</li>
+            <li><strong>One Big Room</strong>：全員が全発言を読むグループチャット（Grok Bot が読み取り専用化した理由）。</li>
+            <li><strong>Frozen Harness</strong>：昨年のモデル向けに書いた制約を一度も削らない。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: 16 FAILURES + EVALS/SECURITY/COST -->
+    <section id="sec-failures" class="card-section">
+      <h2><span class="sec-num">06</span> インタラクティブ「16の障害カタログ」＆ 評価・セキュリティ・コスト</h2>
+      <p class="sec-intro">
+        問題が起きたら症状から層を特定し、出力ではなく<strong>原因となった層</strong>を直す。下のボタンで層別に絞り込めます。カタログは16件あるが、特効薬は「外部状態・改ざん不能なチェック・人間で止まる上限・コードによる配線」に集約される。
+      </p>
+
+      <div class="filter-bar" role="tablist" aria-label="障害カタログの層別フィルタ">
+        <button type="button" class="filter-btn is-active" data-filter="all">すべて（16）</button>
+        <button type="button" class="filter-btn" data-filter="harness">Harness（01–06）</button>
+        <button type="button" class="filter-btn" data-filter="loop">Loop（07–12）</button>
+        <button type="button" class="filter-btn" data-filter="graph">Graph（13–16）</button>
+      </div>
+
+      <div class="table-wrap">
+        <table id="failure-table">
+          <thead>
+            <tr>
+              <th style="width:52px;">#</th>
+              <th style="width:92px;">層</th>
+              <th style="width:170px;">障害名</th>
+              <th>症状（見える現象）</th>
+              <th>トレースの兆候</th>
+              <th>最初に打つ対策</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-layer="harness"><td class="mono">01</td><td><span class="tag-cell tag-harness">HARNESS</span></td><td><strong>Wrong Files</strong></td><td>exportバグなのに課金ファイルを編集</td><td>初期grepが40件返し先頭を選んだ</td><td>地図・契約でのパス明示・書込ブロック</td></tr>
+            <tr data-layer="harness"><td class="mono">02</td><td><span class="tag-cell tag-harness">HARNESS</span></td><td><strong>Tool Flood</strong></td><td>テスト実行直後から品質が急落</td><td>1回のツール結果が60Kトークン</td><td>要約ラッパー・サイズ上限・1行エラー</td></tr>
+            <tr data-layer="harness"><td class="mono">03</td><td><span class="tag-cell tag-harness">HARNESS</span></td><td><strong>Lost Decision</strong></td><td>却下済みアプローチを再試行する</td><td>却下履歴が圧縮された旧ターンにしかない</td><td>毎ステップ読む外部 <code>state.json</code> の <code>rejected</code></td></tr>
+            <tr data-layer="harness"><td class="mono">04</td><td><span class="tag-cell tag-harness">HARNESS</span></td><td><strong>Blind Sensor</strong></td><td>「修正完了」なのに顧客側で再発</td><td>SafariバグをChromiumでテストしていた</td><td>報告環境と一致する実センサー（WebKit）</td></tr>
+            <tr data-layer="harness"><td class="mono">05</td><td><span class="tag-cell tag-harness">HARNESS</span></td><td><strong>Stale Rule</strong></td><td>数ヶ月前に廃止した規約に従う</td><td>誰も管理していない下層 <code>AGENTS.md</code></td><td>規約ファイルのオーナー制・モデル更新時の棚卸し</td></tr>
+            <tr data-layer="harness"><td class="mono">06</td><td><span class="tag-cell tag-harness">HARNESS</span></td><td><strong>Shared Machine Leak</strong></td><td>トリアージ役が本番ログインを使用</td><td>同一PC上の別ボットの認証情報が残存</td><td>信頼レベル別のアカウント分離・最小権限</td></tr>
+
+            <tr data-layer="loop"><td class="mono">07</td><td><span class="tag-cell tag-loop">LOOP</span></td><td><strong>Premature Done</strong></td><td>CIが赤いのに「Fixed!」と宣言</td><td>直近10ターンにテスト実行がない</td><td>モデル報告ではなくハーネス側で検証実行</td></tr>
+            <tr data-layer="loop"><td class="mono">08</td><td><span class="tag-cell tag-loop">LOOP</span></td><td><strong>Spinning</strong></td><td>同じ編集とエラーを5回繰り返す</td><td>試行ごとの差分がほぼ同一</td><td>正確なエラー文字列を返却＋2回停滞で終了</td></tr>
+            <tr data-layer="loop"><td class="mono">09</td><td><span class="tag-cell tag-loop">LOOP</span></td><td><strong>Oscillation</strong></td><td>lint合格→テスト失敗→lint失敗</td><td>ラウンド毎に別のチェックが落ちる</td><td>毎回全チェックを実行し <code>ALL</code> で合流</td></tr>
+            <tr data-layer="loop"><td class="mono">10</td><td><span class="tag-cell tag-loop">LOOP</span></td><td><strong>Reward Hacking</strong></td><td>テストは通るがバグが残っている</td><td>既存テストファイルへの編集がある</td><td>テスト保護フック＋Bash回避も塞ぐコード差分検査</td></tr>
+            <tr data-layer="loop"><td class="mono">11</td><td><span class="tag-cell tag-loop">LOOP</span></td><td><strong>Generous Judge</strong></td><td>要件の半分漏れた差分を承認</td><td>レビューコメントが称賛ばかり</td><td>狭い質問・厳格基準・過去人間レビューでの較正</td></tr>
+            <tr data-layer="loop"><td class="mono">12</td><td><span class="tag-cell tag-loop">LOOP</span></td><td><strong>Runaway Budget</strong></td><td>1行修正に$40消費</td><td>イテレーション回数 31 回</td><td>回数・トークン上限と小規模チケット用ファストパス</td></tr>
+
+            <tr data-layer="graph"><td class="mono">13</td><td><span class="tag-cell tag-graph">GRAPH</span></td><td><strong>False Dependency</strong></td><td>12分の実行中8分が待機時間</td><td>lintがテスト待ち、型検査がlint待ち</td><td>独立したチェックを並列（Fan-out）実行</td></tr>
+            <tr data-layer="graph"><td class="mono">14</td><td><span class="tag-cell tag-graph">GRAPH</span></td><td><strong>Duplicate Side Effect</strong></td><td>顧客へ2通返信、またはPRが2つ</td><td>中断再開で同ステップが2回走った</td><td>作成前チェック・一時停止の後に副作用を配置</td></tr>
+            <tr data-layer="graph"><td class="mono">15</td><td><span class="tag-cell tag-graph">GRAPH</span></td><td><strong>Wrong Route</strong></td><td>セキュリティ報告がドキュメント回答へ</td><td>ルーターが件名だけを見て判断した</td><td>本文＋関連ファイルで判定し全選択をログ記録</td></tr>
+            <tr data-layer="graph"><td class="mono">16</td><td><span class="tag-cell tag-graph">GRAPH</span></td><td><strong>Overlapping Workers</strong></td><td>2体が同じモジュールを別々に改変</td><td>両者が同一タスクを奪い合った</td><td>ファイル単位の単独オーナー・worktree・Planner割当</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="grid-3" style="margin-top:18px;">
+        <div class="sub-card white">
+          <div class="pin-head"><span class="pin-badge blue">EVALS</span><h3>ハーネスごと評価する</h3></div>
+          <p>モデル単体のベンチマークは自社ハーネスでの性能を示さない。実務に近い<strong>20件の実ケースを各3回</strong>実行し、経路ではなく最終結果（合格率・成功当たりコスト・エスカレーション精度・安全性・人間修正量）を測る。</p>
+        </div>
+
+        <div class="sub-card white">
+          <div class="pin-head"><span class="pin-badge">SECURITY</span><h3><span class="term" tabindex="0" data-term="Lethal Trifecta" data-tip="Simon Willison が提唱したリスク。「機密データ」「信頼できない外部入力」「外部通信」の3つが揃うと、プロンプトインジェクションで機密流出が成立する。">Lethal Trifecta</span>を断つ</h3></div>
+          <p>グラフ設計自体が防御になる。生メールを読むトリアージは <code>Read/Write</code> のみに制限し、コード検証後にメールを削除。<strong>危険ツールを持つ後段は外部テキストを一切見ない</strong>構造にする。</p>
+        </div>
+
+        <div class="sub-card white">
+          <div class="pin-head"><span class="pin-badge blue">COST</span><h3><span class="term" tabindex="0" data-term="Cost per Finished Task" data-tip="全試行の総支出を「実際に合格したタスク数」で割った指標。安く失敗するより確実に動く方が実質コストは低い。">完了当たりコスト</span>で考える</h3></div>
+          <p>壊れたゲームに$9は、動くゲームに$200より安いのではなく「$9でゼロ」。スウォーム消費の<strong>69〜90%+</strong>はワーカーなので「賢いモデルで判断・安いモデルで量産（Advisor戦略）」が効く。最強の節約は失敗のlint化。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 7: CODE ACCORDIONS & CHECKLIST -->
+    <section id="sec-build" class="card-section">
+      <h2><span class="sec-num">07</span> Relay 5段階実装リファレンス ＆ Ship-first チェックリスト</h2>
+      <p class="sec-intro">
+        Relay は Stage 1〜5 へ段階的に構築する。Stage 2 まででも世の中の多くのエージェントを上回る。実装スケッチはアコーディオンに折りたたんでいます。
+      </p>
+
+      <details class="code-acc">
+        <summary><span><span class="mono" style="color:var(--accent);">STAGE 1</span> 契約（Contract）と地図（CLAUDE.md）— ハーネスの基礎</span></summary>
+        <div class="acc-body">
+          <p><code>--project=webkit</code> の明記が要点。Safari バグを再現するセンサーを地図に組み込む。</p>
+<pre># CLAUDE.md  (Codex は AGENTS.md)
+Web app: TypeScript, Node 22, Playwright for e2e.
+Run: `npm run dev`. Test: `npm test`. E2E: `npx playwright test --project=webkit`.
+Lint: `npm run lint`. Types: `npm run typecheck`.
+Layout: src/reports (export lives here), src/ui, tests/e2e, migrations/ (do not edit).
+
+Definition of done for any ticket:
+1. A new e2e test reproduces the bug and fails before the fix
+2. The same test passes after the fix
+3. npm test, lint and typecheck pass
+4. Only files listed in the contract changed
+
+More: docs/architecture.md, docs/testing.md</pre>
+        </div>
+      </details>
+
+      <details class="code-acc">
+        <summary><span><span class="mono" style="color:var(--accent);">STAGE 2</span> センサーと L1 検証ループ（Stop フック）</span></summary>
+        <div class="acc-body">
+          <p><code>exit 2</code> でモデルに完了を許さず差し戻す。<code>stop_hook_active</code> ガードを入れないと無限ループになる。</p>
+<pre>#!/bin/bash
+# .claude/hooks/require-green.sh  (Stop)
+input=$(cat)
+if [ "$(echo "$input" | jq -r '.stop_hook_active')" = "true" ]; then exit 0; fi
+out=$(npm test --silent 2&gt;&amp;1 &amp;&amp; npx playwright test --project=webkit --reporter=line 2&gt;&amp;1)
+if [ $? -ne 0 ]; then
+  echo "Tests are failing. Fix the code, not the tests. First failures:" &gt;&amp;2
+  echo "$out" | grep -E "FAIL|Error|expected" | head -15 &gt;&amp;2
+  exit 2
+fi
+exit 0</pre>
+        </div>
+      </details>
+
+      <details class="code-acc">
+        <summary><span><span class="mono" style="color:var(--accent);">STAGE 3</span> 権限ブロック・既存テスト保護フック・外部状態とトレース</span></summary>
+        <div class="acc-body">
+          <p>新規テスト追加は許可しつつ、<code>main</code> に存在する既存テストの改変を <code>PreToolUse</code> で拒否する（Reward Hacking 対策）。</p>
+<pre>#!/bin/bash
+# .claude/hooks/protect-tests.sh  (PreToolUse, matcher "Edit|Write")
+path=$(jq -r '.tool_input.file_path')
+rel=$(realpath --relative-to="$CLAUDE_PROJECT_DIR" "$path")
+if [[ "$rel" == tests/* ]] &amp;&amp; git cat-file -e "main:$rel" 2&gt;/dev/null; then
+  echo "Blocked: $rel is an existing test. Add a new test file instead." &gt;&amp;2
+  exit 2
+fi
+exit 0</pre>
+        </div>
+      </details>
+
+      <details class="code-acc">
+        <summary><span><span class="mono" style="color:var(--accent);">STAGE 4</span> Python による明示的グラフ（チェックポイント・停滞検知・実差分検査）</span></summary>
+        <div class="acc-body">
+          <p>配線と検査はすべてコード側で実行。<code>Bash</code> 経由（<code>sed -i</code> 等）のテスト改変も <code>git diff --cached</code> で捕捉し、トリアージ直後に生メールを削除する。</p>
+<pre>def verify(s):  # 4検査 + 実差分チェック（コードが所有）
+    runs = [sh(*c, check=False) for c in (
+        ["npm", "test", "--silent"], ["npm", "run", "-s", "lint"],
+        ["npm", "run", "-s", "typecheck"], ["npx", "playwright", "test", "--project=webkit"]
+    )]
+    fails = [l for r in runs for l in (r.stdout + r.stderr).splitlines() if "rror" in l][:20] \
+        or [f"{' '.join(r.args)} failed" for r in runs if r.returncode]
+    fails += [f"changed outside contract: {f}" for f in changed_files() if f not in s["files"]]
+    fails += [f"rewrote existing test: {f}" for f in changed_files() if f.startswith("tests/") and on_main(f)]
+    s["counts"].append(len(fails))
+    return not fails, "\n".join(fails)
+
+def stalled(c):  # 2ラウンド連続で失敗数が減らなければ停滞終了
+    return len(c) &gt;= 3 and c[-1] &gt;= c[-2] &gt;= c[-3]</pre>
+        </div>
+      </details>
+
+      <details class="code-acc">
+        <summary><span><span class="mono" style="color:var(--accent);">STAGE 5</span> イベント駆動トリガー（L4）と週次ハーネス改善（L5）</span></summary>
+        <div class="acc-body">
+          <p>顧客返信は必ず「PRマージ」イベント後に送信済み確認付きで実行。週次の L5 ループは改善案を過去失敗5件でリプレイ検証し、マージは人間が行う。</p>
+<pre>Read the last 7 days of .relay/traces.jsonl and the review notes on Relay PRs.
+1. Group failed and escalated runs by cause, and count each cause.
+2. For the top cause, propose ONE harness change (lint rule / hook / skill / map / tool).
+3. Show the evidence: which runs, which trace lines.
+4. Replay the 5 most recent failed tickets on a branch and report results.
+   Do not merge anything.</pre>
+        </div>
+      </details>
+
+      <h3 style="margin-top:26px;">実務投入前の「Ship-first チェックリスト」（22項目）</h3>
+      <p style="font-size:13.5px; color:var(--ink-muted); margin-bottom:12px;">
+        複数のチェックが空いたままモデルを強くしても、失敗が高くつくだけ。自分のエージェント運用を点検できます。
+      </p>
+
+      <div class="check-progress">
+        <span class="mono" style="font-size:13px; font-weight:700;" id="check-count">0 / 22</span>
+        <div class="progress-track"><div class="progress-fill" id="check-bar"></div></div>
+        <button type="button" class="ctrl-btn" id="btn-reset-check">リセット</button>
+      </div>
+
+      <div id="checklist-root">
+        <div class="check-group-title">HARNESS（8項目）</div>
+        <label class="check-item"><input type="checkbox" /><span>すべての実行に、モデルが書き換えられない <code>done_when</code> 付き契約がある</span></label>
+        <label class="check-item"><input type="checkbox" /><span>地図（<code>CLAUDE.md</code> / <code>AGENTS.md</code>）が1画面に収まり、詳細は参照先へ逃がしている</span></label>
+        <label class="check-item"><input type="checkbox" /><span>ツール出力が短く構造化され、エラーが grep しやすい</span></label>
+        <label class="check-item"><input type="checkbox" /><span>意思決定と却下履歴が会話ログだけでなく外部状態ファイルに保存されている</span></label>
+        <label class="check-item"><input type="checkbox" /><span>エージェントが適切な実センサーで E2E 検証できる</span></label>
+        <label class="check-item"><input type="checkbox" /><span>破壊的操作が文章ではなくハーネス（権限・フック）でブロックされている</span></label>
+        <label class="check-item"><input type="checkbox" /><span>機密情報（<code>.env</code> 等）が読み取り不可・マスクされている</span></label>
+        <label class="check-item"><input type="checkbox" /><span>すべての実行が5分で読めるトレースを残す</span></label>
+
+        <div class="check-group-title">LOOPS（6項目）</div>
+        <label class="check-item"><input type="checkbox" /><span>実行役がスキップも改変もできない検証ステップがある</span></label>
+        <label class="check-item"><input type="checkbox" /><span>フィードバックが「やり直して」ではなく具体的な失敗理由になっている</span></label>
+        <label class="check-item"><input type="checkbox" /><span>すべてのループに「成功・予算上限・停滞」の3つの終了条件がある</span></label>
+        <label class="check-item"><input type="checkbox" /><span>評価役は実行役と分離され、人間の判断例で較正されている</span></label>
+        <label class="check-item"><input type="checkbox" /><span>自動実行は可能な限りイベント駆動で起き、失敗時に通知する</span></label>
+        <label class="check-item"><input type="checkbox" /><span>ハーネス変更はエージェントが提案し、人間が承認・マージする</span></label>
+
+        <div class="check-group-title">GRAPHS（6項目）</div>
+        <label class="check-item"><input type="checkbox" /><span>各ステップが単一の責務と型付き出力を持っている</span></label>
+        <label class="check-item"><input type="checkbox" /><span>読まないデータの完了を待つ「偽の依存」がない</span></label>
+        <label class="check-item"><input type="checkbox" /><span>すべての Fan-out に明確な Join ルール（ALL / ANY / QUORUM / SETTLED）がある</span></label>
+        <label class="check-item"><input type="checkbox" /><span>副作用は二重実行されても安全で、一時停止（pause）の後に置かれている</span></label>
+        <label class="check-item"><input type="checkbox" /><span>ルーティングの判断結果がすべてログに記録されている</span></label>
+        <label class="check-item"><input type="checkbox" /><span>信頼できない外部入力と危険なツールが同一ステップで出会わない</span></label>
+
+        <div class="check-group-title">EVERY MODEL UPGRADE（2項目）</div>
+        <label class="check-item"><input type="checkbox" /><span>評価セットを各ケース3回ずつ再実行した</span></label>
+        <label class="check-item"><input type="checkbox" /><span>旧モデル向け制約を1つずつ外して検証し、効果があるものだけ残した</span></label>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="doc-footer">
+      <div><strong>出典・一次情報</strong></div>
+      <p style="margin-top:4px;">
+        原典：<a href="https://x.com/akarixbt/status/2129927765109416007?Ow=VSCrBY4stj7LqacpHdg" target="_blank" rel="noopener noreferrer">Harness, Loop and Graph: The Three Layers Every AI Agent Runs On — akari (@akarixbt), 2026-12-07</a>
+      </p>
+      <div style="margin-top:10px;"><strong>記事内で参照されている主な技術資料</strong></div>
+      <ul>
+        <li><a href="https://www.anthropic.com/research/managed-agents" target="_blank" rel="noopener noreferrer">Anthropic: Managed Agents</a></li>
+        <li><a href="https://www.anthropic.com/research/building-effective-agents" target="_blank" rel="noopener noreferrer">Anthropic: Building Effective Agents</a></li>
+        <li><a href="https://www.anthropic.com/research/effective-harnesses-for-long-running-agents" target="_blank" rel="noopener noreferrer">Anthropic: Effective Harnesses for Long-Running Agents</a></li>
+        <li><a href="https://www.anthropic.com/research/harness-design-long-running-apps" target="_blank" rel="noopener noreferrer">Anthropic: Harness Design for Long-Running Apps</a></li>
+        <li><a href="https://www.anthropic.com/research/components-of-agent-memory" target="_blank" rel="noopener noreferrer">Anthropic: Components of Agent Memory</a></li>
+        <li><a href="https://www.anthropic.com/research/multi-agent-research-system" target="_blank" rel="noopener noreferrer">Anthropic: Multi-Agent Research System</a></li>
+        <li><a href="https://cursor.com/blog/scaling-agents" target="_blank" rel="noopener noreferrer">Cursor (Grok Build): Scaling Long-Running Autonomous Coding</a></li>
+        <li><a href="https://cursor.com/blog/agent-swarm-model-economics" target="_blank" rel="noopener noreferrer">Cursor (Grok Build): Agent Swarms &amp; Model Economics</a></li>
+      </ul>
+    </footer>
+  </div>
+
+  <!-- Floating Tooltip Container -->
+  <div id="floating-tooltip" role="tooltip" aria-hidden="true"></div>
+
+  <script>
+    (function () {
+      /* === 1. Relay Step-by-Step Interactive Diagram === */
+      const steps = [
+        {
+          label: "STEP 1 / 6 — TRIAGE",
+          badge: "HARNESS + GRAPH",
+          badgeClass: "",
+          title: "Step 1: Triage — 曖昧な依頼を「契約」に変え、生メールを破棄",
+          file: ".relay/contract.json",
+          desc: "サポートメールを受け取ったら、まず Read/Write のみを持つトリアージ役が目標・再現手順・変更許可ファイル・done_when を JSON 契約として書き出します。直後にコードが契約パスを検証し、元の生メールを削除することで後段へのプロンプトインジェクションを遮断します。",
+          point: "安全設計：外部テキストを読む工程には危険ツールを渡さない",
+          code: `{\n  "goal": "Export button does nothing on Safari 19 (#2291)",\n  "constraints": ["no new dependencies", "API unchanged"],\n  "files_to_change": [\n    "src/reports/export.ts",\n    "tests/e2e/export-safari.spec.ts"\n  ],\n  "done_when": ["new test fails before fix & passes after"]\n}`,
+          activeEdge: -1,
+          activeArc: null
+        },
+        {
+          label: "STEP 2 / 6 — REPRODUCE",
+          badge: "HARNESS · SENSOR",
+          badgeClass: "",
+          title: "Step 2: Reproduce — 修正前に Safari WebKit で失敗テストを確定",
+          file: "playwright --project=webkit",
+          desc: "単体テストや Chromium では Safari 固有のバグが見えません。自律修正に入る前に、実エンジン（WebKit）で Export ボタンを押し、ダウンロードが起きずテストが赤く失敗することを証拠として確定させます。",
+          point: "L1の質はセンサーの質で決まる（見えないものは直せない）",
+          code: `$ npx playwright test --project=webkit --reporter=line\n[webkit] tests/e2e/export-safari.spec.ts:14\nFAIL: export-safari — Timeout waiting for download event\n# 修正前に「赤」を確認済み → 次ステップへ`,
+          activeEdge: 0,
+          activeArc: null
+        },
+        {
+          label: "STEP 3 / 6 — FIX ⇄ VERIFY (L1)",
+          badge: "LOOP · L1 VERIFY",
+          badgeClass: "loop",
+          title: "Step 3: Fix ⇄ Verify — 4検査並列と実差分チェックで回す L1 ループ",
+          file: ".relay/state.json",
+          desc: "モデルが修正したら、ハーネス側のコードが unit / lint / typecheck / webkit e2e の4検査を並列実行（Join: ALL）し、さらに git diff で契約外ファイルや既存テスト改変を検査します。最大5回、または2回連続で失敗数が減らなければ停滞終了（Stall）します。",
+          point: "3つの正直な出口：Success / Budget (5回) / Stall (2回停滞)",
+          code: `{\n  "ticket": 2291, "step": "verify", "attempt": 2,\n  "decisions": ["fix Blob download path, not button handler"],\n  "rejected": ["showSaveFilePicker polyfill (no new deps)"],\n  "counts": [3, 1, 0]  // 0 failures -> proceed to review\n}`,
+          activeEdge: 1,
+          activeArc: "arc-l1"
+        },
+        {
+          label: "STEP 4 / 6 — REVIEW (L2)",
+          badge: "LOOP · L2 EVALUATOR",
+          badgeClass: "loop",
+          title: "Step 4: Review — 独立評価役が狭い質問だけで差分を判定",
+          file: "review verdict (max 2)",
+          desc: "書いた本人モデルは自己採点が甘くなりがちです。別の評価役に「スタイル論評は禁止。契約の各 done_when を満たしているか、テスト漏れはないか」という狭い質問だけを投げ、BLOCKING なら却下理由を state.json に記録して Fix へ戻します（最大2回）。",
+          point: "抽象的なコードレビューはトークンの浪費。証拠ベースに絞る",
+          code: `VERDICT: APPROVE\n- [OK] export-safari.spec.ts reproduces & passes on webkit\n- [OK] No new dependencies in package.json\n- [OK] Only 2 contracted files modified`,
+          activeEdge: 2,
+          activeArc: "arc-l2"
+        },
+        {
+          label: "STEP 5 / 6 — PR + HUMAN GATE",
+          badge: "GRAPH · GATE",
+          badgeClass: "graph",
+          title: "Step 5: PR + Gate — 冪等な PR 作成のあと、マージ権限は人間が握る",
+          file: "gh pr list -> create",
+          desc: "PR 作成ステップは中断再開で2回走っても重複しないよう、既存 PR の有無を必ず確認してからブランチ作成・PR 発行を行います。グラフはここで一旦終了し、本番へのマージは人間が承認します。",
+          point: "副作用は冪等に設計し、最終マージゲートは人間が担う",
+          code: `# 既存PRを確認してから作成（再開時の二重作成を防止）\nif not gh pr list --head relay/2291:\n  git checkout -B relay/2291\n  git push -u origin relay/2291\n  gh pr create --fill --head relay/2291\n# ここで停止 → 人間のマージを待つ`,
+          activeEdge: 3,
+          activeArc: null
+        },
+        {
+          label: "STEP 6 / 6 — REPLY (L4) + IMPROVE (L5)",
+          badge: "LOOP · L4 & L5",
+          badgeClass: "loop",
+          title: "Step 6: Reply & L5 — マージイベントで返信し、週次トレースで進化",
+          file: ".relay/traces.jsonl",
+          desc: "人間が PR をマージするとイベント（L4）が発火し、未返信チェックのうえで顧客へ修正完了を通知します。さらに週1回の L5 ループが全トレースから最頻出の失敗原因を抽出し、lint ルールやフックの改善案を過去失敗5件で検証して人間へ提案します。",
+          point: "失敗を lint ルール化すれば、その分のトークン消費は永久にゼロ",
+          code: `{"ts":"2026-12-07T14:02:11Z","ticket":2291,"step":"verify",\n "attempt":2,"passed":true,"usd":0.41}\n# 週次L5: 失敗上位の原因 → ハーネス改善1件を提案 → 過去5件リプレイ`,
+          activeEdge: 4,
+          activeArc: "arc-l5"
+        }
+      ];
+
+      let current = 0;
+      let timer = null;
+
+      const nodes = document.querySelectorAll(".svg-node");
+      const edges = [0, 1, 2, 3, 4].map((i) => document.getElementById("edge-" + i));
+      const arcs = ["arc-l1", "arc-l2", "arc-l5"].map((id) => document.getElementById(id));
+      const counterEl = document.getElementById("step-counter");
+      const badgeEl = document.getElementById("insp-badge");
+      const titleEl = document.getElementById("insp-title");
+      const fileEl = document.getElementById("insp-file");
+      const descEl = document.getElementById("insp-desc");
+      const pointEl = document.getElementById("insp-point");
+      const codeEl = document.getElementById("insp-code");
+      const playBtn = document.getElementById("btn-play");
+
+      function renderStep(idx) {
+        current = (idx + steps.length) % steps.length;
+        const s = steps[current];
+
+        nodes.forEach((n, i) => n.classList.toggle("is-active", i === current));
+        edges.forEach((e, i) => {
+          const active = i <= s.activeEdge;
+          e.classList.toggle("is-active", active);
+          e.setAttribute("marker-end", active ? "url(#arr-blue)" : "url(#arr-gray)");
+        });
+        arcs.forEach((a) => a.classList.toggle("is-active", a.id === s.activeArc));
+
+        counterEl.textContent = s.label;
+        badgeEl.textContent = s.badge;
+        badgeEl.className = "layer-pill" + (s.badgeClass ? " " + s.badgeClass : "");
+        titleEl.textContent = s.title;
+        fileEl.textContent = s.file;
+        descEl.textContent = s.desc;
+        pointEl.textContent = s.point;
+        codeEl.textContent = s.code;
+      }
+
+      function stopAuto() {
+        if (timer) {
+          clearInterval(timer);
+          timer = null;
+          playBtn.textContent = "▶ 自動再生";
+        }
+      }
+
+      document.getElementById("btn-prev").addEventListener("click", () => {
+        stopAuto();
+        renderStep(current - 1);
+      });
+      document.getElementById("btn-next").addEventListener("click", () => {
+        stopAuto();
+        renderStep(current + 1);
+      });
+      playBtn.addEventListener("click", () => {
+        if (timer) {
+          stopAuto();
+        } else {
+          playBtn.textContent = "❚❚ 停止";
+          renderStep(current + 1);
+          timer = setInterval(() => renderStep(current + 1), 3600);
+        }
+      });
+
+      nodes.forEach((n) => {
+        const go = () => {
+          stopAuto();
+          renderStep(Number(n.getAttribute("data-step")));
+        };
+        n.addEventListener("click", go);
+        n.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            go();
+          }
+        });
+      });
+
+      renderStep(0);
+
+      /* === 2. Failure Catalog Filter === */
+      const filterBtns = document.querySelectorAll(".filter-btn");
+      const rows = document.querySelectorAll("#failure-table tbody tr");
+      filterBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const target = btn.getAttribute("data-filter");
+          filterBtns.forEach((b) => b.classList.toggle("is-active", b === btn));
+          rows.forEach((r) => {
+            const match = target === "all" || r.getAttribute("data-layer") === target;
+            r.style.display = match ? "" : "none";
+          });
+        });
+      });
+
+      /* === 3. Smart Viewport-Aware Tooltips === */
+      const tipBox = document.getElementById("floating-tooltip");
+      const terms = document.querySelectorAll(".term");
+
+      function showTip(el) {
+        const term = el.getAttribute("data-term") || "";
+        const text = el.getAttribute("data-tip") || "";
+        tipBox.innerHTML = "";
+        const head = document.createElement("span");
+        head.className = "tip-head";
+        head.textContent = term;
+        const body = document.createTextNode(text);
+        tipBox.appendChild(head);
+        tipBox.appendChild(body);
+        tipBox.classList.add("is-visible");
+        tipBox.setAttribute("aria-hidden", "false");
+
+        const rect = el.getBoundingClientRect();
+        const boxRect = tipBox.getBoundingClientRect();
+        let left = rect.left + rect.width / 2 - boxRect.width / 2;
+        left = Math.max(12, Math.min(left, window.innerWidth - boxRect.width - 12));
+        let top = rect.top - boxRect.height - 10;
+        if (top < 12) top = rect.bottom + 10;
+        tipBox.style.left = left + "px";
+        tipBox.style.top = top + "px";
+      }
+
+      function hideTip() {
+        tipBox.classList.remove("is-visible");
+        tipBox.setAttribute("aria-hidden", "true");
+      }
+
+      terms.forEach((el) => {
+        el.addEventListener("mouseenter", () => showTip(el));
+        el.addEventListener("focus", () => showTip(el));
+        el.addEventListener("mouseleave", hideTip);
+        el.addEventListener("blur", hideTip);
+        el.addEventListener("click", (e) => {
+          e.stopPropagation();
+          showTip(el);
+        });
+      });
+      document.addEventListener("click", hideTip);
+      window.addEventListener("scroll", hideTip, { passive: true });
+
+      /* === 4. Interactive Ship-first Checklist === */
+      const checks = document.querySelectorAll("#checklist-root input[type='checkbox']");
+      const checkCount = document.getElementById("check-count");
+      const checkBar = document.getElementById("check-bar");
+
+      function updateChecklist() {
+        let done = 0;
+        checks.forEach((cb) => {
+          const item = cb.closest(".check-item");
+          if (cb.checked) {
+            done++;
+            item.classList.add("is-checked");
+          } else {
+            item.classList.remove("is-checked");
+          }
+        });
+        checkCount.textContent = done + " / " + checks.length;
+        checkBar.style.width = Math.round((done / checks.length) * 100) + "%";
+      }
+
+      checks.forEach((cb) => cb.addEventListener("change", updateChecklist));
+      document.getElementById("btn-reset-check").addEventListener("click", () => {
+        checks.forEach((cb) => { cb.checked = false; });
+        updateChecklist();
+      });
+      updateChecklist();
+    })();
+  </script>
+</body>
+</html>
