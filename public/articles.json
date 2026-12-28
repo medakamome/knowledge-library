@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "totalCount": 4,
+  "totalCount": 5,
   "categories": [
     {
       "name": "AIエージェント設計",
@@ -9,6 +9,10 @@
     {
       "name": "AI活用ワークフロー",
       "count": 2
+    },
+    {
+      "name": "政治経済",
+      "count": 1
     }
   ],
   "tags": [
@@ -53,7 +57,15 @@
       "count": 1
     },
     {
+      "name": "ニューヨーク市政",
+      "count": 1
+    },
+    {
       "name": "プロンプト",
+      "count": 1
+    },
+    {
+      "name": "財政・税制",
       "count": 1
     },
     {
@@ -63,9 +75,42 @@
     {
       "name": "自動検証",
       "count": 1
+    },
+    {
+      "name": "住宅政策",
+      "count": 1
+    },
+    {
+      "name": "世界情勢",
+      "count": 1
+    },
+    {
+      "name": "米国政治",
+      "count": 1
     }
   ],
   "articles": [
+    {
+      "id": "2026-12-28_nyc-mayor-mamdani-policy-review",
+      "title": "現ニューヨーク市長 ゾーラン・マムダニ就任1年目の政策の功罪（2026年総括）",
+      "summary": "2026年1月に第112代ニューヨーク市長へ就任したゾーラン・マムダニ政権の1年目を、英語主要メディア・シンクタンク・世論調査（16出典）から整理。約100万戸の家賃凍結や2歳児無償保育（2-K）始動、街路整備・赤字圧縮などの成果と、修繕先送り懸念・富裕層増税をめぐる州との対立・無料バス未達成・コミュニティ分断などの課題を中立的に対比する。",
+      "category": "政治経済",
+      "tags": [
+        "ニューヨーク市政",
+        "米国政治",
+        "住宅政策",
+        "財政・税制",
+        "世界情勢"
+      ],
+      "createdAt": "2026-12-28",
+      "updatedAt": "2026-12-28",
+      "registeredAt": "2026-12-28T13:51:22.018Z",
+      "path": "articles/2026-12-28_nyc-mayor-mamdani-policy-review/index.html",
+      "sourceUrl": null,
+      "sourceAuthor": null,
+      "theme": "editorial",
+      "origin": "learnforge"
+    },
     {
       "id": "2026-12-28_software-factory-architecture-80",
       "title": "ソフトウェアファクトリー構築の80%はアーキテクチャで決まる",

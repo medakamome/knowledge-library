@@ -1,0 +1,1452 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>現ニューヨーク市長 ゾーラン・マムダニ就任1年目の政策の功罪（2026年総括）</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;600;700&family=Shippori+Mincho:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-paper: #FAF8F5;
+      --bg-card: #FFFFFF;
+      --bg-accent-soft: #F3EDE2;
+      --text-main: #1F1D1A;
+      --text-sub: #57534E;
+      --text-muted: #78716C;
+      --border-light: #E5DFD5;
+      --border-strong: #D6CFC2;
+      --accent-primary: #C85A32;
+      --accent-primary-soft: #FBF0EB;
+      --accent-secondary: #2E6F40;
+      --accent-secondary-soft: #EDF5EF;
+      --font-serif: "Shippori Mincho", "BIZ UDPMincho", "Hiragino Mincho ProN", "Yu Mincho", Georgia, serif;
+      --font-sans: "Noto Sans JP", "BIZ UDPGothic", "Hiragino Kaku Gothic ProN", "Yu Gothic Medium", "Meiryo", system-ui, sans-serif;
+      --font-mono: "JetBrains Mono", "Cascadia Mono", Consolas, "BIZ UDGothic", ui-monospace, monospace;
+      --radius-md: 10px;
+      --radius-sm: 6px;
+      --shadow-subtle: 0 2px 10px rgba(31, 29, 26, 0.04);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-paper);
+      color: var(--text-main);
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.85;
+      text-autospace: normal;
+      line-break: strict;
+      background-color: var(--bg-paper);
+      color: var(--text-main);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--accent-primary);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    a:hover {
+      color: #9F4322;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 28px 24px 72px;
+    }
+
+    /* Top utility bar */
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 16px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--border-light);
+      font-size: 13px;
+      color: var(--text-sub);
+    }
+
+    .meta-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--bg-accent-soft);
+      border: 1px solid var(--border-strong);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-main);
+    }
+
+    .badge-num {
+      font-family: var(--font-mono);
+      font-weight: 600;
+    }
+
+    .badge-genre {
+      background: var(--accent-primary-soft);
+      border-color: #E7C2B4;
+      color: #8E3B1D;
+    }
+
+    .tooltip-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .tooltip-toggle-btn:hover {
+      background: var(--bg-accent-soft);
+    }
+
+    .toggle-pill {
+      display: inline-block;
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--accent-secondary);
+      color: #FFFFFF;
+    }
+
+    body.tooltips-off .toggle-pill {
+      background: var(--text-muted);
+    }
+
+    /* Header */
+    header.article-header {
+      margin-bottom: 32px;
+    }
+
+    .kicker {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--accent-primary);
+      margin: 0 0 10px;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.75rem, 3.2vw, 2.35rem);
+      font-weight: 700;
+      line-height: 1.38;
+      margin: 0 0 14px;
+      color: var(--text-main);
+      font-feature-settings: "palt" 1;
+      word-break: auto-phrase;
+      overflow-wrap: break-word;
+    }
+
+    .subtitle {
+      font-size: 15.5px;
+      color: var(--text-sub);
+      margin: 0 0 20px;
+      line-height: 1.75;
+      word-break: auto-phrase;
+      overflow-wrap: break-word;
+    }
+
+    .keep-phrase {
+      display: inline-block;
+    }
+
+    /* TL;DR Box */
+    .tldr-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-left: 4px solid var(--accent-primary);
+      border-radius: var(--radius-md);
+      padding: 22px 24px;
+      box-shadow: var(--shadow-subtle);
+      margin-bottom: 24px;
+    }
+
+    .tldr-title {
+      font-family: var(--font-serif);
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin: 0 0 12px;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tldr-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: var(--accent-primary);
+      color: #FFFFFF;
+    }
+
+    .tldr-list {
+      margin: 0;
+      padding-left: 1.25em;
+    }
+
+    .tldr-list li {
+      margin-bottom: 8px;
+    }
+
+    .tldr-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    .scope-note {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border-strong);
+      font-size: 13px;
+      color: var(--text-sub);
+    }
+
+    /* Fact KPI strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 36px;
+    }
+
+    .kpi-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      box-shadow: var(--shadow-subtle);
+    }
+
+    .kpi-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-sub);
+      margin-bottom: 6px;
+    }
+
+    .kpi-value {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.3;
+      margin-bottom: 4px;
+    }
+
+    .kpi-desc {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* Sections */
+    section {
+      margin-bottom: 48px;
+    }
+
+    h2 {
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      font-weight: 700;
+      line-height: 1.4;
+      margin: 0 0 14px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--border-strong);
+      color: var(--text-main);
+      font-feature-settings: "palt" 1;
+      word-break: auto-phrase;
+      overflow-wrap: break-word;
+    }
+
+    .sec-num {
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--accent-primary);
+      margin-right: 8px;
+    }
+
+    h3 {
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      font-weight: 700;
+      line-height: 1.45;
+      margin: 0 0 10px;
+      color: var(--text-main);
+      font-feature-settings: "palt" 1;
+      word-break: auto-phrase;
+      overflow-wrap: break-word;
+    }
+
+    .section-lead {
+      color: var(--text-sub);
+      margin: 0 0 18px;
+      font-size: 15px;
+    }
+
+    /* Background Note */
+    .context-callout {
+      background: var(--bg-accent-soft);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 14px 18px;
+      margin-bottom: 20px;
+      font-size: 14px;
+      color: var(--text-main);
+    }
+
+    .context-label {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background: var(--text-main);
+      color: #FFFFFF;
+      margin-right: 8px;
+      vertical-align: 1px;
+    }
+
+    /* SVG Figure */
+    .figure-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      box-shadow: var(--shadow-subtle);
+    }
+
+    .svg-scroll {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .svg-scroll svg {
+      display: block;
+      width: 100%;
+      min-width: 780px;
+      height: auto;
+    }
+
+    .figure-caption {
+      margin-top: 12px;
+      font-size: 13px;
+      color: var(--text-sub);
+      line-height: 1.65;
+    }
+
+    /* Summary Table */
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-subtle);
+    }
+
+    table.policy-table {
+      width: 100%;
+      min-width: 720px;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    table.policy-table th,
+    table.policy-table td {
+      padding: 14px 16px;
+      text-align: left;
+      vertical-align: top;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    table.policy-table thead th {
+      background: var(--bg-accent-soft);
+      font-weight: 700;
+      color: var(--text-main);
+      border-bottom: 2px solid var(--border-strong);
+      white-space: nowrap;
+    }
+
+    table.policy-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    table.policy-table td.col-domain {
+      font-weight: 700;
+      width: 16%;
+      color: var(--text-main);
+      background: #FCFBF8;
+    }
+
+    table.policy-table td.col-fact {
+      width: 28%;
+    }
+
+    table.policy-table td.col-merit {
+      width: 28%;
+      border-left: 3px solid var(--accent-secondary);
+      background: #FAFCFA;
+    }
+
+    table.policy-table td.col-crit {
+      width: 28%;
+      border-left: 3px solid var(--accent-primary);
+      background: #FDFBF9;
+    }
+
+    /* Detailed Debate Cards */
+    .debate-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 22px 24px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow-subtle);
+    }
+
+    .debate-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .debate-header h3 {
+      margin: 0;
+    }
+
+    .status-pill {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: var(--bg-accent-soft);
+      border: 1px solid var(--border-strong);
+      color: var(--text-sub);
+    }
+
+    .fact-bar {
+      background: #F8F5EF;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      font-size: 14.5px;
+    }
+
+    .fact-bar strong {
+      color: var(--text-main);
+    }
+
+    .pros-cons-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .side-box {
+      border-radius: var(--radius-sm);
+      padding: 16px 18px;
+      font-size: 14.5px;
+    }
+
+    .side-pro {
+      background: var(--accent-secondary-soft);
+      border: 1px solid #C8DFCE;
+    }
+
+    .side-con {
+      background: var(--accent-primary-soft);
+      border: 1px solid #EBCBBF;
+    }
+
+    .side-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      margin: 0 0 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .side-pro .side-title {
+      color: #1F512E;
+    }
+
+    .side-con .side-title {
+      color: #9A3F1F;
+    }
+
+    .side-box ul {
+      margin: 0;
+      padding-left: 1.2em;
+    }
+
+    .side-box li {
+      margin-bottom: 6px;
+    }
+
+    .side-box li:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Details Accordion */
+    details.editorial-details {
+      margin-top: 14px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: #FCFBF8;
+    }
+
+    details.editorial-details summary {
+      padding: 11px 16px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-main);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    details.editorial-details summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.editorial-details summary::after {
+      content: "＋ 開く";
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent-primary);
+      flex-shrink: 0;
+    }
+
+    details.editorial-details[open] summary::after {
+      content: "－ 閉じる";
+    }
+
+    .details-body {
+      padding: 0 16px 16px;
+      font-size: 14px;
+      color: var(--text-sub);
+      border-top: 1px solid var(--border-light);
+    }
+
+    .details-body p {
+      margin: 12px 0 0;
+    }
+
+    /* Citation tag */
+    .cite {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-sub);
+      text-decoration: none;
+      margin-left: 2px;
+    }
+
+    .cite:hover {
+      color: var(--accent-primary);
+      text-decoration: underline;
+    }
+
+    /* Timeline */
+    .timeline {
+      list-style: none;
+      margin: 0;
+      padding: 0 0 0 20px;
+      border-left: 2px solid var(--border-strong);
+    }
+
+    .timeline li {
+      position: relative;
+      padding: 0 0 18px 18px;
+    }
+
+    .timeline li:last-child {
+      padding-bottom: 0;
+    }
+
+    .timeline li::before {
+      content: "";
+      position: absolute;
+      left: -27px;
+      top: 7px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--bg-paper);
+      border: 3px solid var(--accent-primary);
+    }
+
+    .tl-date {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--accent-primary);
+      margin-bottom: 2px;
+    }
+
+    .tl-text {
+      font-size: 14.5px;
+      color: var(--text-main);
+    }
+
+    /* Watchlist */
+    .watchlist-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .watch-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-subtle);
+    }
+
+    .watch-item h3 {
+      font-size: 1rem;
+      margin: 0 0 6px;
+    }
+
+    .watch-item p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--text-sub);
+      line-height: 1.7;
+    }
+
+    /* Sources Footer */
+    footer.sources-section {
+      margin-top: 48px;
+      padding-top: 24px;
+      border-top: 2px solid var(--border-strong);
+    }
+
+    .sources-list {
+      list-style: none;
+      margin: 12px 0 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px 20px;
+      font-size: 13px;
+      color: var(--text-sub);
+    }
+
+    .sources-list li {
+      line-height: 1.55;
+      overflow-wrap: anywhere;
+    }
+
+    .src-id {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      color: var(--text-main);
+      margin-right: 4px;
+    }
+
+    /* Term Tooltips */
+    .term {
+      border-bottom: 1.5px dashed var(--accent-primary);
+      cursor: help;
+      position: relative;
+      padding-right: 2px;
+      transition: background-color 0.15s ease;
+    }
+
+    .term::after {
+      content: "?";
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 14px;
+      height: 14px;
+      margin-left: 3px;
+      border-radius: 50%;
+      background: var(--accent-primary-soft);
+      border: 1px solid #DFB5A4;
+      color: var(--accent-primary);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      vertical-align: 2px;
+    }
+
+    .term:hover,
+    .term:focus {
+      background: var(--accent-primary-soft);
+      outline: none;
+    }
+
+    body.tooltips-off .term {
+      border-bottom: none;
+      cursor: inherit;
+      padding-right: 0;
+      background: transparent;
+    }
+
+    body.tooltips-off .term::after {
+      display: none;
+    }
+
+    #tooltip-popover {
+      position: fixed;
+      z-index: 1000;
+      max-width: 320px;
+      background: #1F1D1A;
+      color: #FAF8F5;
+      padding: 12px 14px;
+      border-radius: 8px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+      font-size: 13px;
+      line-height: 1.6;
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.15s ease, transform 0.15s ease;
+    }
+
+    #tooltip-popover.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .tip-head {
+      font-weight: 700;
+      color: #F3D5C5;
+      margin-bottom: 4px;
+      font-size: 13px;
+    }
+
+    .tip-cat {
+      display: inline-block;
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.14);
+      color: #FAF8F5;
+      margin-left: 6px;
+      font-weight: 500;
+    }
+
+    /* Responsive */
+    @media (max-width: 820px) {
+      .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .pros-cons-grid,
+      .watchlist-grid,
+      .sources-list {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .container {
+        padding: 18px 14px 48px;
+      }
+      .tldr-box,
+      .debate-card,
+      .figure-card {
+        padding: 16px;
+      }
+      .kpi-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Print */
+    @media print {
+      body {
+        background: #FFFFFF;
+        font-size: 11pt;
+      }
+      .tooltip-toggle-btn,
+      #tooltip-popover {
+        display: none !important;
+      }
+      .term {
+        border-bottom: none;
+      }
+      .term::after {
+        display: none;
+      }
+      .debate-card,
+      .tldr-box,
+      .figure-card,
+      .watch-item {
+        box-shadow: none;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Top Utility Bar -->
+    <div class="top-bar">
+      <div class="meta-badges">
+        <span class="badge badge-genre">政治経済・世界情勢</span>
+        <span class="badge">調査基準日 <span class="badge-num">2026-12-28</span></span>
+        <span class="badge">英語主要出典 <span class="badge-num">16</span>件統合</span>
+      </div>
+      <button type="button" id="tooltip-toggle" class="tooltip-toggle-btn" aria-pressed="true">
+        用語ツールチップ <span class="toggle-pill" id="toggle-state">ON</span>
+      </button>
+    </div>
+
+    <!-- Header -->
+    <header class="article-header">
+      <p class="kicker">NEW YORK CITY MAYORAL REVIEW · YEAR ONE (2026)</p>
+      <h1>
+        <span class="keep-phrase">現ニューヨーク市長</span><wbr><span class="keep-phrase">ゾーラン・マムダニ</span><wbr><span class="keep-phrase">就任1年目の</span><wbr><span class="keep-phrase">政策の功罪</span>
+      </h1>
+      <p class="subtitle">
+        <span class="keep-phrase">「生活費負担の軽減」を掲げる</span><wbr><span class="keep-phrase">民主社会主義の公約と、</span><wbr><span class="keep-phrase">市財政・州政府の壁</span>――<wbr><span class="keep-phrase">英語圏メディア・シンクタンク・世論調査から</span><wbr><span class="keep-phrase">1年目の成果と批判を整理する</span>
+      </p>
+
+      <!-- TL;DR -->
+      <div class="tldr-box">
+        <div class="tldr-title">
+          <span class="tldr-tag">TL;DR</span> 30秒で掴む全体像
+        </div>
+        <ul class="tldr-list">
+          <li><strong>構図</strong>：2026年1月1日に第112代ニューヨーク市長へ就任したゾーラン・マムダニ（<span class="term" tabindex="0" data-term="democratic-socialist">民主社会主義者</span>）の1年目は、市長権限で実行できた即効性のある生活費対策と、州政府（<span class="term" tabindex="0" data-term="albany">オルバニー</span>）や財政制約に阻まれた公約のコントラストが鮮明になった <a class="cite" href="#s1">[S1]</a><a class="cite" href="#s2">[S2]</a>。</li>
+          <li><strong>主な評価点（功）</strong>：約100万戸の<span class="term" tabindex="0" data-term="rent-stabilized">家賃安定化アパート</span>の家賃凍結（0%改定）、州資金12億ドルを引き出した2歳児無償保育（<span class="term" tabindex="0" data-term="2k">2-K</span>）の始動、街路安全事業の加速、赤字圧縮と支持率の安定維持 <a class="cite" href="#s2">[S2]</a><a class="cite" href="#s3">[S3]</a><a class="cite" href="#s5">[S5]</a><a class="cite" href="#s7">[S7]</a><a class="cite" href="#s14">[S14]</a>。</li>
+          <li><strong>主な批判点（罪）</strong>：家賃凍結による修繕先送り・供給減リスクへの不動産・市場系アナリストの強い反発、富裕層・法人増税案に対する資本流出懸念、看板公約「無料バス」の未達成や予算妥協への進歩派からの不満、治安・外交姿勢をめぐるコミュニティ分断 <a class="cite" href="#s1">[S1]</a><a class="cite" href="#s3">[S3]</a><a class="cite" href="#s8">[S8]</a><a class="cite" href="#s9">[S9]</a><a class="cite" href="#s15">[S15]</a>。</li>
+        </ul>
+        <p class="scope-note">
+          ※本ページは2026年12月28日時点の英語主要報道（Washington Post, AP News, The Guardian, Streetsblog 等）、公的発表、左右双方のシンクタンク（Fiscal Policy Institute, Manhattan Institute, AEI, Cato 等）および世論調査を基に、<strong>確認されている事実</strong>と<strong>各立場からの評価・批判</strong>を区別して整理しています。
+        </p>
+      </div>
+
+      <!-- KPI Cards -->
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">家賃凍結（0%改定）対象</div>
+          <div class="kpi-value">約100万戸</div>
+          <div class="kpi-desc">RGBが決定し11月の州最高裁で維持（家主側は控訴）<a class="cite" href="#s3">[S3]</a><a class="cite" href="#s4">[S4]</a></div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">FY2026 市予算規模</div>
+          <div class="kpi-value">約1,268億ドル</div>
+          <div class="kpi-desc">春までに54億ドルの赤字圧縮を実施 <a class="cite" href="#s2">[S2]</a><a class="cite" href="#s16">[S16]</a></div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">2-K無償保育・州初期資金</div>
+          <div class="kpi-value">12億ドル</div>
+          <div class="kpi-desc">ホークル州知事と協調し2年間で段階導入 <a class="cite" href="#s5">[S5]</a></div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">就任1年目の職務支持率</div>
+          <div class="kpi-value">43%〜48%</div>
+          <div class="kpi-desc">Emerson / Marist 調査で急落を回避 <a class="cite" href="#s14">[S14]</a></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Section 1: Actor & Power Map -->
+    <section id="sec-structure">
+      <h2><span class="sec-num">01</span>なぜ「進んだ政策」と「止まった公約」が分かれたのか</h2>
+      <p class="section-lead">
+        マムダニ政権1年目の功罪を読み解く鍵は、ニューヨーク市特有の<strong>権限の分担構造</strong>にあります。市長の権限で動かせる領域では公約履行が先行した一方、州政府の承認が必要な税制や交通機関では強い制約を受けました。
+      </p>
+
+      <div class="context-callout">
+        <span class="context-label">背景補足</span>
+        ニューヨーク市では、市の所得税・法人税の増税や地下鉄・市営バスを運営する <span class="term" tabindex="0" data-term="mta">MTA</span> の監督権限を<strong>ニューヨーク州政府（オルバニー）</strong>が握っています。そのため、市長が単独で「富裕層増税」や「バス完全無料化」を決めることはできません。
+      </div>
+
+      <div class="figure-card">
+        <div class="svg-scroll">
+          <svg viewBox="0 0 920 470" role="img" aria-label="ニューヨーク市政における権限と利害アクターの相関図">
+            <defs>
+              <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#2E6F40" />
+              </marker>
+              <marker id="arrow-terra" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#C85A32" />
+              </marker>
+              <marker id="arrow-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#57534E" />
+              </marker>
+            </defs>
+
+            <!-- Background panels -->
+            <rect x="12" y="12" width="896" height="446" rx="10" fill="#FAF8F5" stroke="#E5DFD5" stroke-width="1.5" />
+
+            <!-- Left zone: City Authority (Advanced) -->
+            <rect x="28" y="28" width="268" height="414" rx="8" fill="#EDF5EF" stroke="#C8DFCE" stroke-width="1.2" />
+            <text x="162" y="54" text-anchor="middle" font-size="13" font-weight="700" fill="#1F512E">市長権限が強く効いた領域（進捗）</text>
+
+            <!-- Right zone: State / Market Friction -->
+            <rect x="624" y="28" width="268" height="414" rx="8" fill="#FBF0EB" stroke="#EBCBBF" stroke-width="1.2" />
+            <text x="758" y="54" text-anchor="middle" font-size="13" font-weight="700" fill="#9A3F1F">州権限・市場反発の壁（停滞・論争）</text>
+
+            <!-- Center Node: Mayor -->
+            <rect x="348" y="168" width="224" height="122" rx="10" fill="#FFFFFF" stroke="#1F1D1A" stroke-width="2" />
+            <text x="460" y="198" text-anchor="middle" font-size="15" font-weight="700" fill="#1F1D1A">マムダニ市長（市庁舎）</text>
+            <text x="460" y="220" text-anchor="middle" font-size="12" fill="#57534E">民主社会主義・生活費対策</text>
+            <line x1="368" y1="234" x2="552" y2="234" stroke="#E5DFD5" stroke-width="1" />
+            <text x="460" y="255" text-anchor="middle" font-size="12" fill="#2E6F40">実務対応・予算均衡を両立</text>
+            <text x="460" y="274" text-anchor="middle" font-size="12" fill="#C85A32">左右双方から公約・路線を監視</text>
+
+            <!-- Left Node 1: RGB & Court -->
+            <rect x="44" y="76" width="236" height="104" rx="8" fill="#FFFFFF" stroke="#2E6F40" stroke-width="1.5" />
+            <text x="162" y="102" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1F1D1A">家賃ガイドライン委（RGB）</text>
+            <text x="162" y="122" text-anchor="middle" font-size="12" fill="#57534E">市長任命の9委員が0%凍結可決</text>
+            <text x="162" y="141" text-anchor="middle" font-size="12" fill="#57534E">11月に州最高裁が適法と判断</text>
+            <text x="162" y="162" text-anchor="middle" font-size="12" font-weight="600" fill="#2E6F40">→ 約100万戸の家賃を据え置き</text>
+
+            <!-- Left Node 2: Street & Municipal -->
+            <rect x="44" y="204" width="236" height="98" rx="8" fill="#FFFFFF" stroke="#2E6F40" stroke-width="1.5" />
+            <text x="162" y="230" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1F1D1A">市運輸局・行政プログラム</text>
+            <text x="162" y="250" text-anchor="middle" font-size="12" fill="#57534E">保護自転車レーン・バス高速化</text>
+            <text x="162" y="269" text-anchor="middle" font-size="12" fill="#57534E">協同組合住宅・市営食料品店準備</text>
+            <text x="162" y="288" text-anchor="middle" font-size="12" font-weight="600" fill="#2E6F40">→ 街路安全・生活支援を始動</text>
+
+            <!-- Left Node 3: Tenants & Progressives -->
+            <rect x="44" y="326" width="236" height="96" rx="8" fill="#FFFFFF" stroke="#57534E" stroke-width="1.2" />
+            <text x="162" y="352" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1F1D1A">テナント団体・労組・進歩派</text>
+            <text x="162" y="372" text-anchor="middle" font-size="12" fill="#2E6F40">評価：家賃凍結・2-K・街路整備</text>
+            <text x="162" y="392" text-anchor="middle" font-size="12" fill="#C85A32">不満：無料バス未達・図書館妥協</text>
+            <text x="162" y="410" text-anchor="middle" font-size="12" fill="#C85A32">無賃乗車取締り継続への批判</text>
+
+            <!-- Right Node 1: Governor & Albany -->
+            <rect x="640" y="76" width="236" height="106" rx="8" fill="#FFFFFF" stroke="#C85A32" stroke-width="1.5" />
+            <text x="758" y="102" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1F1D1A">ホークル州知事・州議会</text>
+            <text x="758" y="122" text-anchor="middle" font-size="12" fill="#2E6F40">協調：2-K初期資金12億ドル</text>
+            <text x="758" y="142" text-anchor="middle" font-size="12" fill="#C85A32">対立：市長の80億ドル増税案を</text>
+            <text x="758" y="160" text-anchor="middle" font-size="12" fill="#C85A32">支持せず（知事は30億ドル案）</text>
+
+            <!-- Right Node 2: MTA -->
+            <rect x="640" y="204" width="236" height="98" rx="8" fill="#FFFFFF" stroke="#C85A32" stroke-width="1.5" />
+            <text x="758" y="230" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1F1D1A">MTA（州管轄の交通公社）</text>
+            <text x="758" y="250" text-anchor="middle" font-size="12" fill="#57534E">バス無料化で年6〜10億ドル減収</text>
+            <text x="758" y="269" text-anchor="middle" font-size="12" fill="#57534E">恒久財源のめど立たず先送り</text>
+            <text x="758" y="288" text-anchor="middle" font-size="12" font-weight="600" fill="#C85A32">→ 看板公約の無料バスは未達成</text>
+
+            <!-- Right Node 3: Business, Landlords & Communities -->
+            <rect x="640" y="326" width="236" height="96" rx="8" fill="#FFFFFF" stroke="#C85A32" stroke-width="1.5" />
+            <text x="758" y="352" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1F1D1A">不動産・経済界・監視団体</text>
+            <text x="758" y="372" text-anchor="middle" font-size="12" fill="#C85A32">修繕先送り・富裕層流出を警告</text>
+            <text x="758" y="392" text-anchor="middle" font-size="12" fill="#C85A32">家賃凍結の控訴・法的抵抗を継続</text>
+            <text x="758" y="410" text-anchor="middle" font-size="12" fill="#C85A32">外交姿勢・ヘイト対策へ厳しい批判</text>
+
+            <!-- Bottom Center Note: Voters -->
+            <rect x="348" y="344" width="224" height="78" rx="8" fill="#F3EDE2" stroke="#D6CFC2" stroke-width="1.2" />
+            <text x="460" y="369" text-anchor="middle" font-size="13" font-weight="700" fill="#1F1D1A">ニューヨーク市民の世論</text>
+            <text x="460" y="389" text-anchor="middle" font-size="12" fill="#57534E">市長支持率 43〜48%で安定推移</text>
+            <text x="460" y="408" text-anchor="middle" font-size="12" fill="#57534E">市営食料品店構想は66%が賛成</text>
+
+            <!-- Connectors (carefully routed clear of text) -->
+            <path d="M 348 196 L 314 196 L 314 128 L 284 128" fill="none" stroke="#2E6F40" stroke-width="2" marker-end="url(#arrow-green)" />
+            <path d="M 348 252 L 284 252" fill="none" stroke="#2E6F40" stroke-width="2" marker-end="url(#arrow-green)" />
+            <path d="M 348 274 L 314 274 L 314 374 L 284 374" fill="none" stroke="#57534E" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#arrow-slate)" />
+
+            <path d="M 572 196 L 606 196 L 606 128 L 636 128" fill="none" stroke="#C85A32" stroke-width="2" marker-end="url(#arrow-terra)" />
+            <path d="M 572 252 L 636 252" fill="none" stroke="#C85A32" stroke-width="2" marker-end="url(#arrow-terra)" />
+            <path d="M 572 274 L 606 274 L 606 374 L 636 374" fill="none" stroke="#C85A32" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#arrow-terra)" />
+
+            <line x1="460" y1="292" x2="460" y2="340" stroke="#57534E" stroke-width="1.6" marker-end="url(#arrow-slate)" />
+          </svg>
+        </div>
+        <p class="figure-caption">
+          図1：2026年のマムダニ市政を取り巻く権限・利害アクター相関図。左側（RGB任命・市運輸局など）は市長の裁量が働きやすく公約が具体化した一方、右側（州税制・MTA）はオルバニーとの交渉や市場の反発が壁となった <a class="cite" href="#s2">[S2]</a><a class="cite" href="#s3">[S3]</a><a class="cite" href="#s6">[S6]</a><a class="cite" href="#s9">[S9]</a>。
+        </p>
+      </div>
+    </section>
+
+    <!-- Section 2: Summary Matrix -->
+    <section id="sec-matrix">
+      <h2><span class="sec-num">02</span>5大政策領域の「功」と「罪」一覧</h2>
+      <p class="section-lead">
+        英語圏メディア・シンクタンクの論評を5つの政策領域に整理し、確認されている事実と賛否の核心を並べました。
+      </p>
+
+      <div class="table-wrap">
+        <table class="policy-table">
+          <thead>
+            <tr>
+              <th>政策領域</th>
+              <th>確認されている事実・進捗</th>
+              <th>評価・支持の視点（功）</th>
+              <th>批判・懸念の視点（罪）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="col-domain">1. 住宅・家賃凍結</td>
+              <td class="col-fact">約100万戸の家賃安定化アパートで0%改定を実現。11月に州最高裁が維持（家主側は控訴）。500万ドル超セカンドハウス課税や協同組合化事業を推進 <a class="cite" href="#s3">[S3]</a><a class="cite" href="#s4">[S4]</a>。</td>
+              <td class="col-merit">生活費高騰に苦しむ低中所得テナントへの即効性ある救済。公約の着実な履行として支持層から高評価 <a class="cite" href="#s3">[S3]</a>。</td>
+              <td class="col-crit">維持費高騰下での凍結は修繕先送り・建物劣化・空室引き揚げ・融資縮小を招くとの強い警告。RGBの独立性への疑義 <a class="cite" href="#s3">[S3]</a><a class="cite" href="#s8">[S8]</a>。</td>
+            </tr>
+            <tr>
+              <td class="col-domain">2. 無償保育と増税案</td>
+              <td class="col-fact">州から2年間12億ドルの初期資金を確保し、2歳児無償保育（2-K）を始動。恒久財源に年80億ドル超の富裕層・法人増税を提案 <a class="cite" href="#s5">[S5]</a><a class="cite" href="#s6">[S6]</a>。</td>
+              <td class="col-merit">子育て世帯の流出を防ぐ社会インフラ投資。州知事から初期予算を引き出した交渉力を評価 <a class="cite" href="#s5">[S5]</a>。</td>
+              <td class="col-crit">高課税による富裕層・企業の低税率州への流出懸念。州知事は市長の80億ドル案を支持せず財源確保は難航 <a class="cite" href="#s6">[S6]</a>。</td>
+            </tr>
+            <tr>
+              <td class="col-domain">3. 交通・街路整備</td>
+              <td class="col-fact">看板公約の「市営バス完全無料化」は未達成。一方、バス高速化計画と保護自転車レーン・歩行者安全事業を加速 <a class="cite" href="#s2">[S2]</a><a class="cite" href="#s7">[S7]</a>。</td>
+              <td class="col-merit">前政権で停滞した街路安全事業を迅速に再開。無料化には低所得層支援や乗務員安全の意義があるとの主張 <a class="cite" href="#s7">[S7]</a><a class="cite" href="#s10">[S10]</a>。</td>
+              <td class="col-crit">無料化はMTAに年6〜10億ドルの減収をもたらし保守を圧迫すると専門家が批判。進歩派からは公約後退への不満 <a class="cite" href="#s2">[S2]</a><a class="cite" href="#s9">[S9]</a>。</td>
+            </tr>
+            <tr>
+              <td class="col-domain">4. 財政・市営食料品店</td>
+              <td class="col-fact">FY2026予算（約1,268億ドル）で春までに54億ドルの赤字を圧縮。市営食料品店の候補地選定に着手（有権者賛成66%） <a class="cite" href="#s2">[S2]</a><a class="cite" href="#s13">[S13]</a>。</td>
+              <td class="col-merit">批判派が予測した即時の財政破綻を回避。嵐対応や赤字圧縮など実務的な市政運営をこなしたと評価 <a class="cite" href="#s1">[S1]</a><a class="cite" href="#s2">[S2]</a>。</td>
+              <td class="col-crit">均衡の代償として図書館や一部住宅補助で妥協。薄利の小売業を自治体が持続運営できるか強い懐疑論 <a class="cite" href="#s2">[S2]</a><a class="cite" href="#s13">[S13]</a>。</td>
+            </tr>
+            <tr>
+              <td class="col-domain">5. 治安・NYPD・分断</td>
+              <td class="col-fact">ライカーズ島閉鎖枠組みやNYPD一部部隊の解体方針を提示。一方、地下鉄の無賃乗車取締りは継続。外交姿勢やヘイト事件で論争 <a class="cite" href="#s11">[S11]</a><a class="cite" href="#s12">[S12]</a><a class="cite" href="#s15">[S15]</a>。</td>
+              <td class="col-merit">刑事司法改革の具体化と、貧困・メンタルヘルス対策と日常治安の両立を模索する姿勢を一部で評価 <a class="cite" href="#s12">[S12]</a>。</td>
+              <td class="col-crit">左派は有色人種への取締り偏りを批判、右派は警察力低下を懸念。外交姿勢・反ユダヤ主義対策をめぐり深刻な分断 <a class="cite" href="#s11">[S11]</a><a class="cite" href="#s12">[S12]</a><a class="cite" href="#s15">[S15]</a>。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 3: Detailed Debate Cards -->
+    <section id="sec-debates">
+      <h2><span class="sec-num">03</span>論点別・英語圏メディアと研究機関の評価対比</h2>
+      <p class="section-lead">
+        各政策について、一次情報に基づく「事実」と、賛成派・反対派それぞれの主張と根拠を並べて確認します。
+      </p>
+
+      <!-- Debate 1: Housing -->
+      <article class="debate-card">
+        <div class="debate-header">
+          <h3>① 住宅政策：家賃凍結（0%改定）と協同組合化</h3>
+          <span class="status-pill">実行済み・控訴審へ</span>
+        </div>
+        <div class="fact-bar">
+          <strong>事実：</strong>市長が委員を任命する <span class="term" tabindex="0" data-term="rgb">家賃ガイドライン委員会（RGB）</span> が、約100万戸の <span class="term" tabindex="0" data-term="rent-stabilized">家賃安定化アパート</span> の1年・2年更新契約を0%改定（凍結）と決定。11月下旬に州最高裁が適法と判断した一方、家主側は控訴した。また、州連携での500万ドル超セカンドハウス向け <span class="term" tabindex="0" data-term="pied-a-terre">ピエ・タ・テール税</span> や、賃貸物件の協同組合転換事業「Our Home」も進めた <a class="cite" href="#s3">[S3]</a><a class="cite" href="#s4">[S4]</a><a class="cite" href="#s16">[S16]</a>。
+        </div>
+        <div class="pros-cons-grid">
+          <div class="side-box side-pro">
+            <div class="side-title">評価・支持論（テナント団体・支持層・市政側）</div>
+            <ul>
+              <li>AP News 等の報道でテナント支援団体は、生活費危機に直面する労働者世帯への即効性ある防波堤であり、最重要公約の履行と評価している <a class="cite" href="#s3">[S3]</a>。</li>
+              <li>政権側は、家主側のコスト増批判に対し、市が後押しする保険オプションや家賃補助拡充で支出面の軽減を並行していると説明している <a class="cite" href="#s3">[S3]</a>。</li>
+            </ul>
+          </div>
+          <div class="side-box side-con">
+            <div class="side-title">批判・懸念論（不動産団体・AEI・Cato 等）</div>
+            <ul>
+              <li>AEI や Cato Institute、不動産専門誌（The Real Deal, CRE Daily）は、インフレ・保険料・固定資産税・高金利の下での凍結は修繕先送り（カビ・漏水・害虫）や空室の市場引き揚げ、Freddie Mac 等の融資縮小を招くと警告している <a class="cite" href="#s3">[S3]</a><a class="cite" href="#s8">[S8]</a>。</li>
+              <li>RGBの家主側委員1名が「独立性が損なわれた」と抗議辞任し、訴訟でも委員会の政治化が争点となった <a class="cite" href="#s3">[S3]</a><a class="cite" href="#s4">[S4]</a>。</li>
+            </ul>
+          </div>
+        </div>
+        <details class="editorial-details">
+          <summary>補足：2026年11月・ニューヨーク州最高裁判決の要点</summary>
+          <div class="details-body">
+            <p>Brick Underground によると、ブレンダン・ラントリー判事は家主団体の差し止め請求を棄却し、RGBの0%改定を法的に有効と認めた。判決は「選挙には結果が伴う（elections have consequences）」と述べて市長任命委員による決定を容認した一方、法的に改定権を持たない市長が選挙運動中に家賃凍結を約束した発言自体は「無謀で無責任（reckless and irresponsible）」と厳しく批判している <a class="cite" href="#s4">[S4]</a>。</p>
+          </div>
+        </details>
+      </article>
+
+      <!-- Debate 2: Child Care & Taxes -->
+      <article class="debate-card">
+        <div class="debate-header">
+          <h3>② 2歳児無償保育（2-K）と「Tax the Rich」増税案</h3>
+          <span class="status-pill">2-K始動・増税は州で係争中</span>
+        </div>
+        <div class="fact-bar">
+          <strong>事実：</strong>キャシー・ホークル州知事との協調により、州から2年間で12億ドルの初期資金を引き出し、<span class="term" tabindex="0" data-term="2k">2-K</span>（2歳児向け無償全日制保育）の段階導入を開始。恒久財源としてマムダニ市長は年80億ドル超の富裕層・法人増税案を提示したが、ホークル知事は年30億ドル超の州レベル増税案にとどめ、市長案を支持していない <a class="cite" href="#s5">[S5]</a><a class="cite" href="#s6">[S6]</a>。
+        </div>
+        <div class="pros-cons-grid">
+          <div class="side-box side-pro">
+            <div class="side-title">評価・支持論（Fiscal Policy Institute・進歩派等）</div>
+            <ul>
+              <li>高額な保育費による子育て世帯の市外流出を抑える社会インフラ投資として、全米でも注目すべき成果と評価されている <a class="cite" href="#s2">[S2]</a><a class="cite" href="#s5">[S5]</a>。</li>
+              <li>対立が予想された穏健派のホークル知事と実務協調し、初期予算12億ドルを確保した点は政治的手腕として肯定的に見られている <a class="cite" href="#s1">[S1]</a><a class="cite" href="#s5">[S5]</a>。</li>
+            </ul>
+          </div>
+          <div class="side-box side-con">
+            <div class="side-title">批判・懸念論（経済界・穏健／保守派評論家等）</div>
+            <ul>
+              <li>経済界や The Independent 等が報じる批判派は、すでに高水準の税負担に上乗せすれば富裕層や企業のフロリダ・テキサス州等への流出（Tax Flight）が加速し、税収基盤を逆に細らせると警告している <a class="cite" href="#s6">[S6]</a>。</li>
+              <li>増税権が <span class="term" tabindex="0" data-term="albany">オルバニー</span> にあるため、恒久財源が確保できなければ2年目以降の保育拡充や予算均衡が揺らぐリスクがある <a class="cite" href="#s6">[S6]</a>。</li>
+            </ul>
+          </div>
+        </div>
+        <details class="editorial-details">
+          <summary>補足：ホークル知事案（30億ドル超）vs マムダニ市長案（80億ドル超）の比較</summary>
+          <div class="details-body">
+            <p><strong>ホークル州知事案（年30億ドル超）：</strong>課税所得1,000万ドル超の法人税率1ポイント引き上げと、年収200万ドル超の個人に対する事業税関連控除の縮小を組み合わせ、州の無償保育基金へ充当する案 <a class="cite" href="#s6">[S6]</a>。</p>
+            <p><strong>マムダニ市長案（年80億ドル超）：</strong>年収100万ドル超（250万ドル超はさらに高率）の市所得税引き上げと法人・金融事業税引き上げにより、無償保育だけでなく無料バス・市職員賃上げ・住宅政策まで一括で賄う構想 <a class="cite" href="#s6">[S6]</a>。</p>
+          </div>
+        </details>
+      </article>
+
+      <!-- Debate 3: Transit -->
+      <article class="debate-card">
+        <div class="debate-header">
+          <h3>③ 公共交通：無料バス公約の壁と街路再設計の加速</h3>
+          <span class="status-pill">街路整備は前進・無料化は未達</span>
+        </div>
+        <div class="fact-bar">
+          <strong>事実：</strong>選挙の看板公約だった <span class="term" tabindex="0" data-term="mta">MTA</span> 市営バスの完全無料化は、年間6億〜約10億ドル規模の運賃収入減と州側の抵抗により1年目時点では未達成。一方、混雑路線の速度を上げる「Fast Buses, Better Service」計画や、前政権で止まっていた保護自転車レーン・歩行者プラザの整備を再開・加速させた <a class="cite" href="#s2">[S2]</a><a class="cite" href="#s7">[S7]</a><a class="cite" href="#s9">[S9]</a>。
+        </div>
+        <div class="pros-cons-grid">
+          <div class="side-box side-pro">
+            <div class="side-title">評価・支持論（Streetsblog・交通労組の一部等）</div>
+            <ul>
+              <li>Streetsblog NYC は、停滞していた自転車レーンやバス専用レーンを迅速に再開した実務対応を、前政権からの明確な改善点として評価している <a class="cite" href="#s7">[S7]</a>。</li>
+              <li>市長側や労組の一部は、過去の無料バス試験路線で運転手への暴言・暴行が減少した結果を挙げ、無料化は経済支援と乗務員安全の両方に資すると主張している <a class="cite" href="#s10">[S10]</a>。</li>
+            </ul>
+          </div>
+          <div class="side-box side-con">
+            <div class="side-title">批判・懸念論（Manhattan Institute・City Journal・進歩派の一部）</div>
+            <ul>
+              <li>Manhattan Institute や City Journal、WNYC が報じる交通専門家は、最大10億ドル近い運賃収入を失えばMTAの保守・更新投資が圧迫され利用者に跳ね返ると指摘。また「無料化で暴行が減る」という因果論も根拠が薄いと批判している <a class="cite" href="#s9">[S9]</a>。</li>
+              <li>支持基盤の進歩派側からは、看板公約が無料化から高速化へと事実上縮小・先送りされた点への不満が出ている <a class="cite" href="#s2">[S2]</a>。</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- Debate 4: Budget & Grocery -->
+      <article class="debate-card">
+        <div class="debate-header">
+          <h3>④ 市予算運営と「市営食料品店」構想</h3>
+          <span class="status-pill">赤字圧縮達成・食料品店は候補地選定</span>
+        </div>
+        <div class="fact-bar">
+          <strong>事実：</strong>約1,268億ドル規模のFY2026予算で、就任当初に直面した巨額赤字のうち54億ドル分を2026年春までに圧縮。また、食料砂漠対策として市営食料品店（municipal grocery stores）の候補地選定を進めた。Data for Progress 調査では市有権者の66%（民主党72%・無党派64%・共和党54%）が構想に賛成している <a class="cite" href="#s2">[S2]</a><a class="cite" href="#s13">[S13]</a><a class="cite" href="#s16">[S16]</a>。
+        </div>
+        <div class="pros-cons-grid">
+          <div class="side-box side-pro">
+            <div class="side-title">評価・支持論（政治評論・世論調査等）</div>
+            <ul>
+              <li>就任前に一部経済界が予測した「即時の財政混乱」を回避し、冬の嵐対応や赤字圧縮を堅実にこなした点が、支持率43〜48%の安定につながったと分析されている <a class="cite" href="#s1">[S1]</a><a class="cite" href="#s14">[S14]</a>。</li>
+              <li>食料品価格高騰への具体的な一手として、党派を超えた有権者の高い関心と支持（66%）を獲得している <a class="cite" href="#s13">[S13]</a>。</li>
+            </ul>
+          </div>
+          <div class="side-box side-con">
+            <div class="side-title">批判・懸念論（市議会・支援団体・小売業界紙等）</div>
+            <ul>
+              <li>赤字圧縮の裏で図書館予算や一部の家賃補助・ホームレス支援に妥協や執行不足が生じ、市議会や進歩派団体から批判を受けた <a class="cite" href="#s2">[S2]</a>。</li>
+              <li>Supermarket News や City Limits が報じる業界・財政アナリストは、利益率が極端に低い小売業を自治体が持続的に運営できるのか、民間商店を圧迫しないかという実行面の課題を指摘している <a class="cite" href="#s13">[S13]</a>。</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- Debate 5: Policing & Community -->
+      <article class="debate-card">
+        <div class="debate-header">
+          <h3>⑤ 治安・NYPD改革とコミュニティ間の分断</h3>
+          <span class="status-pill">左右双方から批判・強い緊張</span>
+        </div>
+        <div class="fact-bar">
+          <strong>事実：</strong>2026年末に <span class="term" tabindex="0" data-term="rikers">ライカーズ島</span> 刑務所の閉鎖枠組みとNYPDのデモ対応部隊解体方針を提示。一方、地下鉄での無賃乗車など軽微な違反取締りは継続した。また、NYPD集計の反ユダヤ主義的ヘイトクライム増加と、市長のイスラエルに関する外交姿勢・公邸での活動家招請をめぐり、監視団体 StopAntisemitism が2026年末に市長を名指しで批判した <a class="cite" href="#s1">[S1]</a><a class="cite" href="#s11">[S11]</a><a class="cite" href="#s12">[S12]</a><a class="cite" href="#s15">[S15]</a>。
+        </div>
+        <div class="pros-cons-grid">
+          <div class="side-box side-pro">
+            <div class="side-title">評価・支持論（刑事司法改革派・一部アナリスト）</div>
+            <ul>
+              <li>The Marshall Project が報じる通り、停滞していたライカーズ島閉鎖計画と一部警察部隊の見直しに踏み込んだ点は、刑事司法改革派から評価されている <a class="cite" href="#s12">[S12]</a>。</li>
+              <li>単純な「警察予算削減」ではなく、貧困・住居不安・メンタルヘルス対策と日常の治安維持を並立させようとする実務路線への転換を指摘する見方もある <a class="cite" href="#s1">[S1]</a><a class="cite" href="#s12">[S12]</a>。</li>
+            </ul>
+          </div>
+          <div class="side-box side-con">
+            <div class="side-title">批判・懸念論（人権団体・法執行側・地域監視団体）</div>
+            <ul>
+              <li><strong>左派側：</strong>Legal Aid Society や NYCLU は、交通機関での無賃乗車取締りが依然として有色人種に偏って続いていると批判している <a class="cite" href="#s11">[S11]</a>。</li>
+              <li><strong>右派・治安側：</strong>法執行関係者や保守系メディアは、デモ対応部隊の解体や取締り方針の揺らぎが公共の安全を損なうと警戒している <a class="cite" href="#s12">[S12]</a>。</li>
+              <li><strong>コミュニティ関係：</strong>The Jerusalem Post や Washington Post が報じる通り、外交姿勢や象徴的言動がユダヤ系住民をはじめとする市内コミュニティとの溝を深めているとの批判が根強い <a class="cite" href="#s1">[S1]</a><a class="cite" href="#s15">[S15]</a>。</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Section 4: Timeline -->
+    <section id="sec-timeline">
+      <h2><span class="sec-num">04</span>2026年・就任1年目の主な経緯</h2>
+      <p class="section-lead">1年目の主要な出来事を時系列で振り返ります。</p>
+      <ol class="timeline">
+        <li>
+          <div class="tl-date">2026年1月1日</div>
+          <div class="tl-text">第112代ニューヨーク市長に就任（地下鉄駅構内で深夜宣誓）。初日にテナント保護局（MOPT）の体制強化や住宅関連の行政命令に署名 <a class="cite" href="#s1">[S1]</a><a class="cite" href="#s7">[S7]</a>。</div>
+        </li>
+        <li>
+          <div class="tl-date">2026年初頭</div>
+          <div class="tl-text">ホークル州知事と協調し、2歳児無償保育（2-K）の段階導入に向けた州初期資金（2年間12億ドル）を発表 <a class="cite" href="#s5">[S5]</a>。</div>
+        </li>
+        <li>
+          <div class="tl-date">2026年春〜中盤</div>
+          <div class="tl-text">巨額の予算ギャップに対し54億ドル分の赤字圧縮を実施し、FY2026予算（約1,268億ドル）を乗り切る <a class="cite" href="#s2">[S2]</a><a class="cite" href="#s16">[S16]</a>。</div>
+        </li>
+        <li>
+          <div class="tl-date">2026年中盤</div>
+          <div class="tl-text">市長任命委員が過半を占めるRGBが約100万戸の家賃0%改定（凍結）を可決。家主側代表委員が抗議辞任し、家主団体が提訴 <a class="cite" href="#s3">[S3]</a>。</div>
+        </li>
+        <li>
+          <div class="tl-date">2026年後半</div>
+          <div class="tl-text">協同組合住宅転換事業「Our Home」や市営食料品店の候補地選定、ライカーズ島閉鎖枠組み・NYPD一部部隊の解体方針を公表 <a class="cite" href="#s1">[S1]</a><a class="cite" href="#s12">[S12]</a><a class="cite" href="#s13">[S13]</a>。</div>
+        </li>
+        <li>
+          <div class="tl-date">2026年11月下旬</div>
+          <div class="tl-text">ニューヨーク州最高裁が家賃凍結を適法と判断し差し止め請求を棄却（家主側は控訴）。年末にかけて外交姿勢・ヘイトクライム対策をめぐる批判が激化 <a class="cite" href="#s4">[S4]</a><a class="cite" href="#s15">[S15]</a>。</div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- Section 5: Watchlist -->
+    <section id="sec-watchlist">
+      <h2><span class="sec-num">05</span>2年目（2027年）に向けた注目ポイント</h2>
+      <p class="section-lead">
+        英語圏の年次総括が共通して挙げているのは、「象徴的な1年目を乗り切った後、政策の<strong>財政的・法的な持続性</strong>が2年目に試される」という点です。
+      </p>
+      <div class="watchlist-grid">
+        <div class="watch-item">
+          <h3>1. 2027年州予算をめぐる増税交渉</h3>
+          <p>ホークル知事（30億ドル超案）とマムダニ市長（80億ドル超案）の開きを州議会がどう決着させるか。2-Kの本格拡充と次年度予算の均衡に直結する <a class="cite" href="#s6">[S6]</a>。</p>
+        </div>
+        <div class="watch-item">
+          <h3>2. 家賃凍結の控訴審と住宅市場の実態</h3>
+          <p>11月の州最高裁判決に対する控訴の行方に加え、2027年以降に建物修繕件数・空室率・金融機関の融資姿勢へどのような実影響が出るかが検証対象になる <a class="cite" href="#s4">[S4]</a><a class="cite" href="#s8">[S8]</a>。</p>
+        </div>
+        <div class="watch-item">
+          <h3>3. 市営食料品店パイロットの採算性</h3>
+          <p>有権者の66%が支持する構想が、実際の店舗運営において価格・品揃え・財政負担のバランスを成立させられるかが問われる <a class="cite" href="#s13">[S13]</a>。</p>
+        </div>
+        <div class="watch-item">
+          <h3>4. 無料バス公約の着地点とコミュニティ信頼</h3>
+          <p>MTAとの財源交渉が進展するか、高速化路線で進歩派の納得を得られるか。同時に、ヘイトクライム対策と市内各コミュニティとの対話修復も大きな焦点となる <a class="cite" href="#s9">[S9]</a><a class="cite" href="#s15">[S15]</a>。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sources Footer -->
+    <footer class="sources-section" id="sec-sources">
+      <h2><span class="sec-num">REF</span>出典一覧（英語主要記事・公的機関・調査機関）</h2>
+      <p class="section-lead" style="margin-bottom: 10px; font-size: 13.5px;">
+        調査基準日：2026年12月28日。本解説の各記述は下記の英語情報源に基づいています。
+      </p>
+      <ul class="sources-list">
+        <li id="s1"><span class="src-id">[S1]</span>The Washington Post — Zohran Mamdani administration &amp; Year One agenda (2026) · <a href="https://www.washingtonpost.com/" target="_blank" rel="noopener noreferrer">washingtonpost.com</a></li>
+        <li id="s2"><span class="src-id">[S2]</span>Wikipedia / Local Press Roundup (Gothamist, THE CITY, Politico) — Mayoralty of Zohran Mamdani &amp; FY2026 Review (2026) · <a href="https://en.wikipedia.org/wiki/Zohran_Mamdani" target="_blank" rel="noopener noreferrer">en.wikipedia.org</a></li>
+        <li id="s3"><span class="src-id">[S3]</span>Associated Press / The Real Deal / Courthouse News — NYC Rent Guidelines Board 0% Rent Freeze &amp; Landlord Backlash (2026) · <a href="https://apnews.com/" target="_blank" rel="noopener noreferrer">apnews.com</a></li>
+        <li id="s4"><span class="src-id">[S4]</span>Brick Underground — NY State Supreme Court Ruling Upholding NYC Rent Freeze (Nov 2026) · <a href="https://www.brickunderground.com/" target="_blank" rel="noopener noreferrer">brickunderground.com</a></li>
+        <li id="s5"><span class="src-id">[S5]</span>Fiscal Policy Institute / NY.gov — Hochul &amp; Mamdani $1.2B Universal Child Care (2-K) Partnership (2026) · <a href="https://fiscalpolicy.org/" target="_blank" rel="noopener noreferrer">fiscalpolicy.org</a></li>
+        <li id="s6"><span class="src-id">[S6]</span>Bushwick Daily / Patch / The Independent — Competing Tax Proposals: Hochul vs. Mamdani &amp; Tax Flight Debate (2026) · <a href="https://patch.com/" target="_blank" rel="noopener noreferrer">patch.com</a></li>
+        <li id="s7"><span class="src-id">[S7]</span>Streetsblog NYC — Street Safety, Protected Bike Lanes &amp; "Fast Buses, Better Service" (2026) · <a href="https://nyc.streetsblog.org/" target="_blank" rel="noopener noreferrer">nyc.streetsblog.org</a></li>
+        <li id="s8"><span class="src-id">[S8]</span>American Enterprise Institute (AEI) / Cato Institute / CRE Daily — Economic Critiques of NYC Rent Freeze (2026) · <a href="https://www.aei.org/" target="_blank" rel="noopener noreferrer">aei.org</a></li>
+        <li id="s9"><span class="src-id">[S9]</span>Manhattan Institute / City Journal / WNYC — Fiscal &amp; Operational Critiques of Fare-Free MTA Buses (2026) · <a href="https://manhattan.institute/" target="_blank" rel="noopener noreferrer">manhattan.institute</a></li>
+        <li id="s10"><span class="src-id">[S10]</span>The Chief-Leader / CBS News — Bus Operator Safety Arguments &amp; Fare-Free Bus Pilot Debate (2026) · <a href="https://thechiefleader.com/" target="_blank" rel="noopener noreferrer">thechiefleader.com</a></li>
+        <li id="s11"><span class="src-id">[S11]</span>The Legal Aid Society — Transit Policing &amp; Fare Evasion Enforcement Disparities Critique (2026) · <a href="https://legalaidnyc.org/" target="_blank" rel="noopener noreferrer">legalaidnyc.org</a></li>
+        <li id="s12"><span class="src-id">[S12]</span>The Marshall Project — Rikers Island Closure Framework &amp; NYPD Reform Debate (2026) · <a href="https://www.themarshallproject.org/" target="_blank" rel="noopener noreferrer">themarshallproject.org</a></li>
+        <li id="s13"><span class="src-id">[S13]</span>The Guardian / Forbes / Supermarket News / City Limits — Municipal Grocery Stores Polling (66%) &amp; Feasibility Debate (2026) · <a href="https://www.theguardian.com/" target="_blank" rel="noopener noreferrer">theguardian.com</a></li>
+        <li id="s14"><span class="src-id">[S14]</span>Emerson College Polling / Marist Poll — NYC Mayor Job Approval Ratings in 2026 · <a href="https://emersoncollegepolling.com/" target="_blank" rel="noopener noreferrer">emersoncollegepolling.com</a></li>
+        <li id="s15"><span class="src-id">[S15]</span>The Jerusalem Post — Scrutiny Over Foreign Policy Stances, Hate Crimes &amp; Watchdog Criticism (Late 2026) · <a href="https://www.jpost.com/" target="_blank" rel="noopener noreferrer">jpost.com</a></li>
+        <li id="s16"><span class="src-id">[S16]</span>NYC.gov — Office of the Mayor Policy Announcements ("Our Home", FY2026 Programs) (2026) · <a href="https://www.nyc.gov/" target="_blank" rel="noopener noreferrer">nyc.gov</a></li>
+      </ul>
+    </footer>
+  </div>
+
+  <!-- Tooltip Popover -->
+  <div id="tooltip-popover" role="tooltip" aria-hidden="true"></div>
+
+  <script>
+    (function () {
+      const TERM_DICT = {
+        "democratic-socialist": {
+          title: "Democratic Socialist（民主社会主義者）",
+          cat: "政治思想",
+          desc: "資本主義市場の枠組みの中で、富裕層・大企業への課税強化と公的サービス（住宅・保育・交通など）の拡充を掲げる立場。米国ではDSAが代表的組織。"
+        },
+        "albany": {
+          title: "Albany（オルバニー）",
+          cat: "行政・制度",
+          desc: "ニューヨーク州の州都で、州知事・州議会の代名詞。ニューヨーク市の増税権限やMTAの監督権を握るため、市政の重要公約の実現を左右する。"
+        },
+        "rent-stabilized": {
+          title: "Rent-Stabilized Apartments（家賃安定化アパート）",
+          cat: "住宅制度",
+          desc: "ニューヨーク市内の民間賃貸のうち、法律で年間家賃上昇率の上限が規制されている約100万戸の住宅群。更新時の改定率はRGBが決定する。"
+        },
+        "rgb": {
+          title: "Rent Guidelines Board（家賃ガイドライン委員会）",
+          cat: "市機関",
+          desc: "ニューヨーク市長が任命する9名の委員（テナント代表・家主代表・公益代表）で構成され、家賃安定化アパートの年間改定率を決める機関。"
+        },
+        "2k": {
+          title: "2-K（2歳児向け無償保育）",
+          cat: "教育・福祉",
+          desc: "ニューヨーク市が既存の3-K / Pre-Kに続いて拡大を進める、2歳児を対象とした無償全日制保育プログラム。州資金12億ドルを起点に段階導入。"
+        },
+        "mta": {
+          title: "MTA（Metropolitan Transportation Authority）",
+          cat: "交通公社",
+          desc: "ニューヨーク市の地下鉄・市営バス・近郊鉄道を運営する「ニューヨーク州管轄」の公社。市長の直接指揮下にない点が無料バス実現の壁となっている。"
+        },
+        "pied-a-terre": {
+          title: "Pied-à-terre Tax（ピエ・タ・テール税）",
+          cat: "税制",
+          desc: "居住の本拠ではない高額セカンドハウス（500万ドル超など）に課される不動産関連税。住宅・市財源確保の一環として導入された。"
+        },
+        "rikers": {
+          title: "Rikers Island（ライカーズ島）",
+          cat: "刑事司法",
+          desc: "ニューヨーク市の主要刑務所群が置かれる島。人権問題や施設老朽化から段階的閉鎖と地域分散型施設への移行が長年の市政課題となっている。"
+        }
+      };
+
+      const toggleBtn = document.getElementById("tooltip-toggle");
+      const toggleState = document.getElementById("toggle-state");
+      const popover = document.getElementById("tooltip-popover");
+      const terms = document.querySelectorAll(".term[data-term]");
+      let tooltipsEnabled = true;
+      let activeTerm = null;
+      let pinnedTerm = null;
+
+      function hideTooltip() {
+        popover.classList.remove("visible");
+        popover.setAttribute("aria-hidden", "true");
+        activeTerm = null;
+        pinnedTerm = null;
+      }
+
+      function positionTooltip(targetEl) {
+        const rect = targetEl.getBoundingClientRect();
+        const pad = 12;
+        const popRect = popover.getBoundingClientRect();
+        let top = rect.top - popRect.height - 10;
+        if (top < pad) {
+          top = rect.bottom + 10;
+        }
+        let left = rect.left + (rect.width / 2) - (popRect.width / 2);
+        if (left < pad) left = pad;
+        if (left + popRect.width > window.innerWidth - pad) {
+          left = window.innerWidth - popRect.width - pad;
+        }
+        popover.style.top = top + "px";
+        popover.style.left = left + "px";
+      }
+
+      function showTooltip(targetEl) {
+        if (!tooltipsEnabled) return;
+        const key = targetEl.getAttribute("data-term");
+        const entry = TERM_DICT[key];
+        if (!entry) return;
+        popover.innerHTML =
+          '<div class="tip-head">' + entry.title + '<span class="tip-cat">' + entry.cat + '</span></div>' +
+          '<div>' + entry.desc + '</div>';
+        popover.classList.add("visible");
+        popover.setAttribute("aria-hidden", "false");
+        activeTerm = targetEl;
+        positionTooltip(targetEl);
+      }
+
+      toggleBtn.addEventListener("click", function () {
+        tooltipsEnabled = !tooltipsEnabled;
+        document.body.classList.toggle("tooltips-off", !tooltipsEnabled);
+        toggleBtn.setAttribute("aria-pressed", String(tooltipsEnabled));
+        toggleState.textContent = tooltipsEnabled ? "ON" : "OFF";
+        if (!tooltipsEnabled) {
+          hideTooltip();
+        }
+      });
+
+      terms.forEach(function (el) {
+        el.addEventListener("mouseenter", function () {
+          if (!pinnedTerm) showTooltip(el);
+        });
+        el.addEventListener("mouseleave", function () {
+          if (pinnedTerm !== el) hideTooltip();
+        });
+        el.addEventListener("focus", function () {
+          if (!pinnedTerm) showTooltip(el);
+        });
+        el.addEventListener("blur", function () {
+          if (pinnedTerm !== el) hideTooltip();
+        });
+        el.addEventListener("click", function (e) {
+          if (!tooltipsEnabled) return;
+          e.stopPropagation();
+          if (pinnedTerm === el) {
+            hideTooltip();
+          } else {
+            pinnedTerm = el;
+            showTooltip(el);
+          }
+        });
+      });
+
+      document.addEventListener("click", function () {
+        if (activeTerm) hideTooltip();
+      });
+
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && activeTerm) hideTooltip();
+      });
+
+      window.addEventListener("scroll", function () {
+        if (activeTerm) positionTooltip(activeTerm);
+      }, { passive: true });
+
+      window.addEventListener("resize", function () {
+        if (activeTerm) positionTooltip(activeTerm);
+      });
+    })();
+  </script>
+</body>
+</html>
