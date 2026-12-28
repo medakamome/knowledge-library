@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "totalCount": 5,
+  "totalCount": 6,
   "categories": [
     {
       "name": "AIエージェント設計",
@@ -12,6 +12,10 @@
     },
     {
       "name": "政治経済",
+      "count": 1
+    },
+    {
+      "name": "哲学・思想",
       "count": 1
     }
   ],
@@ -30,6 +34,10 @@
     },
     {
       "name": "AI活用",
+      "count": 1
+    },
+    {
+      "name": "AI倫理",
       "count": 1
     },
     {
@@ -65,6 +73,10 @@
       "count": 1
     },
     {
+      "name": "現代思想",
+      "count": 1
+    },
+    {
       "name": "財政・税制",
       "count": 1
     },
@@ -85,11 +97,44 @@
       "count": 1
     },
     {
+      "name": "西洋哲学",
+      "count": 1
+    },
+    {
+      "name": "哲学史",
+      "count": 1
+    },
+    {
+      "name": "比較哲学",
+      "count": 1
+    },
+    {
       "name": "米国政治",
       "count": 1
     }
   ],
   "articles": [
+    {
+      "id": "2026-12-29_history-of-philosophy",
+      "title": "哲学史の変遷：問いの重心が「存在」から「認識」「言語」、そして「AI・グローバル時代」へ移るまで",
+      "summary": "古代ギリシアから21世紀現代まで約2600年の哲学史の変遷を、存在論（古代・中世）→認識論（近代）→言語論的転回（20世紀）という「問いの移動」で整理。合理論と経験論の対立、分析哲学と大陸哲学の分岐に加え、新実在論・実験哲学・AI倫理・比較哲学（東洋・京都学派）といった21世紀の再編までをBritannica・SEPの12学術項目から解説する。",
+      "category": "哲学・思想",
+      "tags": [
+        "哲学史",
+        "西洋哲学",
+        "比較哲学",
+        "現代思想",
+        "AI倫理"
+      ],
+      "createdAt": "2026-12-29",
+      "updatedAt": "2026-12-29",
+      "registeredAt": "2026-12-28T16:06:57.083Z",
+      "path": "articles/2026-12-29_history-of-philosophy/index.html",
+      "sourceUrl": null,
+      "sourceAuthor": null,
+      "theme": "editorial",
+      "origin": "learnforge"
+    },
     {
       "id": "2026-12-28_nyc-mayor-mamdani-policy-review",
       "title": "現ニューヨーク市長 ゾーラン・マムダニ就任1年目の政策の功罪（2026年総括）",

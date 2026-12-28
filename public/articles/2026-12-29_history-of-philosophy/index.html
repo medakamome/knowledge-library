@@ -1,0 +1,2013 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>哲学史の変遷：問いの重心が「存在」から「認識」「言語」、そして「AI・グローバル時代」へ移るまで</title>
+  <meta name="description" content="古代ギリシアから21世紀の現代まで約2600年の哲学史の変遷を、存在論・認識論・言語論的転回・21世紀の再編という「問いの移動」と主要対立軸で整理した解説。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;600;700&family=Shippori+Mincho:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-page: #FAF8F5;
+      --bg-card: #FFFFFF;
+      --bg-tinted: #F3EDE2;
+      --bg-soft: #F7F3EC;
+      --text-main: #1F1D1A;
+      --text-sub: #57534E;
+      --text-muted: #78716C;
+      --border-light: #E5DFD5;
+      --border-strong: #D6CFC2;
+      --accent-primary: #C85A32;
+      --accent-primary-soft: #FDF1EC;
+      --accent-secondary: #2E6F40;
+      --accent-secondary-soft: #EDF5EF;
+      --accent-slate: #475569;
+      --font-serif: "Shippori Mincho", "BIZ UDPMincho", "Hiragino Mincho ProN", "Yu Mincho", Georgia, serif;
+      --font-sans: "Noto Sans JP", "BIZ UDPGothic", "Hiragino Kaku Gothic ProN", "Yu Gothic Medium", "Meiryo", system-ui, sans-serif;
+      --font-mono: "JetBrains Mono", "Cascadia Mono", Consolas, "BIZ UDGothic", ui-monospace, monospace;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --shadow-card: 0 2px 10px rgba(31, 29, 26, 0.045);
+      --shadow-pop: 0 12px 30px rgba(31, 29, 26, 0.16);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-page);
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.85;
+      text-autospace: normal;
+      line-break: strict;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page-shell {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 28px 24px 72px;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-serif);
+      color: var(--text-main);
+      font-feature-settings: "palt" 1;
+      word-break: auto-phrase;
+      overflow-wrap: break-word;
+      margin-top: 0;
+    }
+
+    .keep-phrase {
+      display: inline-block;
+    }
+
+    p {
+      margin: 0 0 1.15em;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    a {
+      color: var(--accent-primary);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    a:hover {
+      color: #A24321;
+    }
+
+    /* Top utility bar */
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 18px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .meta-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      line-height: 1.4;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--text-sub);
+    }
+
+    .badge-primary {
+      background: var(--accent-primary-soft);
+      border-color: #E7B7A6;
+      color: #9E3E1C;
+    }
+
+    .badge-secondary {
+      background: var(--accent-secondary-soft);
+      border-color: #B7D4BF;
+      color: #215430;
+    }
+
+    .badge-mono {
+      font-family: var(--font-mono);
+      font-size: 12px;
+    }
+
+    /* Tooltip ON/OFF Toggle */
+    .tooltip-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .tooltip-toggle-btn:hover {
+      background: var(--bg-tinted);
+    }
+
+    .tooltip-toggle-btn:focus-visible {
+      outline: 2px solid var(--accent-primary);
+      outline-offset: 2px;
+    }
+
+    .toggle-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 34px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--accent-secondary);
+      color: #FFFFFF;
+    }
+
+    .tooltip-toggle-btn[aria-pressed="false"] .toggle-pill {
+      background: var(--text-muted);
+    }
+
+    /* Header & TL;DR */
+    .article-header {
+      margin-bottom: 36px;
+    }
+
+    .article-header h1 {
+      font-size: clamp(1.75rem, 3.6vw, 2.5rem);
+      line-height: 1.38;
+      letter-spacing: -0.01em;
+      margin-bottom: 14px;
+    }
+
+    .article-subtitle {
+      font-size: 1.05rem;
+      line-height: 1.78;
+      color: var(--text-sub);
+      word-break: auto-phrase;
+      overflow-wrap: break-word;
+      margin-bottom: 24px;
+    }
+
+    .tldr-box {
+      background: var(--bg-tinted);
+      border: 1px solid var(--border-strong);
+      border-left: 4px solid var(--accent-primary);
+      border-radius: var(--radius-md);
+      padding: 20px 22px;
+    }
+
+    .tldr-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--accent-primary);
+    }
+
+    .tldr-label .mono-tag {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      background: var(--accent-primary);
+      color: #FFFFFF;
+      padding: 1px 7px;
+      border-radius: 4px;
+    }
+
+    .tldr-list {
+      margin: 0;
+      padding-left: 1.25em;
+      color: var(--text-main);
+    }
+
+    .tldr-list li {
+      margin-bottom: 8px;
+    }
+
+    .tldr-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Table of contents strip */
+    .toc-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 20px 0 0;
+      padding: 12px 14px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+    }
+
+    .toc-nav a {
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--text-sub);
+      padding: 4px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-soft);
+      border: 1px solid transparent;
+      transition: all 0.15s ease;
+    }
+
+    .toc-nav a:hover {
+      color: var(--accent-primary);
+      border-color: var(--border-strong);
+      background: var(--bg-card);
+    }
+
+    /* Sections */
+    .section {
+      margin-top: 48px;
+    }
+
+    .section-head {
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-strong);
+    }
+
+    .section-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--accent-primary);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.35rem, 2.5vw, 1.75rem);
+      line-height: 1.4;
+      margin-bottom: 6px;
+    }
+
+    .section-lead {
+      color: var(--text-sub);
+      font-size: 0.96rem;
+      margin-bottom: 0;
+      word-break: auto-phrase;
+    }
+
+    /* Cards & Callouts */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 22px 24px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .note-box {
+      background: var(--bg-soft);
+      border: 1px solid var(--border-light);
+      border-left: 3px solid var(--accent-secondary);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      margin: 18px 0;
+      font-size: 0.93rem;
+      color: var(--text-sub);
+    }
+
+    .note-box strong {
+      color: var(--text-main);
+    }
+
+    /* Interactive Stepper Diagram */
+    .diagram-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 20px 22px 22px;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 28px;
+    }
+
+    .diagram-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .diagram-title-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .diagram-title {
+      font-family: var(--font-serif);
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .diagram-hint {
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .stepper-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .ctrl-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 7px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-page);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .ctrl-btn:hover:not(:disabled) {
+      background: var(--bg-tinted);
+      border-color: var(--accent-primary);
+      color: var(--accent-primary);
+    }
+
+    .ctrl-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .ctrl-btn.is-playing {
+      background: var(--accent-primary);
+      border-color: var(--accent-primary);
+      color: #FFFFFF;
+    }
+
+    .ctrl-btn.is-playing:hover {
+      background: #AE4B27;
+      color: #FFFFFF;
+    }
+
+    .step-counter {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-sub);
+      padding: 0 6px;
+    }
+
+    .scroll-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border-radius: var(--radius-md);
+    }
+
+    .svg-stage {
+      min-width: 780px;
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    /* SVG Styles */
+    .era-node {
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    .era-node:focus {
+      outline: none;
+    }
+
+    .era-node:focus-visible .node-box {
+      stroke: var(--accent-primary);
+      stroke-width: 3;
+    }
+
+    .era-node .node-box {
+      fill: #FAF8F5;
+      stroke: #D6CFC2;
+      stroke-width: 1.5;
+      transition: fill 0.22s ease, stroke 0.22s ease, stroke-width 0.22s ease;
+    }
+
+    .era-node .node-num {
+      fill: #78716C;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .era-node .node-title {
+      fill: #1F1D1A;
+      font-family: var(--font-serif);
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .era-node .node-sub {
+      fill: #57534E;
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 500;
+    }
+
+    .era-node .node-pill {
+      fill: #EFE9DE;
+      transition: fill 0.22s ease;
+    }
+
+    .era-node .node-pill-text {
+      fill: #57534E;
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .era-node.is-visited .node-box {
+      fill: #FFFFFF;
+      stroke: #B7D4BF;
+    }
+
+    .era-node.is-active .node-box {
+      fill: #FDF1EC;
+      stroke: #C85A32;
+      stroke-width: 2.5;
+    }
+
+    .era-node.is-active .node-num {
+      fill: #C85A32;
+    }
+
+    .era-node.is-active .node-pill {
+      fill: #C85A32;
+    }
+
+    .era-node.is-active .node-pill-text {
+      fill: #FFFFFF;
+    }
+
+    .flow-link {
+      fill: none;
+      stroke: #D6CFC2;
+      stroke-width: 2.2;
+      stroke-dasharray: 6 5;
+      transition: stroke 0.22s ease;
+    }
+
+    .flow-link.is-active {
+      stroke: #C85A32;
+      stroke-width: 2.6;
+      animation: flowDash 0.9s linear infinite;
+    }
+
+    .flow-link.is-passed {
+      stroke: #2E6F40;
+      stroke-dasharray: none;
+    }
+
+    @keyframes flowDash {
+      from { stroke-dashoffset: 22; }
+      to { stroke-dashoffset: 0; }
+    }
+
+    .step-detail-panel {
+      margin-top: 16px;
+      padding: 18px 20px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border-light);
+      border-left: 4px solid var(--accent-primary);
+      border-radius: var(--radius-md);
+    }
+
+    .step-detail-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .step-detail-badge {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background: var(--accent-primary);
+      color: #FFFFFF;
+    }
+
+    .step-detail-period {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-sub);
+    }
+
+    .step-detail-panel h3 {
+      font-size: 1.18rem;
+      margin-bottom: 8px;
+    }
+
+    .step-detail-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 16px;
+      margin-top: 10px;
+    }
+
+    .step-detail-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      font-size: 0.92rem;
+    }
+
+    .step-detail-box .box-cap {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent-secondary);
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    /* Tables */
+    .comparison-table {
+      width: 100%;
+      min-width: 720px;
+      border-collapse: collapse;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      font-size: 0.92rem;
+    }
+
+    .comparison-table thead th {
+      background: var(--bg-tinted);
+      color: var(--text-main);
+      font-weight: 700;
+      text-align: left;
+      padding: 12px 14px;
+      border-bottom: 2px solid var(--border-strong);
+      white-space: nowrap;
+    }
+
+    .comparison-table tbody td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border-light);
+      vertical-align: top;
+    }
+
+    .comparison-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .comparison-table tbody tr:hover {
+      background: #FCFBF8;
+    }
+
+    .era-col {
+      font-weight: 700;
+      color: var(--text-main);
+      white-space: nowrap;
+    }
+
+    .era-span {
+      display: block;
+      font-weight: 400;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Two-column versus cards */
+    .subsection {
+      margin-top: 32px;
+    }
+
+    .subsection h3 {
+      font-size: 1.25rem;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sub-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--bg-tinted);
+      border: 1px solid var(--border-strong);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent-primary);
+      flex-shrink: 0;
+    }
+
+    .vs-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin: 16px 0;
+    }
+
+    .vs-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-top: 3px solid var(--accent-primary);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .vs-card.alt {
+      border-top-color: var(--accent-secondary);
+    }
+
+    .vs-card-tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background: var(--accent-primary-soft);
+      color: #9E3E1C;
+      margin-bottom: 8px;
+    }
+
+    .vs-card.alt .vs-card-tag {
+      background: var(--accent-secondary-soft);
+      color: #215430;
+    }
+
+    .vs-card h4 {
+      font-size: 1.1rem;
+      margin-bottom: 8px;
+    }
+
+    .vs-card ul {
+      margin: 8px 0 0;
+      padding-left: 1.2em;
+      font-size: 0.94rem;
+      color: var(--text-sub);
+    }
+
+    .vs-card li {
+      margin-bottom: 5px;
+    }
+
+    .synthesis-bar {
+      background: var(--bg-tinted);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      margin-top: 14px;
+    }
+
+    .synthesis-bar-title {
+      font-weight: 700;
+      color: var(--accent-primary);
+      font-size: 0.95rem;
+      margin-bottom: 4px;
+    }
+
+    /* 4-card Frontier Grid */
+    .frontier-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin: 18px 0 24px;
+    }
+
+    .frontier-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .frontier-num {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent-primary);
+      margin-bottom: 4px;
+    }
+
+    .frontier-card h4 {
+      font-size: 1.08rem;
+      margin-bottom: 8px;
+    }
+
+    .frontier-card p {
+      font-size: 0.93rem;
+      color: var(--text-sub);
+    }
+
+    /* Details / Accordion */
+    details.accordion {
+      margin: 16px 0;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    details.accordion summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 13px 18px;
+      background: var(--bg-soft);
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    details.accordion summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.accordion summary::after {
+      content: "+";
+      font-family: var(--font-mono);
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--accent-primary);
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    details.accordion[open] summary::after {
+      content: "−";
+    }
+
+    details.accordion[open] summary {
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .accordion-body {
+      padding: 16px 18px;
+      font-size: 0.94rem;
+      color: var(--text-sub);
+    }
+
+    .bg-label {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 4px;
+      background: var(--accent-secondary-soft);
+      color: #215430;
+      border: 1px solid #B7D4BF;
+      margin-right: 8px;
+      vertical-align: 1px;
+    }
+
+    /* Reflection Questions */
+    .questions-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 18px;
+    }
+
+    .question-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 18px;
+    }
+
+    .question-card .q-index {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent-primary);
+      margin-bottom: 6px;
+    }
+
+    .question-card h4 {
+      font-size: 1.02rem;
+      line-height: 1.48;
+      margin-bottom: 8px;
+    }
+
+    .question-card p {
+      font-size: 0.9rem;
+      color: var(--text-sub);
+    }
+
+    /* Tooltips */
+    .term {
+      border-bottom: 1.5px dashed var(--accent-primary);
+      cursor: help;
+      color: inherit;
+      font-weight: 500;
+      padding: 0 1px;
+      border-radius: 2px;
+      transition: background-color 0.15s ease;
+    }
+
+    .term::after {
+      content: "?";
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 14px;
+      height: 14px;
+      margin-left: 2px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--accent-primary);
+      background: var(--accent-primary-soft);
+      border: 1px solid #E7B7A6;
+      border-radius: 50%;
+      vertical-align: super;
+      line-height: 1;
+    }
+
+    .term:hover,
+    .term:focus {
+      background: var(--accent-primary-soft);
+      outline: none;
+    }
+
+    body.tooltips-off .term {
+      border-bottom: none;
+      cursor: text;
+      font-weight: inherit;
+      padding: 0;
+      background: transparent;
+    }
+
+    body.tooltips-off .term::after {
+      display: none;
+    }
+
+    #tooltipPopover {
+      position: fixed;
+      z-index: 1000;
+      max-width: 320px;
+      padding: 12px 14px;
+      background: #1F1D1A;
+      color: #FAF8F5;
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-pop);
+      font-size: 13px;
+      line-height: 1.65;
+      pointer-events: none;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(4px);
+      transition: opacity 0.14s ease, transform 0.14s ease, visibility 0.14s ease;
+    }
+
+    #tooltipPopover.is-visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .pop-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 6px;
+      margin-bottom: 5px;
+      padding-bottom: 5px;
+      border-bottom: 1px solid rgba(250, 248, 245, 0.18);
+    }
+
+    .pop-title {
+      font-weight: 700;
+      color: #FFFFFF;
+      font-size: 13.5px;
+    }
+
+    .pop-orig {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: #F2B59E;
+    }
+
+    /* Footer & References */
+    .article-footer {
+      margin-top: 56px;
+      padding-top: 24px;
+      border-top: 2px solid var(--border-strong);
+    }
+
+    .article-footer h2 {
+      font-size: 1.3rem;
+      margin-bottom: 10px;
+    }
+
+    .ref-list {
+      margin: 12px 0 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px 20px;
+      font-size: 0.87rem;
+      color: var(--text-sub);
+    }
+
+    .ref-list li {
+      padding: 8px 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      overflow-wrap: anywhere;
+    }
+
+    .ref-id {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      color: var(--accent-primary);
+      margin-right: 6px;
+    }
+
+    .cite {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-left: 2px;
+    }
+
+    /* Responsive */
+    @media (max-width: 820px) {
+      .step-detail-grid,
+      .vs-grid,
+      .frontier-grid,
+      .questions-grid,
+      .ref-list {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .page-shell {
+        padding: 18px 16px 52px;
+      }
+
+      .card,
+      .diagram-card {
+        padding: 16px;
+      }
+
+      .tldr-box {
+        padding: 16px;
+      }
+
+      .top-bar {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    @media print {
+      body {
+        background: #FFFFFF;
+      }
+      .tooltip-toggle-btn,
+      .stepper-controls,
+      .toc-nav,
+      #tooltipPopover {
+        display: none !important;
+      }
+      .term {
+        border-bottom: none;
+      }
+      .term::after {
+        display: none;
+      }
+      .card,
+      .diagram-card {
+        box-shadow: none;
+        break-inside: avoid;
+      }
+      details.accordion {
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <!-- Top Utility Bar -->
+    <div class="top-bar">
+      <div class="meta-badges">
+        <span class="badge badge-primary">哲学・思想</span>
+        <span class="badge badge-secondary">通史・現代動向</span>
+        <span class="badge">調査基準日：<span class="badge-mono">2026-12-29</span></span>
+        <span class="badge">出典：<span class="badge-mono">12</span> 学術項目</span>
+      </div>
+      <button type="button" id="tooltipToggle" class="tooltip-toggle-btn" aria-pressed="true">
+        <span>用語ツールチップ</span>
+        <span class="toggle-pill" id="tooltipToggleState">ON</span>
+      </button>
+    </div>
+
+    <!-- Header & TL;DR -->
+    <header class="article-header">
+      <h1>
+        <span class="keep-phrase">哲学史の変遷：</span><wbr><span class="keep-phrase">問いの重心が</span><wbr><span class="keep-phrase">「存在」から</span><wbr><span class="keep-phrase">「認識」「言語」、</span><wbr><span class="keep-phrase">そして</span><wbr><span class="keep-phrase">「AI・グローバル時代」へ</span><wbr><span class="keep-phrase">移るまで</span>
+      </h1>
+      <p class="article-subtitle">
+        <span class="keep-phrase">古代ギリシアから</span><wbr><span class="keep-phrase">21世紀の現代まで</span><wbr><span class="keep-phrase">約2600年の思想史を、</span><wbr><span class="keep-phrase">人名の暗記ではなく</span><wbr><span class="keep-phrase">「哲学が何を最も根本的な問いに据えたか」の</span><wbr><span class="keep-phrase">転換点と対立軸で整理する。</span>
+      </p>
+
+      <div class="tldr-box" aria-label="30秒サマリー">
+        <div class="tldr-label">
+          <span class="mono-tag">TL;DR</span>
+          <span>30秒で掴む哲学史の骨格</span>
+        </div>
+        <ul class="tldr-list">
+          <li><strong>問いの3段階シフト（解釈枠組み）</strong>：西洋哲学の大きな流れは、①古代・中世の<strong><span class="term" tabindex="0" data-term="存在論">存在論</span></strong>（世界や神はどう在るか）→ ②近代の<strong><span class="term" tabindex="0" data-term="認識論">認識論</span></strong>（人間の知性は世界をどう確実に知りうるか）→ ③20世紀の<strong><span class="term" tabindex="0" data-term="言語論的転回">言語論的転回</span></strong>（思考を規定する言語や構造とは何か）という問いの移動として見通すことができる<span class="cite">[S1][S4][S6]</span>。</li>
+          <li><strong>20世紀の二大分岐</strong>：論理学・自然科学に近接する<strong>分析哲学</strong>（英米圏中心）と、意識・実存・歴史・権力を問う<strong>大陸哲学</strong>（独仏中心）へ方法論が分かれたが、近年は相互の橋渡しも進んでいる<span class="cite">[S1][S6][S7]</span>。</li>
+          <li><strong>21世紀の再編と現在地</strong>：言語中心主義を問い直す<strong>新実在論・思弁的実在論</strong>、実証データを用いる<strong><span class="term" tabindex="0" data-term="実験哲学">実験哲学</span></strong>、生成AI時代に応答する<strong>AI倫理・AI認識論</strong>、西洋中心史観を相対化する<strong>比較・<span class="term" tabindex="0" data-term="融合哲学">融合哲学</span></strong>へと領域が広がっている<span class="cite">[S8][S10][S11][S12]</span>。</li>
+        </ul>
+      </div>
+
+      <nav class="toc-nav" aria-label="ページ内目次">
+        <a href="#sec-shift">1. 問いの5段階シフト（図解＋年表）</a>
+        <a href="#sec-turning">2. 時代を動かした3つの転換点</a>
+        <a href="#sec-frontier">3. 21世紀の新領域と東洋・比較哲学</a>
+        <a href="#sec-questions">4. 現代への接続と3つの問い</a>
+        <a href="#sec-refs">出典一覧</a>
+      </nav>
+    </header>
+
+    <!-- Section 1: 5-Stage Shift Interactive Diagram + Overview Table -->
+    <section class="section" id="sec-shift">
+      <div class="section-head">
+        <div class="section-eyebrow">Section 01</div>
+        <h2>哲学史を貫く「問いの移動」</h2>
+        <p class="section-lead">哲学史は、古い説が完全に論破されて消える直線的な進歩ではなく、歴史的・科学的な転換を契機に「前の時代が自明視していた前提」を問い直す連鎖として進んできた。</p>
+      </div>
+
+      <div class="diagram-card">
+        <div class="diagram-toolbar">
+          <div class="diagram-title-wrap">
+            <div class="diagram-title">図1：約2600年のパラダイム転換（5ステップ）</div>
+            <div class="diagram-hint">各時代のカードをクリックするか、下のボタンで問いの重心移動を追うことができます。</div>
+          </div>
+          <div class="stepper-controls">
+            <button type="button" class="ctrl-btn" id="stepPrev">← 戻る</button>
+            <button type="button" class="ctrl-btn" id="stepPlay">▶ 自動再生</button>
+            <button type="button" class="ctrl-btn" id="stepNext">次へ →</button>
+            <span class="step-counter" id="stepCounter">1 / 5</span>
+          </div>
+        </div>
+
+        <div class="scroll-wrap">
+          <svg class="svg-stage" viewBox="0 0 960 264" role="img" aria-label="哲学史の5段階の問いの移動図">
+            <defs>
+              <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#C4BCB0"></path>
+              </marker>
+              <marker id="arrow-active" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#C85A32"></path>
+              </marker>
+              <marker id="arrow-passed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#2E6F40"></path>
+              </marker>
+            </defs>
+
+            <!-- Background Band -->
+            <rect x="10" y="10" width="940" height="244" rx="12" fill="#FAF8F5" stroke="#E5DFD5" stroke-width="1"></rect>
+            <text x="28" y="36" fill="#78716C" font-family="Noto Sans JP, sans-serif" font-size="12.5" font-weight="600">問いの矢印：外側の世界（客体） → 知る心（主体） → 表現の地盤（言語・構造） → 非人間・多文化との実在</text>
+
+            <!-- Connectors (between nodes: 180->212, 368->400, 556->588, 744->776) -->
+            <line id="link-0" class="flow-link" x1="180" y1="116" x2="206" y2="116" marker-end="url(#arrow-muted)"></line>
+            <line id="link-1" class="flow-link" x1="368" y1="116" x2="394" y2="116" marker-end="url(#arrow-muted)"></line>
+            <line id="link-2" class="flow-link" x1="556" y1="116" x2="582" y2="116" marker-end="url(#arrow-muted)"></line>
+            <line id="link-3" class="flow-link" x1="744" y1="116" x2="770" y2="116" marker-end="url(#arrow-muted)"></line>
+
+            <!-- Node 0: Ancient -->
+            <g class="era-node" data-step="0" tabindex="0" role="button" aria-label="ステップ1 古代哲学">
+              <rect class="node-box" x="24" y="56" width="156" height="122" rx="10"></rect>
+              <text class="node-num" x="38" y="79">STEP 01</text>
+              <text class="node-title" x="38" y="104">古代哲学</text>
+              <text class="node-sub" x="38" y="125">前6世紀〜後5世紀</text>
+              <rect class="node-pill" x="36" y="140" width="132" height="26" rx="5"></rect>
+              <text class="node-pill-text" x="102" y="157" text-anchor="middle">存在論・徳倫理</text>
+            </g>
+
+            <!-- Node 1: Medieval -->
+            <g class="era-node" data-step="1" tabindex="0" role="button" aria-label="ステップ2 中世哲学">
+              <rect class="node-box" x="212" y="56" width="156" height="122" rx="10"></rect>
+              <text class="node-num" x="226" y="79">STEP 02</text>
+              <text class="node-title" x="226" y="104">中世哲学</text>
+              <text class="node-sub" x="226" y="125">5世紀〜15世紀</text>
+              <rect class="node-pill" x="224" y="140" width="132" height="26" rx="5"></rect>
+              <text class="node-pill-text" x="290" y="157" text-anchor="middle">啓示と理性の総合</text>
+            </g>
+
+            <!-- Node 2: Modern -->
+            <g class="era-node" data-step="2" tabindex="0" role="button" aria-label="ステップ3 近代哲学">
+              <rect class="node-box" x="400" y="56" width="156" height="122" rx="10"></rect>
+              <text class="node-num" x="414" y="79">STEP 03</text>
+              <text class="node-title" x="414" y="104">近代哲学</text>
+              <text class="node-sub" x="414" y="125">17世紀〜19世紀</text>
+              <rect class="node-pill" x="412" y="140" width="132" height="26" rx="5"></rect>
+              <text class="node-pill-text" x="478" y="157" text-anchor="middle">認識論・主体論</text>
+            </g>
+
+            <!-- Node 3: 20th Century -->
+            <g class="era-node" data-step="3" tabindex="0" role="button" aria-label="ステップ4 20世紀哲学">
+              <rect class="node-box" x="588" y="56" width="156" height="122" rx="10"></rect>
+              <text class="node-num" x="602" y="79">STEP 04</text>
+              <text class="node-title" x="602" y="104">20世紀哲学</text>
+              <text class="node-sub" x="602" y="125">1900〜1990年代</text>
+              <rect class="node-pill" x="600" y="140" width="132" height="26" rx="5"></rect>
+              <text class="node-pill-text" x="666" y="157" text-anchor="middle">言語・実存・構造</text>
+            </g>
+
+            <!-- Node 4: 21st Century -->
+            <g class="era-node" data-step="4" tabindex="0" role="button" aria-label="ステップ5 21世紀の現在">
+              <rect class="node-box" x="776" y="56" width="156" height="122" rx="10"></rect>
+              <text class="node-num" x="790" y="79">STEP 05</text>
+              <text class="node-title" x="790" y="104">21世紀の現在</text>
+              <text class="node-sub" x="790" y="125">2000年代〜現在</text>
+              <rect class="node-pill" x="788" y="140" width="132" height="26" rx="5"></rect>
+              <text class="node-pill-text" x="854" y="157" text-anchor="middle">実在・AI・多文化</text>
+            </g>
+
+            <!-- Bottom Indicator Bar -->
+            <rect x="24" y="198" width="908" height="40" rx="8" fill="#F3EDE2" stroke="#E5DFD5" stroke-width="1"></rect>
+            <text id="svgFocusLabel" x="42" y="223" fill="#9E3E1C" font-family="Noto Sans JP, sans-serif" font-size="13.5" font-weight="700">中心的な問い：「世界は何でできており、人間はどう善く生きるか？」</text>
+          </svg>
+        </div>
+
+        <div class="step-detail-panel" id="stepDetailPanel" aria-live="polite">
+          <div class="step-detail-meta">
+            <span class="step-detail-badge" id="detailBadge">STEP 01 / 05</span>
+            <span class="step-detail-period" id="detailPeriod">紀元前6世紀〜紀元後5世紀</span>
+          </div>
+          <h3 id="detailTitle">古代：神話から理性へ — 客観的な「存在」と徳の探究</h3>
+          <p id="detailDesc">ソクラテス以前の自然哲学者たちが神話ではなく自然法則で宇宙の根源（アルケー）を説明し始め、アテネ古典期のソクラテス・プラトン・アリストテレスが論理学・形而上学・倫理学の基礎を築いた。ヘレニズム期にはストア派やエピクロス派が個人の心の平安を探究した。</p>
+          <div class="step-detail-grid">
+            <div class="step-detail-box">
+              <span class="box-cap">この時代を動かした背景・契機</span>
+              <span id="detailTrigger">地中海世界の交易拡大と都市国家（ポリス）の成立・解体。神話的説明を超えた普遍的議論の必要性。</span>
+            </div>
+            <div class="step-detail-box">
+              <span class="box-cap">代表的な思想家・学派</span>
+              <span id="detailFigures">タレス、ヘラクレイトス、パルメニデス、ソクラテス、プラトン、アリストテレス、ストア派、エピクロス派</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="note-box">
+        <strong>事実と整理枠組みの区別：</strong>「存在論 → 認識論 → 言語論的転回」という三段階モデルは、2600年の哲学史を見通すための有力な<strong>解釈枠組み</strong>である。実際には各時代に倫理学・政治哲学・論理学が並行して論じられており、中世の普遍論争や古代の懐疑論のように、後の時代のテーマを先取りした議論も存在する<span class="cite">[S1][S3]</span>。
+      </div>
+
+      <!-- Full Era Overview Table -->
+      <div class="scroll-wrap">
+        <table class="comparison-table">
+          <thead>
+            <tr>
+              <th>時代区分</th>
+              <th>中心領域</th>
+              <th>根本的な問い</th>
+              <th>歴史的背景・契機</th>
+              <th>代表的な思想家・潮流</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="era-col">古代<span class="era-span">前6世紀〜後5世紀</span></td>
+              <td><span class="term" tabindex="0" data-term="存在論">存在論</span>・徳倫理</td>
+              <td>世界は何でできているか？善く生きるとは何か？</td>
+              <td>神話から理性への移行、ポリスの成立と帝国化</td>
+              <td>タレス、ソクラテス、プラトン、アリストテレス、ストア派<span class="cite">[S1][S2]</span></td>
+            </tr>
+            <tr>
+              <td class="era-col">中世<span class="era-span">5世紀〜15世紀</span></td>
+              <td>存在論・神学</td>
+              <td>神の啓示と人間の理性は両立するか？</td>
+              <td>一神教の拡大、ギリシア文献の翻訳運動、大学成立</td>
+              <td>アウグスティヌス、イブン・スィーナー、アクィナス<span class="cite">[S1][S3]</span></td>
+            </tr>
+            <tr>
+              <td class="era-col">近代<span class="era-span">17世紀〜19世紀</span></td>
+              <td><span class="term" tabindex="0" data-term="認識論">認識論</span>・主体論</td>
+              <td>人間はどこまで確実に世界を知れるか？</td>
+              <td>ルネサンス、科学革命、宗教改革、市民社会</td>
+              <td>デカルト、ロック、ヒューム、カント、ヘーゲル、マルクス、ニーチェ<span class="cite">[S1][S4][S5]</span></td>
+            </tr>
+            <tr>
+              <td class="era-col">20世紀<span class="era-span">1900〜1990年代</span></td>
+              <td>言語論・実存・構造</td>
+              <td>思考を規定する言語・意識・権力構造とは何か？</td>
+              <td>現代論理学の誕生、世界大戦、構造言語学</td>
+              <td>フレーゲ、ウィトゲンシュタイン、フッサール、ハイデガー、サルトル、フーコー<span class="cite">[S1][S6][S7]</span></td>
+            </tr>
+            <tr>
+              <td class="era-col">21世紀<span class="era-span">2000年代〜現在</span></td>
+              <td>実在論・応用倫理・グローバル</td>
+              <td>非人間（AI・自然）と共存する現実と規範をどう捉えるか？</td>
+              <td>生成AI・データ社会、地球規模課題、多文化主義</td>
+              <td><span class="term" tabindex="0" data-term="実験哲学">実験哲学</span>、新実在論、AI倫理・認識論、<span class="term" tabindex="0" data-term="融合哲学">融合哲学</span><span class="cite">[S8][S10][S11][S12]</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 2: Three Major Turning Points -->
+    <section class="section" id="sec-turning">
+      <div class="section-head">
+        <div class="section-eyebrow">Section 02</div>
+        <h2>時代を動かした「3つの対立と転換点」</h2>
+        <p class="section-lead">哲学史の大きなうねりは、対立する2つの立場が衝突し、それを乗り越える新しい枠組みが提示される場面で生まれている。</p>
+      </div>
+
+      <!-- Turning Point A -->
+      <div class="subsection">
+        <h3><span class="sub-num">A</span>古代から中世へ：プラトンとアリストテレスの継承</h3>
+        <p>
+          紀元前6世紀、ミレトス学派のタレスをはじめとするソクラテス以前の自然哲学者たちは、自然現象を神々の物語ではなく万物の根源（<span class="term" tabindex="0" data-term="アルケー">アルケー</span>）や自然の法則によって説明しようとした<span class="cite">[S2]</span>。その後アテネで、ソクラテスが対話（問答法）によって倫理と無知の知を問い、弟子のプラトンと孫弟子のアリストテレスが、以後の西洋哲学を二分する2つの原型を打ち立てた<span class="cite">[S1]</span>。
+        </p>
+
+        <div class="vs-grid">
+          <div class="vs-card">
+            <span class="vs-card-tag">理想・超越の系譜</span>
+            <h4>プラトン（前427〜前347頃）</h4>
+            <p>目に見える感覚世界は常に移ろい不完全であり、その背後に不変で完全な本質である<strong><span class="term" tabindex="0" data-term="イデア">イデア</span></strong>が実在すると考えた<span class="cite">[S1]</span>。</p>
+            <ul>
+              <li>数学的真理や普遍概念の実在を重視</li>
+              <li>後の新プラトン主義やアウグスティヌスのキリスト教神学へ継承</li>
+            </ul>
+          </div>
+          <div class="vs-card alt">
+            <span class="vs-card-tag">観察・体系の系譜</span>
+            <h4>アリストテレス（前384〜前322）</h4>
+            <p>イデアが個別の事物から離れて存在するという考えを批判し、現実の個物そのものの中に本質（形相）と材料（質料）を見出した<span class="cite">[S1]</span>。</p>
+            <ul>
+              <li>論理学・生物学・倫理学・政治学を網羅的に体系化</li>
+              <li>イスラーム哲学を経由し、中世ヨーロッパの<span class="term" tabindex="0" data-term="スコラ学">スコラ学</span>の土台となった</li>
+            </ul>
+          </div>
+        </div>
+
+        <details class="accordion">
+          <summary><span class="bg-label">背景補足</span>中世は「暗黒時代」ではない — 4文化圏による知の翻訳リレー</summary>
+          <div class="accordion-body">
+            <p>
+              中世哲学（5〜15世紀頃）はしばしば「キリスト教一色で自由な思考が止まった時代」と誤解されがちだが、スタンフォード哲学百科事典（SEP）など現代の哲学史研究では、<strong>ラテン・キリスト教圏、ビザンツ・ギリシア圏、アラビア・イスラーム圏、ユダヤ圏</strong>の4つの伝統がギリシア哲学の遺産を共有・発展させた多文化的な時代として捉え直されている<span class="cite">[S3]</span>。
+            </p>
+            <p>
+              西ヨーロッパでギリシア語文献の多くが失われていた時期、イスラーム圏ではイブン・スィーナー（アヴィセンナ）やイブン・ルシュド（アヴェロエス）がアリストテレスを詳細に注釈し、ユダヤ圏のマイモニデスらとも響き合った。これらが12〜13世紀にラテン語へ再翻訳されたことで、パリ大学などの<span class="term" tabindex="0" data-term="スコラ学">スコラ学</span>が開花し、トマス・アクィナスによるアリストテレス哲学とキリスト教神学の総合が実現した<span class="cite">[S1][S3]</span>。
+            </p>
+          </div>
+        </details>
+      </div>
+
+      <!-- Turning Point B -->
+      <div class="subsection">
+        <h3><span class="sub-num">B</span>近代の認識論的転回：合理論 vs 経験論、そしてカントと19世紀</h3>
+        <p>
+          15〜16世紀のルネサンス人文主義と印刷術の普及、さらにガリレオやニュートンに代表される科学革命と宗教改革を経て、中世的な神学の権威が揺らぐと、哲学の中心課題は「そもそも人間はどのようにして確実な知識を得られるのか」という<strong><span class="term" tabindex="0" data-term="認識論">認識論</span></strong>へ移った<span class="cite">[S1][S4]</span>。
+        </p>
+
+        <div class="vs-grid">
+          <div class="vs-card">
+            <span class="vs-card-tag">理性・演繹を重視</span>
+            <h4>大陸合理論</h4>
+            <p>デカルト、スピノザ、ライプニッツら。感覚は錯覚を起こすため信用できず、理性が本来備える明晰な観念と論理的演繹こそが確実な知識の源泉だとした<span class="cite">[S1][S4]</span>。</p>
+            <ul>
+              <li>デカルトは徹底的な懐疑の果てに「我思う、ゆえに我あり（コギト）」を出発点に据えた</li>
+              <li>数学のような普遍的・必然的真理をモデルとした</li>
+            </ul>
+          </div>
+          <div class="vs-card alt">
+            <span class="vs-card-tag">感覚・帰納を重視</span>
+            <h4>イギリス経験論</h4>
+            <p>ロック、バークリー、ヒュームら。生まれたての心は白紙（タブラ・ラサ）であり、すべての知識は感覚経験と観察から得られると主張した<span class="cite">[S1][S4]</span>。</p>
+            <ul>
+              <li>理性単独の独断（証明できない形而上学）を退けた</li>
+              <li>ヒュームは「原因と結果の必然的結びつき」さえ経験上の習慣にすぎないと懐疑し、近代科学の根拠を揺さぶった</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="synthesis-bar">
+          <div class="synthesis-bar-title">カントの批判的総合（コペルニクス的転回）と19世紀の反動</div>
+          <p>
+            イマヌエル・カントは『純粋理性批判』（1781年）で、「経験（内容）なき概念は空虚であり、概念（形式）なき直観は盲目である」として合理論と経験論を統合した。対象に認識が従うのではなく、<strong>人間の認識形式に従って対象が経験される</strong>とするこの転換は<strong><span class="term" tabindex="0" data-term="コペルニクス的転回">コペルニクス的転回</span></strong>と呼ばれる<span class="cite">[S5]</span>。
+          </p>
+          <p>
+            続く19世紀には、ヘーゲルが歴史全体を理性の<strong><span class="term" tabindex="0" data-term="弁証法">弁証法</span></strong>的発展として描き出すドイツ観念論を完成させた一方、その壮大な理性主義への反発として、経済構造と疎外を暴く<strong>マルクス</strong>、体系に回収されない個人の決断を問う<strong>キルケゴール</strong>、伝統的道徳と真理観を根底から批判する<strong>ニーチェ</strong>、そして功利主義と個人の自由を擁護する<strong>J.S.ミル</strong>が台頭した<span class="cite">[S1][S7]</span>。
+          </p>
+        </div>
+
+        <details class="accordion">
+          <summary><span class="bg-label">背景補足</span>カントが引いた「認識の境界線」— 現象と物自体</summary>
+          <div class="accordion-body">
+            <p>
+              カントの認識論では、人間は外からの感覚刺激をそのまま受け取るのではなく、まず「時間・空間」という感性の形式に収め、さらに「因果性」「実体」といった知性の枠組み（カテゴリー）で整理することで初めて対象を認識できると説明される<span class="cite">[S5]</span>。
+            </p>
+            <p>
+              この仕組みにより、自然科学の法則（因果律など）が経験世界に対して普遍的に成り立つ根拠が保証された。同時に、人間の認識が及ぶのはあくまで認識形式を通じた「現象」の範囲に限られ、認識から独立した「物自体」や神の存在を理論理性だけで証明することはできないと明確に線引きされた<span class="cite">[S5]</span>。この線引きが、後の20世紀の言語論や21世紀の相関主義批判へとつながる出発点となる。
+            </p>
+          </div>
+        </details>
+      </div>
+
+      <!-- Turning Point C -->
+      <div class="subsection">
+        <h3><span class="sub-num">C</span>20世紀の分岐（分析哲学 vs 大陸哲学）と21世紀の再編</h3>
+        <p>
+          20世紀に入ると哲学は高度に専門化し、さらに意識の内側だけでなく<strong>「思考や現実を切り分けている言語・記号の構造」</strong>へと関心が移る<strong><span class="term" tabindex="0" data-term="言語論的転回">言語論的転回</span></strong>が起きた<span class="cite">[S1]</span>。同時期に、方法論と文体の違いから英米圏の「分析哲学」と欧州大陸の「大陸哲学」という二大潮流が形成された。
+        </p>
+
+        <!-- Static SVG Diagram: 20th Century Divide to 21st Century Realignment -->
+        <div class="diagram-card" style="margin-top: 18px;">
+          <div class="diagram-toolbar" style="margin-bottom: 10px;">
+            <div class="diagram-title-wrap">
+              <div class="diagram-title">図2：20世紀の二大潮流と21世紀の交差マップ（静止図解）</div>
+              <div class="diagram-hint">19世紀の源流から20世紀に大きく分岐した2つの伝統が、21世紀の新領域で再び交差する構造を示す。</div>
+            </div>
+          </div>
+
+          <div class="scroll-wrap">
+            <svg class="svg-stage" viewBox="0 0 980 404" role="img" aria-label="19世紀の源流から20世紀の分析哲学と大陸哲学への分岐、および21世紀の4つの新領域への交差マップ">
+              <defs>
+                <marker id="map-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#78716C"></path>
+                </marker>
+                <marker id="map-arrow-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#C85A32"></path>
+                </marker>
+                <marker id="map-arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#2E6F40"></path>
+                </marker>
+              </defs>
+
+              <rect x="8" y="8" width="964" height="388" rx="12" fill="#FAF8F5" stroke="#E5DFD5"></rect>
+
+              <!-- Column Headers -->
+              <text x="115" y="34" text-anchor="middle" fill="#78716C" font-family="Noto Sans JP, sans-serif" font-size="12.5" font-weight="700">19世紀の主な源流</text>
+              <text x="440" y="34" text-anchor="middle" fill="#78716C" font-family="Noto Sans JP, sans-serif" font-size="12.5" font-weight="700">20世紀の二大潮流（方法論の分岐）</text>
+              <text x="818" y="34" text-anchor="middle" fill="#78716C" font-family="Noto Sans JP, sans-serif" font-size="12.5" font-weight="700">21世紀の境界再編・新領域</text>
+
+              <!-- Left Column: 19C Roots (x=20..210, w=190, center=115) -->
+              <rect x="20" y="54" width="190" height="84" rx="8" fill="#FFFFFF" stroke="#D6CFC2" stroke-width="1.4"></rect>
+              <text x="115" y="82" text-anchor="middle" fill="#1F1D1A" font-family="Shippori Mincho, serif" font-size="14" font-weight="700">記号論理学・経験論</text>
+              <text x="115" y="104" text-anchor="middle" fill="#57534E" font-family="Noto Sans JP, sans-serif" font-size="12">フレーゲ / ヒューム / ミル</text>
+              <text x="115" y="124" text-anchor="middle" fill="#78716C" font-family="Noto Sans JP, sans-serif" font-size="12">論証の厳密化と科学接続</text>
+
+              <rect x="20" y="162" width="190" height="74" rx="8" fill="#F3EDE2" stroke="#D6CFC2" stroke-width="1.4"></rect>
+              <text x="115" y="192" text-anchor="middle" fill="#1F1D1A" font-family="Shippori Mincho, serif" font-size="14" font-weight="700">カント批判哲学</text>
+              <text x="115" y="216" text-anchor="middle" fill="#57534E" font-family="Noto Sans JP, sans-serif" font-size="12">認識の条件と限界を問う基盤</text>
+
+              <rect x="20" y="260" width="190" height="98" rx="8" fill="#FFFFFF" stroke="#D6CFC2" stroke-width="1.4"></rect>
+              <text x="115" y="288" text-anchor="middle" fill="#1F1D1A" font-family="Shippori Mincho, serif" font-size="14" font-weight="700">観念論と近代批判</text>
+              <text x="115" y="310" text-anchor="middle" fill="#57534E" font-family="Noto Sans JP, sans-serif" font-size="12">ヘーゲル / マルクス</text>
+              <text x="115" y="329" text-anchor="middle" fill="#57534E" font-family="Noto Sans JP, sans-serif" font-size="12">キルケゴール / ニーチェ</text>
+              <text x="115" y="347" text-anchor="middle" fill="#78716C" font-family="Noto Sans JP, sans-serif" font-size="12">歴史・実存・価値批判</text>
+
+              <!-- Arrows Left -> Center (gap x=210..252) -->
+              <path d="M 210 96 L 246 96" fill="none" stroke="#C85A32" stroke-width="1.8" marker-end="url(#map-arrow-accent)"></path>
+              <path d="M 210 186 L 231 186 L 231 134 L 246 134" fill="none" stroke="#78716C" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#map-arrow)"></path>
+              <path d="M 210 212 L 231 212 L 231 268 L 246 268" fill="none" stroke="#78716C" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#map-arrow)"></path>
+              <path d="M 210 309 L 246 309" fill="none" stroke="#2E6F40" stroke-width="1.8" marker-end="url(#map-arrow-green)"></path>
+
+              <!-- Center Column: Analytic & Continental (x=252..628, w=376) -->
+              <rect x="252" y="54" width="376" height="128" rx="10" fill="#FDF1EC" stroke="#C85A32" stroke-width="1.8"></rect>
+              <text x="270" y="81" fill="#9E3E1C" font-family="Shippori Mincho, serif" font-size="16" font-weight="700">分析哲学（英米圏中心）</text>
+              <text x="270" y="105" fill="#1F1D1A" font-family="Noto Sans JP, sans-serif" font-size="12.5" font-weight="600">手法：形式論理学・言語分析・明晰な論証</text>
+              <text x="270" y="127" fill="#57534E" font-family="Noto Sans JP, sans-serif" font-size="12">前期：ラッセル、前期ウィトゲンシュタイン</text>
+              <text x="270" y="147" fill="#57534E" font-family="Noto Sans JP, sans-serif" font-size="12">後期：日常言語学派、クワイン、心の哲学</text>
+              <text x="270" y="168" fill="#9E3E1C" font-family="Noto Sans JP, sans-serif" font-size="12" font-weight="600">特徴：自然科学・数学との連続性、問題解決</text>
+
+              <!-- Bridge between Analytic and Continental -->
+              <line x1="440" y1="184" x2="440" y2="222" stroke="#78716C" stroke-width="1.5" stroke-dasharray="4 3"></line>
+              <rect x="304" y="191" width="272" height="24" rx="12" fill="#FFFFFF" stroke="#D6CFC2"></rect>
+              <text x="440" y="207" text-anchor="middle" fill="#57534E" font-family="Noto Sans JP, sans-serif" font-size="12" font-weight="600">共通点：言語論的転回・反心理学主義</text>
+
+              <rect x="252" y="226" width="376" height="132" rx="10" fill="#EDF5EF" stroke="#2E6F40" stroke-width="1.8"></rect>
+              <text x="270" y="253" fill="#215430" font-family="Shippori Mincho, serif" font-size="16" font-weight="700">大陸哲学（独仏中心）</text>
+              <text x="270" y="277" fill="#1F1D1A" font-family="Noto Sans JP, sans-serif" font-size="12.5" font-weight="600">手法：現象学・実存分析・解釈学・脱構築</text>
+              <text x="270" y="299" fill="#57534E" font-family="Noto Sans JP, sans-serif" font-size="12">現象学・実存：フッサール、ハイデガー、サルトル</text>
+              <text x="270" y="319" fill="#57534E" font-family="Noto Sans JP, sans-serif" font-size="12">構造・ポスト構造：フーコー、デリダら</text>
+              <text x="270" y="340" fill="#215430" font-family="Noto Sans JP, sans-serif" font-size="12" font-weight="600">特徴：意識経験・歴史・文化・権力の批判</text>
+
+              <!-- Arrows Center -> Right (gap x=628..676) -->
+              <path d="M 628 92 L 670 92" fill="none" stroke="#C85A32" stroke-width="1.6" marker-end="url(#map-arrow-accent)"></path>
+              <path d="M 628 140 L 652 140 L 652 164 L 670 164" fill="none" stroke="#C85A32" stroke-width="1.6" marker-end="url(#map-arrow-accent)"></path>
+              <path d="M 628 254 L 652 254 L 652 178 L 670 178" fill="none" stroke="#2E6F40" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#map-arrow-green)"></path>
+              <path d="M 628 292 L 652 292 L 652 252 L 670 252" fill="none" stroke="#2E6F40" stroke-width="1.6" marker-end="url(#map-arrow-green)"></path>
+              <path d="M 628 334 L 670 334" fill="none" stroke="#78716C" stroke-width="1.6" marker-end="url(#map-arrow)"></path>
+
+              <!-- Right Column: 21st Century Frontiers (x=676..960, w=284) -->
+              <rect x="676" y="54" width="284" height="66" rx="8" fill="#FFFFFF" stroke="#D6CFC2" stroke-width="1.4"></rect>
+              <text x="692" y="79" fill="#1F1D1A" font-family="Shippori Mincho, serif" font-size="14" font-weight="700">1. 実験哲学・認知科学連携</text>
+              <text x="692" y="102" fill="#57534E" font-family="Noto Sans JP, sans-serif" font-size="12">実証データで道徳直観や概念を検証</text>
+
+              <rect x="676" y="135" width="284" height="66" rx="8" fill="#FFFFFF" stroke="#C85A32" stroke-width="1.5"></rect>
+              <text x="692" y="160" fill="#9E3E1C" font-family="Shippori Mincho, serif" font-size="14" font-weight="700">2. AI倫理・AI認識論</text>
+              <text x="692" y="183" fill="#57534E" font-family="Noto Sans JP, sans-serif" font-size="12">自律性・バイアス・説明可能性を問う</text>
+
+              <rect x="676" y="216" width="284" height="66" rx="8" fill="#FFFFFF" stroke="#D6CFC2" stroke-width="1.4"></rect>
+              <text x="692" y="241" fill="#1F1D1A" font-family="Shippori Mincho, serif" font-size="14" font-weight="700">3. 新実在論・思弁的実在論</text>
+              <text x="692" y="264" fill="#57534E" font-family="Noto Sans JP, sans-serif" font-size="12">言語中心を超え独立した実在を問う</text>
+
+              <rect x="676" y="297" width="284" height="66" rx="8" fill="#FFFFFF" stroke="#2E6F40" stroke-width="1.5"></rect>
+              <text x="692" y="322" fill="#215430" font-family="Shippori Mincho, serif" font-size="14" font-weight="700">4. 比較哲学・融合哲学</text>
+              <text x="692" y="345" fill="#57534E" font-family="Noto Sans JP, sans-serif" font-size="12">西洋・中国・仏教・京都学派の協働</text>
+            </svg>
+          </div>
+        </div>
+
+        <div class="vs-grid">
+          <div class="vs-card">
+            <span class="vs-card-tag">分析哲学の展開</span>
+            <h4>理想言語から日常言語、そして科学との協働へ</h4>
+            <p>フレーゲ、ラッセル、前期ウィトゲンシュタインは、哲学の混乱は言語の論理構造の誤解から生じると考え、形式論理学による概念の整理を試みた<span class="cite">[S1]</span>。</p>
+            <ul>
+              <li>ウィーン学団（論理実証主義）は検証できない形而上学的命題を退けた</li>
+              <li>後期ウィトゲンシュタインやJ.L.オースティンは日常の言葉の使い方（「言語ゲーム」）へ着目した</li>
+              <li>クワイン以降は自然科学と連続した認識論・心の哲学・分析倫理学へ発展した</li>
+            </ul>
+          </div>
+          <div class="vs-card alt">
+            <span class="vs-card-tag">大陸哲学の展開</span>
+            <h4>意識の現象学から実存・構造・権力分析へ</h4>
+            <p>フッサールは意識に現れる経験そのものを記述する<strong><span class="term" tabindex="0" data-term="現象学">現象学</span></strong>を創始し、ハイデガーはそれを「世界内存在」としての人間の存在論へ広げた<span class="cite">[S6]</span>。</p>
+            <ul>
+              <li>戦後はサルトルやボーヴォワールの<strong><span class="term" tabindex="0" data-term="実存主義">実存主義</span></strong>が自由・責任・ジェンダーを問いかけた<span class="cite">[S7]</span></li>
+              <li>構造主義が主体を規定する無意識の規則を抽出し、ポスト構造主義（フーコー、デリダ）が言説と権力・テクストの揺らぎを分析した</li>
+              <li>近年は後期ウィトゲンシュタインとハイデガーの類縁性など、分析系との接点も再評価されている<span class="cite">[S6]</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: 21st Century Frontiers & Comparative Philosophy -->
+    <section class="section" id="sec-frontier">
+      <div class="section-head">
+        <div class="section-eyebrow">Section 03</div>
+        <h2>21世紀の新領域と「脱・西洋中心」の視点</h2>
+        <p class="section-lead">2000年代以降、従来の「分析 vs 大陸」という区分や西洋単独の哲学史観を越えて、実在・実証・AI・多文化を主題とする再編が進んでいる。</p>
+      </div>
+
+      <div class="frontier-grid">
+        <div class="frontier-card">
+          <div class="frontier-num">FRONTIER 01</div>
+          <h4>実在論への回帰（新実在論・思弁的実在論）</h4>
+          <p>
+            カント以降の「人間（または言語）と世界の相関関係の外には出られない」という前提（<span class="term" tabindex="0" data-term="相関主義">相関主義</span>）やポストモダン的言語中心主義を批判し、人間の意識から独立した実在を改めて思考する動き（メイヤスー、ハーマン、マルクス・ガブリエルら）が議論されている<span class="cite">[S6]</span>。
+          </p>
+        </div>
+
+        <div class="frontier-card">
+          <div class="frontier-num">FRONTIER 02</div>
+          <h4><span class="term" tabindex="0" data-term="実験哲学">実験哲学</span>（Experimental Philosophy）</h4>
+          <p>
+            従来の「安楽椅子での思考実験・直観」だけに頼らず、心理学や認知科学の調査・実験手法を使って、一般の人々が道徳・自由意志・知識についてどのような直観を持つかを実証的に検証する分野が定着した<span class="cite">[S10]</span>。
+          </p>
+        </div>
+
+        <div class="frontier-card">
+          <div class="frontier-num">FRONTIER 03</div>
+          <h4>AI倫理・AI認識論・心の哲学</h4>
+          <p>
+            生成AIや自律システムの普及に伴い、「機械は理解や意識を持ちうるか」という古典的問いに加え、アルゴリズムのバイアス、プライバシー、人間の自律性、ブラックボックス問題と「AI出力を人間の知識として正当化できるか」（AI認識論）が中心課題となっている<span class="cite">[S11][S12]</span>。
+          </p>
+        </div>
+
+        <div class="frontier-card">
+          <div class="frontier-num">FRONTIER 04</div>
+          <h4>比較哲学から<span class="term" tabindex="0" data-term="融合哲学">融合哲学</span>・グローバル哲学へ</h4>
+          <p>
+            中国哲学（儒家・道家）、インド・仏教哲学（縁起・空）、日本の<span class="term" tabindex="0" data-term="京都学派">京都学派</span>などを西洋哲学の補足としてではなく対等な対話相手とみなし、複数伝統の概念を組み合わせて現代の課題を解く試みが広がっている<span class="cite">[S8][S9]</span>。
+          </p>
+        </div>
+      </div>
+
+      <!-- East vs West Comparative View -->
+      <div class="card">
+        <h3 style="font-size: 1.18rem; margin-bottom: 10px;">西洋哲学史を相対化する：東洋・比較哲学の視点</h3>
+        <p>
+          ここまで辿ってきた「古代ギリシア → 中世欧州 → 近代欧米」という見取り図は、世界哲学の重要な一本の幹ではあるものの、人類の哲学的営みのすべてではない。SEPの「比較哲学」の項目では、西洋哲学が主体と客体の分離や不変の実体・普遍法則の論証を強く意識してきたのに対し、中国哲学（儒家の関係論的倫理、道家の自然・無為）や仏教哲学（縁起・無我・空）は、固定的な実体よりも<strong>関係性・生成変化・実践的修養</strong>に重心を置いてきた特徴が対比されている<span class="cite">[S8]</span>。
+        </p>
+        <p>
+          また20世紀前半の日本では、西田幾多郎を中心に形成された<strong><span class="term" tabindex="0" data-term="京都学派">京都学派</span></strong>が、西洋哲学の厳密な概念装置（カントやドイツ観念論、現象学）と禅・仏教思想を対話させ、「純粋経験」や「場所の論理」といった独自の哲学を構築した<span class="cite">[S9]</span>。
+        </p>
+
+        <details class="accordion" style="margin-bottom: 0;">
+          <summary><span class="bg-label">背景補足</span>「西洋＝論理／東洋＝直観」という単純化への警戒</summary>
+          <div class="accordion-body">
+            <p>
+              比較哲学研究では、異なる伝統を並べて見ることで自文化の暗黙の前提に気づける利点が強調される一方、<strong>「過度な二極化（Over-polarization）」</strong>や<strong>「安易な同一視（Illicit assimilation）」</strong>への警戒も強く呼びかけられている<span class="cite">[S8]</span>。
+            </p>
+            <p>
+              たとえば「西洋は合理的・分析的で、東洋は直観的・全体的」という図式は分かりやすいが、インド哲学には極めて精緻な論理学・認識論（ニヤーヤ学派や仏教論理学）があり、古代中国にも名家や墨家の論理分析が存在した。逆に西洋にも神秘主義や実践哲学の豊かな伝統がある。違いを固定的な本質にせず、共通の問題に対する多様なアプローチとして扱う姿勢が現代の比較哲学の標準となっている<span class="cite">[S8]</span>。
+            </p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- Section 4: Connection to Present & Questions -->
+    <section class="section" id="sec-questions">
+      <div class="section-head">
+        <div class="section-eyebrow">Section 04</div>
+        <h2>現代への接続と「考えを深める3つの問い」</h2>
+        <p class="section-lead">過去の哲学は博物館の展示物ではない。アリストテレスの徳倫理はAI倫理で、ストア派の思考法は現代のメンタルケアで、ヒュームの懐疑論はデータ推論の限界議論で繰り返し再発見されている。</p>
+      </div>
+
+      <div class="questions-grid">
+        <article class="question-card">
+          <div class="q-index">QUESTION 01 — 認識論 × AI</div>
+          <h4>AIが文章生成や推論を担う時代、「知っている」の主体は誰か？</h4>
+          <p>
+            デカルトやカントは人間の意識を知識の起点に置いた。AIが出力した根拠の不透明な回答を人間が利用するとき、それは「知識」と呼べるのか、責任は誰に帰属するのか。近代認識論の問いが形を変えて戻ってきている<span class="cite">[S12]</span>。
+          </p>
+        </article>
+
+        <article class="question-card">
+          <div class="q-index">QUESTION 02 — 言語論 × 情報社会</div>
+          <h4>自分の「常識」は、どの言葉の枠組みに規定されているか？</h4>
+          <p>
+            20世紀の言語論的転回やポスト構造主義が示した通り、私たちが使う用語や分類は中立ではない。SNSやメディアで流通するラベル（成功、効率、正義など）が、逆に思考の範囲を決めていないかを点検する視点になる。
+          </p>
+        </article>
+
+        <article class="question-card">
+          <div class="q-index">QUESTION 03 — 比較哲学 × 多元社会</div>
+          <h4>異なる前提を持つ価値観の間で、規範はどう合意できるか？</h4>
+          <p>
+            個人の自律や権利を重視する西洋近代の枠組みと、関係性や調和を重んじる東洋の伝統や多様な地域の倫理観が交差する現代において、単一の基準を押し付けずに対話する手がかりを<span class="term" tabindex="0" data-term="融合哲学">融合哲学</span>は探っている<span class="cite">[S8]</span>。
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Footer & References -->
+    <footer class="article-footer" id="sec-refs">
+      <h2>出典一覧（調査基準日：2026-12-29）</h2>
+      <p style="font-size: 0.9rem; color: var(--text-sub);">
+        本解説は Encyclopædia Britannica および Stanford Encyclopedia of Philosophy（SEP）の以下の学術項目をもとに構成しています。
+      </p>
+      <ul class="ref-list">
+        <li><span class="ref-id">[S1]</span>Western Philosophy / Encyclopædia Britannica — <a href="https://www.britannica.com/topic/Western-philosophy" target="_blank" rel="noopener noreferrer">britannica.com</a></li>
+        <li><span class="ref-id">[S2]</span>Presocratic Philosophy / Stanford Encyclopedia of Philosophy — <a href="https://plato.stanford.edu/entries/presocratics/" target="_blank" rel="noopener noreferrer">plato.stanford.edu</a></li>
+        <li><span class="ref-id">[S3]</span>Medieval Philosophy / Stanford Encyclopedia of Philosophy — <a href="https://plato.stanford.edu/entries/medieval-philosophy/" target="_blank" rel="noopener noreferrer">plato.stanford.edu</a></li>
+        <li><span class="ref-id">[S4]</span>Rationalism vs. Empiricism / Stanford Encyclopedia of Philosophy — <a href="https://plato.stanford.edu/entries/rationalism-empiricism/" target="_blank" rel="noopener noreferrer">plato.stanford.edu</a></li>
+        <li><span class="ref-id">[S5]</span>Immanuel Kant / Stanford Encyclopedia of Philosophy — <a href="https://plato.stanford.edu/entries/kant/" target="_blank" rel="noopener noreferrer">plato.stanford.edu</a></li>
+        <li><span class="ref-id">[S6]</span>Phenomenology / Stanford Encyclopedia of Philosophy — <a href="https://plato.stanford.edu/entries/phenomenology/" target="_blank" rel="noopener noreferrer">plato.stanford.edu</a></li>
+        <li><span class="ref-id">[S7]</span>Existentialism / Stanford Encyclopedia of Philosophy — <a href="https://plato.stanford.edu/entries/existentialism/" target="_blank" rel="noopener noreferrer">plato.stanford.edu</a></li>
+        <li><span class="ref-id">[S8]</span>Comparative Philosophy: Chinese and Western / Stanford Encyclopedia of Philosophy — <a href="https://plato.stanford.edu/entries/comparative-philosophy-chinese-western/" target="_blank" rel="noopener noreferrer">plato.stanford.edu</a></li>
+        <li><span class="ref-id">[S9]</span>Kyoto School / Stanford Encyclopedia of Philosophy — <a href="https://plato.stanford.edu/entries/kyoto-school/" target="_blank" rel="noopener noreferrer">plato.stanford.edu</a></li>
+        <li><span class="ref-id">[S10]</span>Experimental Philosophy / Stanford Encyclopedia of Philosophy — <a href="https://plato.stanford.edu/entries/experimental-philosophy/" target="_blank" rel="noopener noreferrer">plato.stanford.edu</a></li>
+        <li><span class="ref-id">[S11]</span>Ethics of Artificial Intelligence and Robotics / Stanford Encyclopedia of Philosophy — <a href="https://plato.stanford.edu/entries/ethics-ai/" target="_blank" rel="noopener noreferrer">plato.stanford.edu</a></li>
+        <li><span class="ref-id">[S12]</span>Epistemology of Artificial Intelligence / Stanford Encyclopedia of Philosophy — <a href="https://plato.stanford.edu/entries/epistemology-ai/" target="_blank" rel="noopener noreferrer">plato.stanford.edu</a></li>
+      </ul>
+    </footer>
+  </div>
+
+  <!-- Shared Tooltip Popover -->
+  <div id="tooltipPopover" role="tooltip" aria-hidden="true">
+    <div class="pop-head">
+      <span class="pop-title" id="popTitle"></span>
+      <span class="pop-orig" id="popOrig"></span>
+    </div>
+    <div id="popBody"></div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* 1. Stepper Data & Interactive Diagram Logic */
+      const STEPS = [
+        {
+          badge: "STEP 01 / 05",
+          period: "紀元前6世紀〜紀元後5世紀",
+          focus: "中心的な問い：「世界は何でできており、人間はどう善く生きるか？」",
+          title: "古代：神話から理性へ — 客観的な「存在」と徳の探究",
+          desc: "ソクラテス以前の自然哲学者たちが神話（ミュトス）ではなく自然法則で宇宙の根源（アルケー）を説明し始め、アテネ古典期のソクラテス・プラトン・アリストテレスが論理学・形而上学・倫理学の基礎を築いた。ヘレニズム期にはストア派やエピクロス派が個人の心の平安を探究した。",
+          trigger: "地中海世界の交易拡大と都市国家（ポリス）の成立・解体。神話的説明を超えた普遍的議論の必要性。",
+          figures: "タレス、ヘラクレイトス、パルメニデス、ソクラテス、プラトン、アリストテレス、ストア派、エピクロス派"
+        },
+        {
+          badge: "STEP 02 / 05",
+          period: "5世紀〜15世紀",
+          focus: "中心的な問い：「一神教の啓示とギリシア哲学の理性はいかにして両立するか？」",
+          title: "中世：啓示と理性の総合 — 4文化圏が継承した知の体系",
+          desc: "ラテン・キリスト教圏、ビザンツ・ギリシア圏、アラビア・イスラーム圏、ユダヤ圏がギリシア哲学の遺産を翻訳・注釈しながら信仰と理性の調停を図った。初期のアウグスティヌスによるプラトン統合を経て、イスラーム圏経由で再導入されたアリストテレスをトマス・アクィナスらがスコラ学として体系化した。",
+          trigger: "西ローマ帝国崩壊後の一神教の拡大、アラビア語・ラテン語への大翻訳運動、中世大学（パリ・オックスフォード等）の成立。",
+          figures: "アウグスティヌス、アンセルムス、イブン・スィーナー、イブン・ルシュド、マイモニデス、トマス・アクィナス"
+        },
+        {
+          badge: "STEP 03 / 05",
+          period: "17世紀〜19世紀",
+          focus: "中心的な問い：「人間の知性は、外側の世界をどこまで確実に知ることができるか？」",
+          title: "近代：認識論的転回 — 「外側の世界」から「知る主体（心）」へ",
+          desc: "科学革命と宗教改革で伝統的権威が揺らぐ中、確実な知識の根拠をめぐって大陸合理論（理性重視）とイギリス経験論（感覚重視）が対立。カントが人間の認識形式が経験を構成するという「コペルニクス的転回」で両者を総合した。19世紀にはヘーゲルの弁証法体系と、それに対するマルクス・キルケゴール・ニーチェの近代批判が展開した。",
+          trigger: "ルネサンス人文主義、印刷術の普及、近代科学の勃興（ガリレオ・ニュートン）、市民社会の形成。",
+          figures: "デカルト、スピノザ、ロック、ヒューム、カント、ヘーゲル、マルクス、キルケゴール、ニーチェ、J.S.ミル"
+        },
+        {
+          badge: "STEP 04 / 05",
+          period: "1900年代〜1990年代",
+          focus: "中心的な問い：「私たちの認識や現実を切り分けている言語・意識・構造とは何か？」",
+          title: "20世紀：言語論的転回と「分析哲学 vs 大陸哲学」の分岐",
+          desc: "哲学の問題を意識の内側だけでなく「言語・記号・言説の仕組み」として捉え直す言語論的転回が起きた。英米圏では形式論理学と日常言語分析を軸とする分析哲学が発展し、独仏圏ではフッサールとハイデガーの現象学からサルトルの実存主義、さらに構造主義・ポスト構造主義へと展開した。",
+          trigger: "現代記号論理学の成立、ソシュール言語学、二度の大戦と全体主義の経験、学術の高度専門化。",
+          figures: "フレーゲ、ラッセル、ウィトゲンシュタイン、クワイン、フッサール、ハイデガー、サルトル、ボーヴォワール、フーコー、デリダ"
+        },
+        {
+          badge: "STEP 05 / 05",
+          period: "2000年代〜現在（2026年）",
+          focus: "中心的な問い：「AI・自然・多文化が交差する現実をどう捉え、規範をどう設計するか？」",
+          title: "21世紀：境界の再編 — 実在論回帰・実証化・AI・グローバル哲学",
+          desc: "言語中心主義への反動としての新実在論・思弁的実在論、実証データで直観を調べる実験哲学、生成AIの自律性・バイアス・認識的正当化を問うAI倫理・AI認識論が最前線となった。さらに中国・仏教・京都学派など非西洋伝統と対等に協働する比較・融合哲学が広がっている。",
+          trigger: "生成AIとデータ社会の急速な進展、気候変動など地球規模課題、西洋中心史観の見直し。",
+          figures: "実験哲学、新実在論・思弁的実在論、AI倫理・AI認識論研究者、比較哲学・融合哲学（および京都学派の再評価）"
+        }
+      ];
+
+      let currentStep = 0;
+      let playTimer = null;
+
+      const nodes = Array.from(document.querySelectorAll(".era-node"));
+      const links = [0, 1, 2, 3].map((i) => document.getElementById("link-" + i));
+      const btnPrev = document.getElementById("stepPrev");
+      const btnPlay = document.getElementById("stepPlay");
+      const btnNext = document.getElementById("stepNext");
+      const stepCounter = document.getElementById("stepCounter");
+      const svgFocusLabel = document.getElementById("svgFocusLabel");
+
+      const detailBadge = document.getElementById("detailBadge");
+      const detailPeriod = document.getElementById("detailPeriod");
+      const detailTitle = document.getElementById("detailTitle");
+      const detailDesc = document.getElementById("detailDesc");
+      const detailTrigger = document.getElementById("detailTrigger");
+      const detailFigures = document.getElementById("detailFigures");
+
+      function renderStep(index) {
+        currentStep = Math.max(0, Math.min(STEPS.length - 1, index));
+        const data = STEPS[currentStep];
+
+        nodes.forEach((node, idx) => {
+          node.classList.toggle("is-active", idx === currentStep);
+          node.classList.toggle("is-visited", idx < currentStep);
+          node.setAttribute("aria-pressed", idx === currentStep ? "true" : "false");
+        });
+
+        links.forEach((link, idx) => {
+          if (!link) return;
+          const isPassed = idx < currentStep - 1;
+          const isActive = idx === currentStep - 1;
+          link.classList.toggle("is-passed", isPassed);
+          link.classList.toggle("is-active", isActive);
+          if (isActive) {
+            link.setAttribute("marker-end", "url(#arrow-active)");
+          } else if (isPassed) {
+            link.setAttribute("marker-end", "url(#arrow-passed)");
+          } else {
+            link.setAttribute("marker-end", "url(#arrow-muted)");
+          }
+        });
+
+        stepCounter.textContent = (currentStep + 1) + " / " + STEPS.length;
+        svgFocusLabel.textContent = data.focus;
+        detailBadge.textContent = data.badge;
+        detailPeriod.textContent = data.period;
+        detailTitle.textContent = data.title;
+        detailDesc.textContent = data.desc;
+        detailTrigger.textContent = data.trigger;
+        detailFigures.textContent = data.figures;
+
+        btnPrev.disabled = currentStep === 0;
+        btnNext.disabled = currentStep === STEPS.length - 1;
+      }
+
+      function stopAutoPlay() {
+        if (playTimer !== null) {
+          clearInterval(playTimer);
+          playTimer = null;
+        }
+        btnPlay.classList.remove("is-playing");
+        btnPlay.textContent = "▶ 自動再生";
+        btnPlay.setAttribute("aria-pressed", "false");
+      }
+
+      function toggleAutoPlay() {
+        if (playTimer !== null) {
+          stopAutoPlay();
+          return;
+        }
+        if (currentStep === STEPS.length - 1) {
+          renderStep(0);
+        }
+        btnPlay.classList.add("is-playing");
+        btnPlay.textContent = "■ 停止";
+        btnPlay.setAttribute("aria-pressed", "true");
+        playTimer = setInterval(() => {
+          if (currentStep < STEPS.length - 1) {
+            renderStep(currentStep + 1);
+          } else {
+            stopAutoPlay();
+          }
+        }, 3200);
+      }
+
+      btnPrev.addEventListener("click", () => {
+        stopAutoPlay();
+        renderStep(currentStep - 1);
+      });
+
+      btnNext.addEventListener("click", () => {
+        stopAutoPlay();
+        renderStep(currentStep + 1);
+      });
+
+      btnPlay.addEventListener("click", toggleAutoPlay);
+
+      nodes.forEach((node) => {
+        const idx = Number(node.getAttribute("data-step"));
+        node.addEventListener("click", () => {
+          stopAutoPlay();
+          renderStep(idx);
+        });
+        node.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            stopAutoPlay();
+            renderStep(idx);
+          }
+        });
+      });
+
+      renderStep(0);
+
+      /* 2. Glossary Tooltip System + Global ON/OFF Toggle */
+      const TERM_DICT = {
+        "アルケー": {
+          orig: "Archē（古代ギリシア語）",
+          desc: "ソクラテス以前の自然哲学者たちが探究した、万物の根源・始原。タレスは「水」、ヘラクレイトスは「火（流転）」を挙げた。"
+        },
+        "イデア": {
+          orig: "Idea / Form",
+          desc: "プラトンが提唱した、変化する感覚世界の背後にある不変で完全な本質。現実の事物はイデアの不完全な写しとされる。"
+        },
+        "スコラ学": {
+          orig: "Scholasticism",
+          desc: "中世ヨーロッパの大学で発展した学問体系。権威あるテクストの注釈と厳密な論理討論によって信仰と理性の調和を図った。"
+        },
+        "存在論": {
+          orig: "Ontology",
+          desc: "そもそも「何が、どのように存在しているか」を問う形而上学の根幹分野。古代・中世哲学の主要な舞台となった。"
+        },
+        "認識論": {
+          orig: "Epistemology",
+          desc: "知識の源泉・構造・正当化・限界を問う分野。科学革命以降の近代哲学における中心軸。"
+        },
+        "コペルニクス的転回": {
+          orig: "Copernican Revolution",
+          desc: "カントが提示した認識論上の大転換。認識が対象に従うのではなく、人間の認識形式に従って対象が経験されるとする立場。"
+        },
+        "弁証法": {
+          orig: "Dialectics",
+          desc: "対立や矛盾を通じてより高次の統合（止揚）へ至る思考・歴史発展の運動。ヘーゲルが壮大な体系に組み上げた。"
+        },
+        "現象学": {
+          orig: "Phenomenology",
+          desc: "フッサールが創始した哲学手法。客観的世界の存在前提をいったん留保し、意識に現れる経験の構造そのものを記述する。"
+        },
+        "実存主義": {
+          orig: "Existentialism",
+          desc: "人間はあらかじめ決まった本質を持たず、自らの自由な選択と行為によって自己を形作ると捉える20世紀の思想潮流（サルトル、ボーヴォワールら）。"
+        },
+        "言語論的転回": {
+          orig: "Linguistic Turn",
+          desc: "哲学の難問を世界そのものや意識の内部ではなく、言語の論理構造・用法・言説の問題として捉え直す20世紀の大転換。"
+        },
+        "相関主義": {
+          orig: "Correlationism",
+          desc: "人間（思考・言語）と世界の相関関係のみにアクセスでき、人間から独立した世界そのものは語れないとするカント以降の前提。"
+        },
+        "実験哲学": {
+          orig: "Experimental Philosophy",
+          desc: "思考実験だけでなく、心理学・社会調査などの実証データを用いて哲学的概念や人々の道徳直観を検証する21世紀の動向。"
+        },
+        "京都学派": {
+          orig: "Kyoto School",
+          desc: "西田幾多郎を中心に京都帝国大学で形成された近代日本の哲学潮流。西洋哲学の概念装置と禅・仏教思想を架橋した。"
+        },
+        "融合哲学": {
+          orig: "Fusion Philosophy",
+          desc: "単なる東西の比較にとどまらず、複数の文化的哲学伝統の概念を組み合わせて現代の共通課題を解こうとするアプローチ。"
+        }
+      };
+
+      const tooltipToggle = document.getElementById("tooltipToggle");
+      const tooltipToggleState = document.getElementById("tooltipToggleState");
+      const popover = document.getElementById("tooltipPopover");
+      const popTitle = document.getElementById("popTitle");
+      const popOrig = document.getElementById("popOrig");
+      const popBody = document.getElementById("popBody");
+
+      let tooltipsEnabled = true;
+      let activeTermEl = null;
+
+      function hideTooltip() {
+        popover.classList.remove("is-visible");
+        popover.setAttribute("aria-hidden", "true");
+        activeTermEl = null;
+      }
+
+      function positionTooltip(targetEl) {
+        const rect = targetEl.getBoundingClientRect();
+        const popRect = popover.getBoundingClientRect();
+        const margin = 12;
+
+        let left = rect.left + rect.width / 2 - popRect.width / 2;
+        if (left < margin) left = margin;
+        if (left + popRect.width > window.innerWidth - margin) {
+          left = window.innerWidth - popRect.width - margin;
+        }
+
+        let top = rect.top - popRect.height - 10;
+        if (top < margin) {
+          top = rect.bottom + 10;
+        }
+        if (top + popRect.height > window.innerHeight - margin) {
+          top = Math.max(margin, window.innerHeight - popRect.height - margin);
+        }
+
+        popover.style.left = Math.round(left) + "px";
+        popover.style.top = Math.round(top) + "px";
+      }
+
+      function showTooltip(targetEl) {
+        if (!tooltipsEnabled) return;
+        const key = targetEl.getAttribute("data-term");
+        const entry = TERM_DICT[key];
+        if (!entry) return;
+
+        activeTermEl = targetEl;
+        popTitle.textContent = key;
+        popOrig.textContent = entry.orig;
+        popBody.textContent = entry.desc;
+
+        popover.classList.add("is-visible");
+        popover.setAttribute("aria-hidden", "false");
+        positionTooltip(targetEl);
+      }
+
+      tooltipToggle.addEventListener("click", () => {
+        tooltipsEnabled = !tooltipsEnabled;
+        document.body.classList.toggle("tooltips-off", !tooltipsEnabled);
+        tooltipToggle.setAttribute("aria-pressed", tooltipsEnabled ? "true" : "false");
+        tooltipToggleState.textContent = tooltipsEnabled ? "ON" : "OFF";
+        if (!tooltipsEnabled) {
+          hideTooltip();
+        }
+      });
+
+      const termEls = Array.from(document.querySelectorAll(".term"));
+      termEls.forEach((el) => {
+        el.addEventListener("mouseenter", () => showTooltip(el));
+        el.addEventListener("mouseleave", () => {
+          if (activeTermEl === el) hideTooltip();
+        });
+        el.addEventListener("focus", () => showTooltip(el));
+        el.addEventListener("blur", () => {
+          if (activeTermEl === el) hideTooltip();
+        });
+        el.addEventListener("click", (e) => {
+          if (!tooltipsEnabled) return;
+          e.stopPropagation();
+          if (activeTermEl === el && popover.classList.contains("is-visible")) {
+            hideTooltip();
+          } else {
+            showTooltip(el);
+          }
+        });
+      });
+
+      document.addEventListener("click", (e) => {
+        if (activeTermEl && !e.target.closest(".term")) {
+          hideTooltip();
+        }
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          hideTooltip();
+        }
+      });
+
+      window.addEventListener("scroll", () => {
+        if (activeTermEl && popover.classList.contains("is-visible")) {
+          positionTooltip(activeTermEl);
+        }
+      }, { passive: true });
+
+      window.addEventListener("resize", () => {
+        if (activeTermEl && popover.classList.contains("is-visible")) {
+          positionTooltip(activeTermEl);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
