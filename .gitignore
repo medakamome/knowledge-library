@@ -1,0 +1,17 @@
+# Local environment-specific config (never commit)
+config/library.local.json
+
+# Secrets / environment variables
+.env
+.env.*
+!.env.example
+
+# Node / Wrangler / Build artifacts
+node_modules/
+.wrangler/
+.dev.vars
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.log

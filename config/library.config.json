@@ -1,0 +1,13 @@
+{
+  "learnForgePath": "../LearnForge",
+  "learnForgeArticlesDir": "articles",
+  "knowledgeLibraryPath": ".",
+  "publicDir": "public",
+  "articlesPublicSubdir": "articles",
+  "metadataDir": "data/articles",
+  "indexFile": "public/articles.json",
+  "gitRemote": "origin",
+  "deployBranch": "main",
+  "publicUrl": "",
+  "repositoryUrl": ""
+}

@@ -1,0 +1,7 @@
+{
+  "learnForgePath": "../LearnForge",
+  "learnForgeArticlesDir": "articles",
+  "deployBranch": "main",
+  "publicUrl": "https://knowledge-library.<your-subdomain>.workers.dev",
+  "repositoryUrl": "https://github.com/<your-username>/knowledge-library"
+}

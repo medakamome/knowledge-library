@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Knowledge Library</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/images/favicon.svg" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('kl-theme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var theme = saved === 'dark' || saved === 'light' ? saved : (prefersDark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="./assets/css/portal.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <a href="./" class="brand-link" aria-label="Knowledge Library ホーム">
+          <img src="./assets/images/favicon.svg" alt="" class="brand-icon" width="28" height="28" />
+          <div class="brand-text">
+            <h1 class="brand-title">Knowledge Library</h1>
+            <p class="brand-subtitle">学習と知識のアーカイブ</p>
+          </div>
+        </a>
+      </div>
+      <div class="header-actions">
+        <div class="stat-pill" id="total-count-pill" aria-live="polite">
+          <span class="stat-value" id="total-count">0</span>
+          <span class="stat-label">件</span>
+        </div>
+        <button
+          type="button"
+          id="theme-toggle"
+          class="icon-btn"
+          aria-label="カラーテーマを切り替え"
+          title="ライト / ダークモード切替"
+        >
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- Search & Primary Controls -->
+    <section class="controls-panel" aria-label="検索と絞り込み">
+      <div class="search-row">
+        <div class="search-box">
+          <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.35-4.35"></path>
+          </svg>
+          <input
+            type="search"
+            id="search-input"
+            class="search-input"
+            placeholder="タイトル・概要・カテゴリ・タグで検索（/ でフォーカス）"
+            autocomplete="off"
+            aria-label="記事を検索"
+          />
+          <button type="button" id="search-clear" class="search-clear" aria-label="検索語をクリア" hidden>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 6 6 18M6 6l12 12"></path>
+            </svg>
+          </button>
+        </div>
+
+        <div class="control-group">
+          <label for="sort-select" class="sr-only">並び替え</label>
+          <select id="sort-select" class="select-input" aria-label="並び替え">
+            <option value="created-desc">作成日：新しい順</option>
+            <option value="created-asc">作成日：古い順</option>
+            <option value="updated-desc">更新日：新しい順</option>
+            <option value="registered-desc">登録日：新しい順</option>
+            <option value="title-asc">タイトル順</option>
+          </select>
+
+          <div class="view-toggle" role="group" aria-label="表示形式">
+            <button type="button" id="view-grid" class="view-btn is-active" aria-pressed="true" title="カード表示">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+                <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+                <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+                <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+              </svg>
+            </button>
+            <button type="button" id="view-list" class="view-btn" aria-pressed="false" title="リスト表示">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <line x1="8" y1="6" x2="21" y2="6"></line>
+                <line x1="8" y1="12" x2="21" y2="12"></line>
+                <line x1="8" y1="18" x2="21" y2="18"></line>
+                <circle cx="4" cy="6" r="1"></circle>
+                <circle cx="4" cy="12" r="1"></circle>
+                <circle cx="4" cy="18" r="1"></circle>
+              </svg>
+            </button>
+          </div>
+
+          <button type="button" id="filter-drawer-toggle" class="filter-toggle-btn" aria-expanded="false" aria-controls="filters-body">
+            絞り込み
+            <span class="active-filter-badge" id="active-filter-count" hidden>0</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="filters-body" id="filters-body">
+        <div class="filter-row">
+          <span class="filter-label">カテゴリ</span>
+          <div class="chip-list" id="category-list" role="group" aria-label="カテゴリ絞り込み"></div>
+        </div>
+        <div class="filter-row" id="tag-filter-row">
+          <span class="filter-label">タグ</span>
+          <div class="tag-list-wrap">
+            <div class="chip-list" id="tag-list" role="group" aria-label="タグ絞り込み"></div>
+            <button type="button" id="toggle-all-tags" class="text-btn" hidden>すべてのタグを表示</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Active Filter Summary & Result Count -->
+    <section class="results-meta" aria-live="polite">
+      <div class="results-summary">
+        <span id="result-count-text">読み込み中...</span>
+        <button type="button" id="recent-only-toggle" class="recent-pill" aria-pressed="false">
+          新着のみ
+        </button>
+      </div>
+      <button type="button" id="reset-filters" class="text-btn" hidden>絞り込みをリセット</button>
+    </section>
+
+    <!-- Recent Highlight Strip (shown when unfiltered and >= 1 article) -->
+    <section class="recent-section" id="recent-section" hidden aria-label="新着コンテンツ">
+      <div class="section-heading">
+        <h2 class="section-title">新着コンテンツ</h2>
+      </div>
+      <div class="recent-strip" id="recent-strip"></div>
+    </section>
+
+    <!-- Main Article List -->
+    <section class="articles-section" aria-label="登録済みコンテンツ一覧">
+      <div class="articles-grid" id="articles-container"></div>
+
+      <div class="load-more-wrap" id="load-more-wrap" hidden>
+        <button type="button" id="load-more-btn" class="secondary-btn">さらに表示</button>
+      </div>
+
+      <!-- Empty State: No articles registered yet -->
+      <div class="empty-state" id="empty-library-state" hidden>
+        <div class="empty-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+          </svg>
+        </div>
+        <h2 class="empty-title">まだコンテンツが登録されていません</h2>
+        <p class="empty-desc">
+          LearnForge で学習用HTMLを生成して取り込むか、既存のHTMLを登録するとここに一覧表示されます。
+        </p>
+      </div>
+
+      <!-- Empty State: No search/filter matches -->
+      <div class="empty-state" id="empty-search-state" hidden>
+        <div class="empty-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.35-4.35"></path>
+          </svg>
+        </div>
+        <h2 class="empty-title">条件に一致するコンテンツが見つかりませんでした</h2>
+        <p class="empty-desc">検索キーワードやカテゴリ・タグの条件を変更してお試しください。</p>
+        <button type="button" id="empty-reset-btn" class="primary-btn">絞り込みをクリア</button>
+      </div>
+
+      <!-- Error State -->
+      <div class="empty-state" id="error-state" hidden>
+        <h2 class="empty-title">インデックスを読み込めませんでした</h2>
+        <p class="empty-desc" id="error-message">articles.json の取得に失敗しました。</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Knowledge Library</span>
+      <span class="footer-sep">·</span>
+      <span>Powered by LearnForge &amp; Cloudflare Workers</span>
+    </div>
+  </footer>
+
+  <script src="./assets/js/portal.js" defer></script>
+</body>
+</html>

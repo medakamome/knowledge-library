@@ -1,0 +1,28 @@
+name: Verify Knowledge Library
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Run unit and integration tests
+        run: npm test
+
+      - name: Build catalog index
+        run: npm run build
+
+      - name: Verify library integrity
+        run: npm run verify

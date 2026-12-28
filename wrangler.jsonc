@@ -1,0 +1,14 @@
+{
+  // Cloudflare Workers Static Assets configuration (static-only, no Worker runtime script)
+  "name": "knowledge-library",
+  "compatibility_date": "2026-12-28",
+  // Use workers.dev without custom domain (protect with Cloudflare Access -> All traffic)
+  "workers_dev": true,
+  // Explicitly disable unauthenticated preview/version URLs
+  "preview_urls": false,
+  "assets": {
+    "directory": "./public",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  }
+}
