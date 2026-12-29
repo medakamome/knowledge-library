@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "totalCount": 8,
+  "totalCount": 9,
   "categories": [
     {
       "name": "AIエージェント設計",
@@ -12,7 +12,7 @@
     },
     {
       "name": "一般教養",
-      "count": 1
+      "count": 2
     },
     {
       "name": "政治経済",
@@ -93,6 +93,10 @@
       "count": 1
     },
     {
+      "name": "ナラトロジー",
+      "count": 1
+    },
+    {
       "name": "ニューヨーク市政",
       "count": 1
     },
@@ -129,6 +133,10 @@
       "count": 1
     },
     {
+      "name": "信頼できない語り手",
+      "count": 1
+    },
+    {
       "name": "世界情勢",
       "count": 1
     },
@@ -141,7 +149,19 @@
       "count": 1
     },
     {
+      "name": "読書案内",
+      "count": 1
+    },
+    {
       "name": "比較哲学",
+      "count": 1
+    },
+    {
+      "name": "物語構造",
+      "count": 1
+    },
+    {
+      "name": "文学理論",
       "count": 1
     },
     {
@@ -213,6 +233,27 @@
       "sourceUrl": null,
       "sourceAuthor": null,
       "theme": "blueprint",
+      "origin": "learnforge"
+    },
+    {
+      "id": "2026-12-29_unreliable-narrator-anatomy",
+      "title": "「信頼できない語り手」の解剖学 ― 物語が読者を欺き、心を揺さぶる構造",
+      "summary": "ウェイン・ブースの定義からフィーラン・ニュニングの現代ナラトロジーまで、「信頼できない語り手」の仕組みを解説。『アクロイド殺し』『日の名残り』『藪の中』の3名作を通じて、語りが読者を欺き心を揺さぶる構造を解剖する。",
+      "category": "一般教養",
+      "tags": [
+        "文学理論",
+        "ナラトロジー",
+        "信頼できない語り手",
+        "物語構造",
+        "読書案内"
+      ],
+      "createdAt": "2026-12-29",
+      "updatedAt": "2026-12-29",
+      "registeredAt": "2026-12-29T14:39:12.536Z",
+      "path": "articles/2026-12-29_unreliable-narrator-anatomy/index.html",
+      "sourceUrl": null,
+      "sourceAuthor": null,
+      "theme": "editorial",
       "origin": "learnforge"
     },
     {

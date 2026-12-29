@@ -1,0 +1,1920 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="editorial">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>「信頼できない語り手」の解剖学 ― 物語が読者を欺き、心を揺さぶる構造</title>
+
+  <meta name="description" content="ウェイン・ブースの定義からフィーラン・ニュニングの現代ナラトロジーまで、「信頼できない語り手」の仕組みを解説。『アクロイド殺し』『日の名残り』『藪の中』の3名作を通じて、語りが読者を欺き心を揺さぶる構造を解剖する。">
+  <meta name="keywords" content="文学理論, ナラトロジー, 信頼できない語り手, 物語構造, 読書案内">
+  <meta name="learnforge:theme" content="editorial">
+  <meta name="learnforge:profile" content="humanities-social">
+  <meta name="learnforge:density" content="standard">
+  <meta name="learnforge:category" content="一般教養・文学">
+  <meta name="learnforge:source-type" content="topic-research">
+  <meta name="learnforge:date" content="2026-12-29">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "inLanguage": "ja",
+    "headline": "「信頼できない語り手」の解剖学 ― 物語が読者を欺き、心を揺さぶる構造",
+    "description": "ウェイン・ブースの定義からフィーラン・ニュニングの現代ナラトロジーまで、「信頼できない語り手」の仕組みを解説。『アクロイド殺し』『日の名残り』『藪の中』の3名作を通じて、語りが読者を欺き心を揺さぶる構造を解剖する。",
+    "datePublished": "2026-12-29",
+    "articleSection": "一般教養・文学",
+    "keywords": [
+      "文学理論",
+      "ナラトロジー",
+      "信頼できない語り手",
+      "物語構造",
+      "読書案内"
+    ],
+    "isBasedOn": [
+      {
+        "@type": "CreativeWork",
+        "name": "Dan Shen, Unreliability (The Living Handbook of Narratology)",
+        "url": "http://hup.sub.uni-hamburg.de/lhn/index.php?title=Unreliability"
+      },
+      {
+        "@type": "CreativeWork",
+        "name": "Wayne C. Booth, The Rhetoric of Fiction (1961)"
+      },
+      {
+        "@type": "CreativeWork",
+        "name": "James Phelan, Living to Tell About It (2005) & Estranging/Bonding Unreliability (2007)"
+      },
+      {
+        "@type": "CreativeWork",
+        "name": "William Riggan, Picaros, Madmen, Naifs, and Clowns (1981)"
+      },
+      {
+        "@type": "CreativeWork",
+        "name": "Wikipedia, Unreliable narrator",
+        "url": "https://en.wikipedia.org/wiki/Unreliable_narrator"
+      }
+    ],
+    "additionalProperty": [
+      {
+        "@type": "PropertyValue",
+        "name": "learnforge:theme",
+        "value": "editorial"
+      },
+      {
+        "@type": "PropertyValue",
+        "name": "learnforge:profile",
+        "value": "humanities-social"
+      },
+      {
+        "@type": "PropertyValue",
+        "name": "learnforge:density",
+        "value": "standard"
+      },
+      {
+        "@type": "PropertyValue",
+        "name": "learnforge:sourceType",
+        "value": "topic-research"
+      }
+    ]
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;600;700&family=Shippori+Mincho:wght@600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root[data-theme="editorial"] {
+      --bg-page: #FAF8F5;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #F3EDE2;
+      --text-main: #1F1D1A;
+      --text-sub: #57534E;
+      --text-muted: #78716C;
+      --border-light: #E5DFD5;
+      --border-strong: #D6CFC2;
+      --accent-primary: #C85A32;
+      --accent-primary-soft: #FDF1EC;
+      --accent-secondary: #2E6F40;
+      --accent-secondary-soft: #EDF5EF;
+      --accent-ink: #3B4D6B;
+      --accent-ink-soft: #EEF2F7;
+      --font-heading: "Shippori Mincho", "BIZ UDPMincho", "Hiragino Mincho ProN", "Yu Mincho", Georgia, serif;
+      --font-sans: "Noto Sans JP", "BIZ UDPGothic", "Hiragino Kaku Gothic ProN", "Yu Gothic Medium", "Meiryo", system-ui, sans-serif;
+      --font-mono: "JetBrains Mono", "Cascadia Mono", Consolas, "BIZ UDGothic", ui-monospace, monospace;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --shadow-card: 0 2px 10px rgba(31, 29, 26, 0.045);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-page);
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.85;
+      text-autospace: normal;
+      line-break: strict;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page-shell {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 28px 24px 80px;
+    }
+
+    h1, h2, h3, h4, .lead, .subtitle {
+      font-feature-settings: "palt" 1;
+      word-break: auto-phrase;
+      overflow-wrap: break-word;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: var(--font-heading);
+      color: var(--text-main);
+      margin-top: 0;
+    }
+
+    .keep-phrase {
+      display: inline-block;
+    }
+
+    p {
+      margin: 0 0 1.15em;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    a {
+      color: var(--accent-primary);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    a:hover {
+      opacity: 0.8;
+    }
+
+    code, pre, .mono-badge {
+      font-family: var(--font-mono);
+    }
+
+    /* Header */
+    .article-header {
+      padding-bottom: 24px;
+      border-bottom: 2px solid var(--border-strong);
+      margin-bottom: 32px;
+    }
+
+    .meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .meta-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      border: 1px solid var(--border-light);
+      background: var(--bg-card);
+      color: var(--text-sub);
+    }
+
+    .badge-accent {
+      background: var(--accent-primary-soft);
+      border-color: rgba(200, 90, 50, 0.25);
+      color: var(--accent-primary);
+    }
+
+    .badge-mono {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .article-title {
+      font-size: clamp(1.75rem, 3.6vw, 2.45rem);
+      line-height: 1.35;
+      letter-spacing: -0.01em;
+      margin-bottom: 14px;
+    }
+
+    .subtitle {
+      font-size: 1.05rem;
+      color: var(--text-sub);
+      line-height: 1.75;
+      margin-bottom: 22px;
+    }
+
+    /* TL;DR Box */
+    .tldr-box {
+      background: var(--bg-subtle);
+      border-left: 4px solid var(--accent-primary);
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      padding: 20px 24px;
+      margin-bottom: 28px;
+    }
+
+    .tldr-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--accent-primary);
+      margin-bottom: 10px;
+    }
+
+    .tldr-list {
+      margin: 0;
+      padding-left: 20px;
+    }
+
+    .tldr-list li {
+      margin-bottom: 8px;
+      color: var(--text-main);
+    }
+
+    .tldr-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Timeline Strip */
+    .timeline-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 40px;
+    }
+
+    .timeline-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .timeline-year {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--accent-primary);
+      margin-bottom: 4px;
+    }
+
+    .timeline-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.45;
+      margin-bottom: 4px;
+    }
+
+    .timeline-note {
+      font-size: 12.5px;
+      color: var(--text-sub);
+      line-height: 1.5;
+    }
+
+    /* Sections */
+    .section {
+      margin-bottom: 48px;
+    }
+
+    .section-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--accent-primary);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .section-title {
+      font-size: clamp(1.35rem, 2.5vw, 1.7rem);
+      line-height: 1.4;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-light);
+      margin-bottom: 20px;
+    }
+
+    .subsection-title {
+      font-size: 1.15rem;
+      line-height: 1.5;
+      margin: 26px 0 12px;
+      color: var(--text-main);
+    }
+
+    /* Cards & Callouts */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 22px 24px;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 20px;
+    }
+
+    .quote-callout {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-left: 4px solid var(--accent-secondary);
+      border-radius: var(--radius-md);
+      padding: 18px 22px;
+      margin: 20px 0;
+    }
+
+    .quote-callout-title {
+      font-weight: 700;
+      font-size: 14.5px;
+      color: var(--accent-secondary);
+      margin-bottom: 6px;
+    }
+
+    /* Figure / SVG Containers */
+    .figure-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      box-shadow: var(--shadow-card);
+      margin: 24px 0;
+    }
+
+    .figure-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .figure-title {
+      font-family: var(--font-heading);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin: 0;
+    }
+
+    .figure-tag {
+      font-size: 12px;
+      color: var(--text-muted);
+      background: var(--bg-subtle);
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .scroll-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .figure-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .figure-caption {
+      font-size: 13.5px;
+      color: var(--text-sub);
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border-light);
+    }
+
+    /* 5-Type Grid (Riggan) */
+    .type-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin: 18px 0 26px;
+    }
+
+    .type-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .type-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .type-name {
+      font-family: var(--font-heading);
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .type-en {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--accent-primary);
+      background: var(--accent-primary-soft);
+      padding: 2px 7px;
+      border-radius: 4px;
+    }
+
+    .type-desc {
+      font-size: 14px;
+      color: var(--text-sub);
+      line-height: 1.7;
+      margin: 0;
+    }
+
+    .type-examples {
+      margin-top: auto;
+      padding-top: 8px;
+      border-top: 1px solid var(--border-light);
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    /* Work Explorer (Interactive Tab Card) */
+    .explorer-shell {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+      margin: 22px 0 28px;
+    }
+
+    .explorer-top {
+      background: var(--bg-subtle);
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .explorer-heading {
+      font-family: var(--font-heading);
+      font-size: 1.08rem;
+      font-weight: 700;
+      margin: 0 0 12px;
+      color: var(--text-main);
+    }
+
+    .tab-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tab-btn {
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--text-sub);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+    }
+
+    .tab-btn:hover {
+      background: var(--accent-primary-soft);
+      color: var(--accent-primary);
+      border-color: var(--accent-primary);
+    }
+
+    .tab-btn[aria-selected="true"] {
+      background: var(--accent-primary);
+      color: #FFFFFF;
+      border-color: var(--accent-primary);
+    }
+
+    .tab-btn:focus-visible {
+      outline: 2px solid var(--accent-primary);
+      outline-offset: 2px;
+    }
+
+    .explorer-panel {
+      padding: 22px 24px;
+    }
+
+    .explorer-panel[hidden] {
+      display: none;
+    }
+
+    .work-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .work-title {
+      font-family: var(--font-heading);
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .work-author {
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    .layer-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .layer-box {
+      border-radius: var(--radius-sm);
+      padding: 16px 18px;
+      border: 1px solid var(--border-light);
+    }
+
+    .layer-surface {
+      background: var(--bg-page);
+    }
+
+    .layer-hidden {
+      background: var(--accent-primary-soft);
+      border-color: rgba(200, 90, 50, 0.28);
+    }
+
+    .layer-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      margin-bottom: 8px;
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+
+    .layer-surface .layer-label {
+      background: var(--bg-subtle);
+      color: var(--text-main);
+    }
+
+    .layer-hidden .layer-label {
+      background: var(--accent-primary);
+      color: #FFFFFF;
+    }
+
+    .layer-box p {
+      font-size: 14.5px;
+      line-height: 1.75;
+      color: var(--text-main);
+    }
+
+    .work-mechanism {
+      background: var(--accent-secondary-soft);
+      border-left: 3px solid var(--accent-secondary);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      padding: 12px 16px;
+      font-size: 14px;
+      color: var(--text-main);
+    }
+
+    .work-mechanism strong {
+      color: var(--accent-secondary);
+    }
+
+    /* Comparison Table */
+    table.comp-table {
+      width: 100%;
+      min-width: 680px;
+      border-collapse: collapse;
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      font-size: 14px;
+    }
+
+    table.comp-table th,
+    table.comp-table td {
+      padding: 13px 15px;
+      text-align: left;
+      vertical-align: top;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    table.comp-table thead th {
+      background: var(--bg-subtle);
+      font-weight: 700;
+      color: var(--text-main);
+      border-bottom: 2px solid var(--border-strong);
+    }
+
+    table.comp-table tbody th {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      background: #FCFBF9;
+      color: var(--text-main);
+      width: 18%;
+    }
+
+    table.comp-table tbody tr:last-child th,
+    table.comp-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Dual Perspective Cards */
+    .vs-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin: 20px 0 24px;
+    }
+
+    .vs-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 20px 22px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .vs-card-a {
+      border-top: 4px solid var(--accent-primary);
+    }
+
+    .vs-card-b {
+      border-top: 4px solid var(--accent-ink);
+    }
+
+    .vs-badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .vs-card-a .vs-badge {
+      background: var(--accent-primary-soft);
+      color: var(--accent-primary);
+    }
+
+    .vs-card-b .vs-badge {
+      background: var(--accent-ink-soft);
+      color: var(--accent-ink);
+    }
+
+    .vs-card h3 {
+      font-size: 1.12rem;
+      margin-bottom: 10px;
+    }
+
+    .vs-list {
+      margin: 10px 0 0;
+      padding-left: 18px;
+      font-size: 14.5px;
+      color: var(--text-sub);
+    }
+
+    .vs-list li {
+      margin-bottom: 6px;
+    }
+
+    /* Rereading 3-Step Flow */
+    .reread-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin: 18px 0 24px;
+    }
+
+    .reread-step {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      position: relative;
+    }
+
+    .reread-num {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent-primary);
+      margin-bottom: 6px;
+    }
+
+    .reread-step h4 {
+      font-size: 1rem;
+      margin-bottom: 6px;
+    }
+
+    .reread-step p {
+      font-size: 13.8px;
+      color: var(--text-sub);
+      line-height: 1.65;
+    }
+
+    /* Details Accordion */
+    details.accordion {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 15px 20px;
+      margin: 16px 0;
+      box-shadow: var(--shadow-card);
+    }
+
+    details.accordion summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--text-main);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    details.accordion summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.accordion summary::after {
+      content: "+";
+      font-family: var(--font-mono);
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--accent-primary);
+      flex-shrink: 0;
+    }
+
+    details.accordion[open] summary {
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    details.accordion[open] summary::after {
+      content: "−";
+    }
+
+    .accordion-body {
+      font-size: 14.8px;
+      color: var(--text-sub);
+      line-height: 1.8;
+    }
+
+    .supp-tag {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background: var(--accent-secondary-soft);
+      color: var(--accent-secondary);
+      margin-right: 8px;
+      vertical-align: middle;
+    }
+
+    /* Closing Questions */
+    .questions-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 24px 26px;
+      margin-bottom: 36px;
+    }
+
+    .questions-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .q-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      padding: 15px 17px;
+    }
+
+    .q-num {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent-primary);
+      margin-bottom: 4px;
+    }
+
+    .q-title {
+      font-weight: 700;
+      font-size: 14.8px;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+
+    .q-desc {
+      font-size: 13.5px;
+      color: var(--text-sub);
+      line-height: 1.65;
+    }
+
+    /* Sources Footer */
+    .sources-section {
+      border-top: 2px solid var(--border-strong);
+      padding-top: 24px;
+      font-size: 13.5px;
+      color: var(--text-sub);
+    }
+
+    .sources-list {
+      margin: 12px 0 0;
+      padding-left: 0;
+      list-style: none;
+    }
+
+    .sources-list li {
+      margin-bottom: 8px;
+      padding-left: 36px;
+      text-indent: -36px;
+      line-height: 1.65;
+    }
+
+    .source-id {
+      display: inline-block;
+      width: 36px;
+      text-indent: 0;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent-primary);
+    }
+
+    .cite {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      vertical-align: super;
+      margin-left: 2px;
+    }
+
+    /* Tooltip UI (from LearnForge reference) */
+    .tooltip-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.16s ease, border-color 0.16s ease;
+    }
+
+    .tooltip-toggle-btn:hover {
+      background: var(--bg-subtle);
+    }
+
+    .tooltip-toggle-btn:focus-visible {
+      outline: 2px solid var(--accent-primary);
+      outline-offset: 2px;
+    }
+
+    .tooltip-toggle-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 34px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--accent-secondary);
+      color: #FFFFFF;
+    }
+
+    .tooltip-toggle-btn[aria-pressed="false"] .tooltip-toggle-pill {
+      background: var(--text-muted);
+    }
+
+    .term {
+      border-bottom: 1.5px dashed var(--accent-primary);
+      cursor: help;
+      padding-bottom: 1px;
+      border-radius: 2px;
+    }
+
+    .term::after {
+      content: "?";
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 14px;
+      height: 14px;
+      margin-left: 3px;
+      border-radius: 50%;
+      background: var(--accent-primary-soft);
+      color: var(--accent-primary);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      vertical-align: super;
+      line-height: 1;
+    }
+
+    .term:focus-visible {
+      outline: 2px solid var(--accent-primary);
+      outline-offset: 2px;
+    }
+
+    body.tooltips-off .term {
+      border-bottom: none;
+      cursor: auto;
+      padding-bottom: 0;
+    }
+
+    body.tooltips-off .term::after {
+      display: none;
+    }
+
+    .tooltip-popover {
+      position: fixed;
+      z-index: 9999;
+      max-width: min(340px, calc(100vw - 24px));
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 12px 30px rgba(31, 29, 26, 0.16);
+      color: var(--text-main);
+      font-size: 13.5px;
+      line-height: 1.65;
+      pointer-events: none;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(4px);
+      transition: opacity 0.14s ease, transform 0.14s ease, visibility 0.14s ease;
+    }
+
+    .tooltip-popover.is-visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .tooltip-popover-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+
+    .tooltip-popover-title {
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .tooltip-popover-orig {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .tooltip-popover-body {
+      margin: 0;
+      color: var(--text-sub);
+    }
+
+    /* Responsive */
+    @media (max-width: 760px) {
+      .timeline-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .layer-grid,
+      .vs-grid,
+      .reread-grid,
+      .questions-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .timeline-strip {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-shell {
+        padding: 20px 16px 56px;
+      }
+
+      .tldr-box,
+      .card,
+      .explorer-panel,
+      .questions-box {
+        padding: 18px 16px;
+      }
+    }
+
+    @media print {
+      body {
+        background: #FFFFFF !important;
+        color: #000000 !important;
+      }
+
+      .no-print,
+      .tooltip-toggle-btn,
+      .tooltip-popover,
+      .tab-list {
+        display: none !important;
+      }
+
+      .explorer-panel[hidden] {
+        display: block !important;
+        border-top: 1px solid #D6CFC2;
+      }
+
+      details.accordion {
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <!-- Header -->
+    <header class="article-header">
+      <div class="meta-bar">
+        <div class="meta-badges">
+          <span class="badge badge-accent">一般教養・文学</span>
+          <span class="badge">Editorial 精読版</span>
+          <span class="badge badge-mono">調査基準日 2026-12-29</span>
+        </div>
+        <button
+          type="button"
+          id="tooltipToggle"
+          class="tooltip-toggle-btn no-print"
+          aria-pressed="true"
+          aria-label="専門用語ツールチップの表示を切り替え"
+        >
+          <span>用語ツールチップ</span>
+          <span id="tooltipToggleState" class="tooltip-toggle-pill">ON</span>
+        </button>
+      </div>
+
+      <h1 class="article-title">
+        <span class="keep-phrase">「信頼できない語り手」の</span><wbr><span class="keep-phrase">解剖学</span><wbr><span class="keep-phrase"> ― 物語が</span><wbr><span class="keep-phrase">読者を欺き、</span><wbr><span class="keep-phrase">心を揺さぶる</span><wbr><span class="keep-phrase">構造</span>
+      </h1>
+      <p class="subtitle">
+        <span class="keep-phrase">語り手の言葉は、</span><wbr><span class="keep-phrase">なぜそのまま</span><wbr><span class="keep-phrase">信じてはいけないのか。</span><wbr><span class="keep-phrase">ウェイン・ブースから</span><wbr><span class="keep-phrase">現代ナラトロジーの理論と</span><wbr><span class="keep-phrase">3つの名作を通じて、</span><wbr><span class="keep-phrase">語りのズレが生む</span><wbr><span class="keep-phrase">知的快感と倫理的葛藤を</span><wbr><span class="keep-phrase">読み解く。</span>
+      </p>
+
+      <div class="tldr-box">
+        <div class="tldr-label">TL;DR ― 30秒で掴む核心</div>
+        <ul class="tldr-list">
+          <li><strong>本質は「ズレ」にある</strong>：<span class="term" tabindex="0" data-term="信頼できない語り手">信頼できない語り手</span>とは、語り手の報告・解釈・価値判断が、作品全体の規範や読者の現実認識と食い違うことで成立する物語技法である<span class="cite">[S1]</span>。</li>
+          <li><strong>単なるどんでん返しではない</strong>：犯罪隠蔽のための意図的な嘘（『アクロイド殺し』）、心を守るための自己欺瞞（『日の名残り』）、複数証言の衝突による真実の霧散（『藪の中』）まで、人間の認知の歪みそのものを映し出す<span class="cite">[S5][S6][S7]</span>。</li>
+          <li><strong>嫌悪だけでなく共感も生む</strong>：現代の<span class="term" tabindex="0" data-term="ナラトロジー">ナラトロジー</span>では、語り手との距離を広げる「離反的」な効果だけでなく、不完全さや脆さゆえに共感を深める「連帯的」な効果も重視されている<span class="cite">[S2]</span>。</li>
+        </ul>
+      </div>
+
+      <div class="timeline-strip" aria-label="信頼できない語り手の名作と理論の系譜">
+        <div class="timeline-item">
+          <div class="timeline-year">1922</div>
+          <div class="timeline-title">芥川龍之介『藪の中』</div>
+          <div class="timeline-note">複数の矛盾する証言で客観的真実を宙吊りに。</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">1926</div>
+          <div class="timeline-title">クリスティ『アクロイド殺し』</div>
+          <div class="timeline-note">語り手＝犯人という構成がフェアプレイ論争を呼ぶ。</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">1955</div>
+          <div class="timeline-title">ナボコフ『ロリータ』</div>
+          <div class="timeline-note">流麗な修辞で読者を誘う倫理的罠の極致。</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">1961</div>
+          <div class="timeline-title">ブース『小説の修辞学』</div>
+          <div class="timeline-note">「信頼できない語り手」を文学理論として初めて定義。</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">1989</div>
+          <div class="timeline-title">イシグロ『日の名残り』</div>
+          <div class="timeline-note">老執事の自己欺瞞を通じて純文学の到達点を示す。</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">2000s</div>
+          <div class="timeline-title">フィーラン＆ニュニング</div>
+          <div class="timeline-note">6類型・連帯/離反・認知スキーマ論へ精密化。</div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- Section 1 -->
+      <section class="section" id="sec-booth">
+        <div class="section-eyebrow">Section 01 / Origin of the Concept</div>
+        <h2 class="section-title">「信頼できない語り手」の正体 ― 著者と読者の秘密の共犯関係</h2>
+
+        <p>
+          私たちが小説を読むとき、ふつうは無意識のうちに「語り手（ナレーター）は作中の出来事を誠実に伝えている」という前提を受け入れている。この暗黙の信頼を意図的に裏切る技法を、1961年の主著『小説の修辞学（<em>The Rhetoric of Fiction</em>）』で初めて体系化したのが、アメリカの文学批評家ウェイン・C・ブースである<span class="cite">[S1]</span>。
+        </p>
+        <p>
+          ブースは、語り手が「作品の規範――すなわち<span class="term" tabindex="0" data-term="暗黙の著者">暗黙の著者</span>（Implied Author）の規範――に沿って語り、行動するとき」を信頼できる語り手とし、そこから逸脱するときを信頼できない語り手と定義した<span class="cite">[S1]</span>。重要なのは、語り手が明らかな嘘をついている場合だけを指すのではない点である。語り手本人がどれほど真剣かつ誠実に語っていても、その認識や価値観が作品全体の倫理的・事実的枠組みと食い違っていれば、そこに不信頼性が生じる。
+        </p>
+
+        <div class="quote-callout">
+          <div class="quote-callout-title">アイロニーが生む「秘密の共犯関係（Secret Communion）」</div>
+          <p>
+            語り手の言葉と作品全体の規範とのあいだにズレが開いた瞬間、読者は語り手の頭越しに「暗黙の著者」と目配せを交わすような体験をする。ブースはこれを<span class="term" tabindex="0" data-term="秘密の共犯関係">秘密の共犯関係</span>と呼んだ<span class="cite">[S1]</span>。語り手が気づいていない（あるいは必死に隠している）真実を、著者と読者だけが共有することで、単なる説明文にはない緊張感と知的な快感が生まれる。
+          </p>
+        </div>
+
+        <figure class="figure-card">
+          <div class="figure-header">
+            <h3 class="figure-title">図1：ブースの二重コミュニケーション構造と「秘密の共犯関係」</h3>
+            <span class="figure-tag">静止構造図</span>
+          </div>
+          <div class="scroll-wrap">
+            <svg class="figure-svg" viewBox="0 0 860 350" style="min-width: 640px;" role="img" aria-label="暗黙の著者・語り手・読者のあいだに生じる二重コミュニケーションとアイロニーの距離を示す構造図">
+              <defs>
+                <marker id="arrow-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#57534E"/>
+                </marker>
+                <marker id="arrow-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#C85A32"/>
+                </marker>
+                <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#2E6F40"/>
+                </marker>
+              </defs>
+
+              <!-- Outer Frame: Narrative Text -->
+              <rect x="14" y="14" width="832" height="322" rx="12" fill="#FAF8F5" stroke="#D6CFC2" stroke-width="1.5"/>
+              <text x="34" y="40" font-size="13" font-weight="700" fill="#78716C">テキストの枠組み（物語のコミュニケーション層）</text>
+
+              <!-- Top Arch: Secret Communion -->
+              <path d="M 185 138 C 290 66, 570 66, 675 138" fill="none" stroke="#2E6F40" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#arrow-green)"/>
+              <rect x="295" y="62" width="270" height="46" rx="8" fill="#EDF5EF" stroke="#2E6F40" stroke-width="1.2"/>
+              <text x="430" y="82" text-anchor="middle" font-size="13" font-weight="700" fill="#2E6F40">秘密の共犯関係（Secret Communion）</text>
+              <text x="430" y="99" text-anchor="middle" font-size="12" fill="#1F1D1A">語り手の頭越しに共有される真実とアイロニー</text>
+
+              <!-- Left Node: Implied Author -->
+              <rect x="40" y="144" width="185" height="96" rx="10" fill="#FFFFFF" stroke="#2E6F40" stroke-width="2"/>
+              <text x="132" y="172" text-anchor="middle" font-size="14" font-weight="700" fill="#1F1D1A">暗黙の著者</text>
+              <text x="132" y="191" text-anchor="middle" font-size="12" fill="#2E6F40">Implied Author</text>
+              <text x="132" y="212" text-anchor="middle" font-size="12" fill="#57534E">作品の規範・手がかりを</text>
+              <text x="132" y="228" text-anchor="middle" font-size="12" fill="#57534E">背後に配置する設計者像</text>
+
+              <!-- Center Node: Unreliable Narrator -->
+              <rect x="315" y="164" width="230" height="106" rx="10" fill="#FDF1EC" stroke="#C85A32" stroke-width="2"/>
+              <text x="430" y="192" text-anchor="middle" font-size="14" font-weight="700" fill="#C85A32">信頼できない語り手</text>
+              <text x="430" y="211" text-anchor="middle" font-size="12" fill="#78716C">Unreliable Narrator</text>
+              <text x="430" y="232" text-anchor="middle" font-size="12" fill="#1F1D1A">誇張・省略・自己欺瞞・誤解</text>
+              <text x="430" y="249" text-anchor="middle" font-size="12" fill="#57534E">によって歪んだ語りを出力</text>
+
+              <!-- Right Node: Reader -->
+              <rect x="635" y="144" width="185" height="96" rx="10" fill="#FFFFFF" stroke="#3B4D6B" stroke-width="2"/>
+              <text x="727" y="172" text-anchor="middle" font-size="14" font-weight="700" fill="#1F1D1A">読者（受容者）</text>
+              <text x="727" y="191" text-anchor="middle" font-size="12" fill="#3B4D6B">Authorial Audience</text>
+              <text x="727" y="212" text-anchor="middle" font-size="12" fill="#57534E">言葉の矛盾・違和感を検知し</text>
+              <text x="727" y="228" text-anchor="middle" font-size="12" fill="#57534E">行間の事実を再構築する</text>
+
+              <!-- Arrows between nodes -->
+              <line x1="225" y1="210" x2="310" y2="210" stroke="#57534E" stroke-width="1.8" marker-end="url(#arrow-ink)"/>
+              <text x="268" y="200" text-anchor="middle" font-size="12" fill="#57534E">配置</text>
+
+              <line x1="545" y1="210" x2="630" y2="210" stroke="#C85A32" stroke-width="2" marker-end="url(#arrow-accent)"/>
+              <text x="588" y="200" text-anchor="middle" font-size="12" font-weight="700" fill="#C85A32">表層の語り</text>
+
+              <!-- Bottom Note: Distance -->
+              <rect x="230" y="288" width="400" height="32" rx="6" fill="#F3EDE2" stroke="#D6CFC2" stroke-width="1"/>
+              <text x="430" y="309" text-anchor="middle" font-size="12.5" fill="#1F1D1A">語りのズレ（距離）が大きいほど、行間を読む読者の能動性が高まる</text>
+            </svg>
+          </div>
+          <figcaption class="figure-caption">
+            語り手は表層で物語を語るが、その言動が作品の規範と食い違うことで、背後にいる「暗黙の著者」と読者のあいだに第二の通信経路が開く（ブース『小説の修辞学』1961年に基づき図式化）<span class="cite">[S1]</span>。
+          </figcaption>
+        </figure>
+      </section>
+
+      <!-- Section 2 -->
+      <section class="section" id="sec-taxonomy">
+        <div class="section-eyebrow">Section 02 / Taxonomy &amp; Mechanics</div>
+        <h2 class="section-title">「どう信頼できないか」を解剖する ― 5つの気質と6つの歪み</h2>
+
+        <p>
+          ひと口に「信頼できない」といっても、犯罪を隠すために冷静に嘘をつく語り手と、幼さゆえに大人の世界の残酷さを理解できない子どもとでは、物語の仕組みがまったく異なる。ブース以降のナラトロジーは、この違いを「語り手の気質・動機」と「語りの機能・感情的効果」の二方向から精密に分類してきた。
+        </p>
+
+        <h3 class="subsection-title">1. ウィリアム・リガンの5類型（語り手の動機と気質）</h3>
+        <p>
+          1981年、文学研究者ウィリアム・リガンは一人称の信頼できない語り手を以下の5類型に整理した<span class="cite">[S4]</span>。悪意の有無だけでなく、本人が「歪みに気づいているか」が大きな分かれ目になる。
+        </p>
+
+        <div class="type-grid">
+          <article class="type-card">
+            <div class="type-head">
+              <span class="type-name">ピカロ（ほら吹き・悪漢）</span>
+              <span class="type-en">The Pícaro</span>
+            </div>
+            <p class="type-desc">自分を英雄的・有利に見せるため、あるいは生き延びるために出来事を誇張し脚色する。誇りや自己正当化が原動力。</p>
+            <div class="type-examples">代表作：デフォー『モル・フランダーズ』、T・マン『詐欺師フェーリクス・クルルの告白』</div>
+          </article>
+
+          <article class="type-card">
+            <div class="type-head">
+              <span class="type-name">狂人（錯乱者）</span>
+              <span class="type-en">The Madman</span>
+            </div>
+            <p class="type-desc">精神的混乱、トラウマ、妄想によって現実認識そのものが歪んでいる。悪意で騙すのではなく、本人の内面では真実として語られる。</p>
+            <div class="type-examples">代表作：ポー『告げ口心臓』、ドストエフスキー『地下室の手記』、ギルマン『黄色い壁紙』</div>
+          </article>
+
+          <article class="type-card">
+            <div class="type-head">
+              <span class="type-name">道化（トリックスター）</span>
+              <span class="type-en">The Clown</span>
+            </div>
+            <p class="type-desc">物語の約束事や真実そのものを茶化し、読者をからかう。真面目な報告よりも言葉遊びや転覆そのものを楽しむ。</p>
+            <div class="type-examples">代表作：スターン『トリストラム・シャンディ』、G・グラス『ブリキの太鼓』</div>
+          </article>
+
+          <article class="type-card">
+            <div class="type-head">
+              <span class="type-name">無垢（ナイーフ）</span>
+              <span class="type-en">The Naïf</span>
+            </div>
+            <p class="type-desc">子どもや世間知らずなど、経験・知識の不足ゆえに事態の深刻さを把握できない。本人は正直だが、読者には行間の暗い現実が見える。</p>
+            <div class="type-examples">代表作：トウェイン『ハックルベリー・フィンの冒険』、サリンジャー『ライ麦畑でつかまえて』</div>
+          </article>
+
+          <article class="type-card">
+            <div class="type-head">
+              <span class="type-name">嘘つき（詐欺師）</span>
+              <span class="type-en">The Liar</span>
+            </div>
+            <p class="type-desc">犯罪の隠蔽や保身など明確な目的をもち、意識的に事実を隠したり偽ったりして読者をミスリードする。</p>
+            <div class="type-examples">代表作：クリスティ『アクロイド殺し』のシェパード医師、現代の心理スリラー諸作</div>
+          </article>
+        </div>
+
+        <h3 class="subsection-title">2. ジェームズ・フィーランの「3軸×2様態」と感情距離</h3>
+        <p>
+          2000年代に入ると、ジェームズ・フィーランは語り手の仕事を<strong>①事実の報告（Reporting）</strong>、<strong>②出来事の解釈（Interpreting）</strong>、<strong>③倫理的評価（Evaluating）</strong>の3軸に分解し、それぞれに能動的な歪みである<strong>「誤〜（Mis-）」</strong>と、情報・認識の不足である<strong>「過小〜（Under-）」</strong>の2様態があるとした（計6類型）<span class="cite">[S1][S2]</span>。
+        </p>
+        <p>
+          さらにフィーラン（2007年）は、不信頼性が読者の感情に与える作用を2つに分けた<span class="cite">[S2]</span>。語り手の歪みに気づくことで批判的な距離が広がる<span class="term" tabindex="0" data-term="離反的不信頼性">離反的不信頼性</span>と、語り手が不完全で歪んでいるからこそ、その脆さや痛ましい誠実さに引き寄せられて距離が縮まる<span class="term" tabindex="0" data-term="連帯的不信頼性">連帯的不信頼性</span>である。この区別により、「なぜ信頼できない語り手に対して深い共感や哀切さを覚えることがあるのか」が説明できるようになった。
+        </p>
+
+        <figure class="figure-card">
+          <div class="figure-header">
+            <h3 class="figure-title">図2：フィーランの「3軸×2様態（6類型）」と感情距離の2作用</h3>
+            <span class="figure-tag">静止マトリクス図</span>
+          </div>
+          <div class="scroll-wrap">
+            <svg class="figure-svg" viewBox="0 0 860 365" style="min-width: 660px;" role="img" aria-label="ジェームズ・フィーランによる報告・解釈・評価の3軸と誤・過小の2様態マトリクス、および離反的・連帯的不信頼性の作用図">
+              <!-- Background -->
+              <rect x="10" y="10" width="840" height="345" rx="12" fill="#FAF8F5" stroke="#D6CFC2" stroke-width="1.5"/>
+
+              <!-- Left Matrix Title -->
+              <text x="32" y="40" font-size="14" font-weight="700" fill="#1F1D1A">語りの3軸 × 2様態（6つの歪み）</text>
+
+              <!-- Column Headers -->
+              <rect x="160" y="54" width="185" height="34" rx="6" fill="#FDF1EC" stroke="#C85A32" stroke-width="1.2"/>
+              <text x="252" y="76" text-anchor="middle" font-size="13" font-weight="700" fill="#C85A32">能動的な歪み（Mis-）</text>
+
+              <rect x="357" y="54" width="185" height="34" rx="6" fill="#EEF2F7" stroke="#3B4D6B" stroke-width="1.2"/>
+              <text x="449" y="76" text-anchor="middle" font-size="13" font-weight="700" fill="#3B4D6B">不足・欠落（Under-）</text>
+
+              <!-- Row 1: Reporting -->
+              <rect x="32" y="98" width="118" height="68" rx="6" fill="#F3EDE2" stroke="#D6CFC2" stroke-width="1"/>
+              <text x="91" y="128" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1F1D1A">① 事実の報告</text>
+              <text x="91" y="147" text-anchor="middle" font-size="12" fill="#78716C">Reporting</text>
+
+              <rect x="160" y="98" width="185" height="68" rx="6" fill="#FFFFFF" stroke="#E5DFD5" stroke-width="1"/>
+              <text x="252" y="122" text-anchor="middle" font-size="13" font-weight="700" fill="#1F1D1A">誤報告 (Misreporting)</text>
+              <text x="252" y="142" text-anchor="middle" font-size="12" fill="#57534E">起きなかったことを語る・</text>
+              <text x="252" y="158" text-anchor="middle" font-size="12" fill="#57534E">事実を偽って伝える</text>
+
+              <rect x="357" y="98" width="185" height="68" rx="6" fill="#FFFFFF" stroke="#E5DFD5" stroke-width="1"/>
+              <text x="449" y="122" text-anchor="middle" font-size="13" font-weight="700" fill="#1F1D1A">過小報告 (Underreporting)</text>
+              <text x="449" y="142" text-anchor="middle" font-size="12" fill="#57534E">決定的な時間帯や出来事を</text>
+              <text x="449" y="158" text-anchor="middle" font-size="12" fill="#57534E">書き落とす（『アクロイド』等）</text>
+
+              <!-- Row 2: Interpreting -->
+              <rect x="32" y="176" width="118" height="68" rx="6" fill="#F3EDE2" stroke="#D6CFC2" stroke-width="1"/>
+              <text x="91" y="206" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1F1D1A">② 出来事の解釈</text>
+              <text x="91" y="225" text-anchor="middle" font-size="12" fill="#78716C">Interpreting</text>
+
+              <rect x="160" y="176" width="185" height="68" rx="6" fill="#FFFFFF" stroke="#E5DFD5" stroke-width="1"/>
+              <text x="252" y="200" text-anchor="middle" font-size="13" font-weight="700" fill="#1F1D1A">誤解釈 (Misreading)</text>
+              <text x="252" y="220" text-anchor="middle" font-size="12" fill="#57534E">他者の好意や敵意を取り違え、</text>
+              <text x="252" y="236" text-anchor="middle" font-size="12" fill="#57534E">都合よく意味づける</text>
+
+              <rect x="357" y="176" width="185" height="68" rx="6" fill="#FFFFFF" stroke="#E5DFD5" stroke-width="1"/>
+              <text x="449" y="200" text-anchor="middle" font-size="13" font-weight="700" fill="#1F1D1A">過小解釈 (Underreading)</text>
+              <text x="449" y="220" text-anchor="middle" font-size="12" fill="#57534E">無垢さや抑圧ゆえに事態の</text>
+              <text x="449" y="236" text-anchor="middle" font-size="12" fill="#57534E">重みに気づかない（『日の名残り』）</text>
+
+              <!-- Row 3: Evaluating -->
+              <rect x="32" y="254" width="118" height="68" rx="6" fill="#F3EDE2" stroke="#D6CFC2" stroke-width="1"/>
+              <text x="91" y="284" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1F1D1A">③ 倫理的評価</text>
+              <text x="91" y="303" text-anchor="middle" font-size="12" fill="#78716C">Evaluating</text>
+
+              <rect x="160" y="254" width="185" height="68" rx="6" fill="#FFFFFF" stroke="#E5DFD5" stroke-width="1"/>
+              <text x="252" y="278" text-anchor="middle" font-size="13" font-weight="700" fill="#1F1D1A">誤評価 (Misevaluating)</text>
+              <text x="252" y="298" text-anchor="middle" font-size="12" fill="#57534E">加害や偏見を美徳として</text>
+              <text x="252" y="314" text-anchor="middle" font-size="12" fill="#57534E">正当化する（『ロリータ』等）</text>
+
+              <rect x="357" y="254" width="185" height="68" rx="6" fill="#FFFFFF" stroke="#E5DFD5" stroke-width="1"/>
+              <text x="449" y="278" text-anchor="middle" font-size="13" font-weight="700" fill="#1F1D1A">過小評価 (Underevaluating)</text>
+              <text x="449" y="298" text-anchor="middle" font-size="12" fill="#57534E">倫理的責任や喪失の大きさを</text>
+              <text x="449" y="314" text-anchor="middle" font-size="12" fill="#57534E">小さく見積もってしまう</text>
+
+              <!-- Divider -->
+              <line x1="564" y1="32" x2="564" y2="332" stroke="#D6CFC2" stroke-width="1.5" stroke-dasharray="4 4"/>
+
+              <!-- Right Side: Affective Effects -->
+              <text x="584" y="40" font-size="14" font-weight="700" fill="#1F1D1A">読者への2つの感情的効果</text>
+
+              <!-- Estranging -->
+              <rect x="584" y="58" width="246" height="122" rx="10" fill="#FFFFFF" stroke="#C85A32" stroke-width="1.8"/>
+              <rect x="598" y="72" width="110" height="22" rx="4" fill="#FDF1EC"/>
+              <text x="653" y="87" text-anchor="middle" font-size="12" font-weight="700" fill="#C85A32">距離が広がる</text>
+              <text x="598" y="114" font-size="14" font-weight="700" fill="#1F1D1A">離反的不信頼性</text>
+              <text x="598" y="132" font-size="12" fill="#78716C">Estranging Unreliability</text>
+              <text x="598" y="152" font-size="12" fill="#57534E">語り手の欺瞞や非倫理性に気づき、</text>
+              <text x="598" y="168" font-size="12" fill="#57534E">読者が冷ややかな批判的距離をとる。</text>
+
+              <!-- Bonding -->
+              <rect x="584" y="200" width="246" height="122" rx="10" fill="#FFFFFF" stroke="#2E6F40" stroke-width="1.8"/>
+              <rect x="598" y="214" width="110" height="22" rx="4" fill="#EDF5EF"/>
+              <text x="653" y="229" text-anchor="middle" font-size="12" font-weight="700" fill="#2E6F40">距離が縮まる</text>
+              <text x="598" y="256" font-size="14" font-weight="700" fill="#1F1D1A">連帯的不信頼性</text>
+              <text x="598" y="274" font-size="12" fill="#78716C">Bonding Unreliability</text>
+              <text x="598" y="294" font-size="12" fill="#57534E">不完全さ・脆さ・自己防衛の痛みが</text>
+              <text x="598" y="310" font-size="12" fill="#57534E">透けて見え、かえって共感が深まる。</text>
+            </svg>
+          </div>
+          <figcaption class="figure-caption">
+            同じ「過小報告」や「誤解釈」でも、作品の設計次第で読者を突き放す方向（離反的）にも、共感へ引き寄せる方向（連帯的）にも機能する（フィーラン 2005 / 2007 に基づく整理）<span class="cite">[S1][S2]</span>。
+          </figcaption>
+        </figure>
+
+        <details class="accordion">
+          <summary>深掘り：ナボコフ『ロリータ』に仕掛けられた「連帯」と「離反」の倫理的罠</summary>
+          <div class="accordion-body">
+            <p>
+              フィーランが2007年の論文で代表例に挙げたのが、ウラジーミル・ナボコフ『ロリータ』（1955年）である<span class="cite">[S2]</span>。語り手ハンバート・ハンバートは、極めて流麗で知的な文体、告白めいた親密さ、美への陶酔を駆使して読者を「連帯的不信頼性」の側へ誘い込み、一瞬でも自分の視点に寄り添わせようとする。
+            </p>
+            <p>
+              しかし同時に、ナボコフはテキストの随所に明確な倫理的標識を埋め込み、ハンバートの行為が紛れもない加害と自己正当化であることを突きつける（離反的不信頼性）。この二つの力がせめぎ合うことで、読者は単に「悪人を遠くから断罪する」のではなく、美しい言葉に危うく絡め取られそうになる自分自身の感受性と向き合わされることになる<span class="cite">[S2][S8]</span>。
+            </p>
+          </div>
+        </details>
+      </section>
+
+      <!-- Section 3 -->
+      <section class="section" id="sec-masterpieces">
+        <div class="section-eyebrow">Section 03 / Close Reading of Three Classics</div>
+        <h2 class="section-title">名作3編の解剖 ― 意図的欺瞞・自己欺瞞・真実の霧散</h2>
+
+        <p>
+          同じ一人称の語りを用いながら、作品によって「なぜ語りが歪むのか」「読者は何を体験するのか」は劇的に異なる。ここでは、ミステリーの金字塔『アクロイド殺し』、現代純文学の傑作『日の名残り』、日本近代文学の短編『藪の中』の3編を、<strong>語りの表層</strong>と<strong>行間の真実</strong>の対比で並べてみる。
+        </p>
+
+        <!-- Interactive Work Explorer -->
+        <div class="explorer-shell" aria-label="名作3編の表層と行間エクスプローラー">
+          <div class="explorer-top">
+            <h3 class="explorer-heading">作品を切り替えて比較する：「語りの表層」 vs 「行間の真実」</h3>
+            <div class="tab-list" role="tablist" aria-label="対象作品の選択">
+              <button type="button" class="tab-btn" role="tab" id="tab-ackroyd" aria-controls="panel-ackroyd" aria-selected="true">① 『アクロイド殺し』</button>
+              <button type="button" class="tab-btn" role="tab" id="tab-remains" aria-controls="panel-remains" aria-selected="false">② 『日の名残り』</button>
+              <button type="button" class="tab-btn" role="tab" id="tab-grove" aria-controls="panel-grove" aria-selected="false">③ 『藪の中』</button>
+            </div>
+          </div>
+
+          <!-- Panel 1: Ackroyd -->
+          <div class="explorer-panel" role="tabpanel" id="panel-ackroyd" aria-labelledby="tab-ackroyd">
+            <div class="work-meta-row">
+              <h4 class="work-title">『アクロイド殺し』</h4>
+              <span class="work-author">アガサ・クリスティ（1926年）／ 語り手：ジェームズ・シェパード医師</span>
+            </div>
+            <div class="layer-grid">
+              <div class="layer-box layer-surface">
+                <span class="layer-label">語りの表層（初読時の印象）</span>
+                <p>
+                  名探偵ポアロの隣人である田舎医師が、実直な観察者（ワトソン役）として事件の記録を綴る。「書斎を出たあと、少し立ち止まってから屋敷を去った」といった淡々とした記述が、誠実な記録係としての信頼感を与える。
+                </p>
+              </div>
+              <div class="layer-box layer-hidden">
+                <span class="layer-label">行間の真実（反転後に見える姿）</span>
+                <p>
+                  語り手自身こそが真犯人である。シェパードは読者の目を欺くため、犯行と細工に費やした決定的な数分間を<span class="term" tabindex="0" data-term="省略">省略</span>（エリプシス）し、事実を直接偽る代わりに「読者が勝手に無害な解釈を補ってしまう語彙」を周到に選んでいた<span class="cite">[S6]</span>。
+                </p>
+              </div>
+            </div>
+            <div class="work-mechanism">
+              <strong>仕掛けの核心（意図的欺瞞・過小報告）：</strong>
+              ミステリー読者が無条件に抱く「探偵の助手＝安全な味方」というジャンル契約を逆手に取った構造。終盤の種明かしによって初読時の前提が一気に崩壊し、再読時には手記全体が「犯人による冷徹な工作記録」へと姿を変える<span class="cite">[S6]</span>。
+            </div>
+          </div>
+
+          <!-- Panel 2: Remains of the Day -->
+          <div class="explorer-panel" role="tabpanel" id="panel-remains" aria-labelledby="tab-remains" hidden>
+            <div class="work-meta-row">
+              <h4 class="work-title">『日の名残り』</h4>
+              <span class="work-author">カズオ・イシグロ（1989年）／ 語り手：老執事スティーヴンズ</span>
+            </div>
+            <div class="layer-grid">
+              <div class="layer-box layer-surface">
+                <span class="layer-label">語りの表層（語り手の自己認識）</span>
+                <p>
+                  「偉大な執事の品格（dignity）」を誇り、仕えたダーリントン卿への忠誠を穏やかで礼儀正しい言葉で回想する。元女中頭ミス・ケントンとの衝突も「使用人管理上の些細な行き違い」として冷静に処理しようとする<span class="cite">[S7]</span>。
+                </p>
+              </div>
+              <div class="layer-box layer-hidden">
+                <span class="layer-label">行間の真実（読者が読み取る現実）</span>
+                <p>
+                  主人ダーリントン卿はナチス融和に加担して名誉を失い、スティーヴンズ自身も父の臨終やミス・ケントンへの深い愛情を「職業的品格」の名のもとに押し殺してきた。読者を騙しているのではなく、<strong>自尊心の崩壊を防ぐために自分自身に嘘をついている</strong><span class="cite">[S7]</span>。
+                </p>
+              </div>
+            </div>
+            <div class="work-mechanism">
+              <strong>仕掛けの核心（自己欺瞞・過小解釈）：</strong>
+              序盤の頑なな合理化は読者に批判的距離（離反）を抱かせるが、旅の終盤に向けて孤独と取り返しのつかない後悔が滲み出るにつれ、深い共感（連帯）へと反転する。語られなかった感情を行間から拾い上げることで悲劇が完成する<span class="cite">[S2][S7]</span>。
+            </div>
+          </div>
+
+          <!-- Panel 3: In a Grove -->
+          <div class="explorer-panel" role="tabpanel" id="panel-grove" aria-labelledby="tab-grove" hidden>
+            <div class="work-meta-row">
+              <h4 class="work-title">『藪の中』</h4>
+              <span class="work-author">芥川龍之介（1922年）／ 語り手：盗賊・妻・死者の霊ほか複数名</span>
+            </div>
+            <div class="layer-grid">
+              <div class="layer-box layer-surface">
+                <span class="layer-label">語りの表層（各証言者の主張）</span>
+                <p>
+                  竹林で起きた武士殺害事件について、盗賊・多襄丸は「正々堂々の決闘で討ち取った」と誇り、妻・真砂は「追い詰められて自ら夫を刺した」と泣き、巫女を介した夫の霊は「裏切りに絶望して自害した」と告げる<span class="cite">[S5]</span>。
+                </p>
+              </div>
+              <div class="layer-box layer-hidden">
+                <span class="layer-label">行間の真実（衝突から浮かぶ構造）</span>
+                <p>
+                  全員が「自分が殺した（または自害した）」と責任を引き受けながら、細部がことごとく矛盾する。各人は処罰を免れるためではなく、<strong>「強い男」「悲劇の被害者」「誇り高き武士」という自己像（体面）を守る方向に記憶を編集している</strong><span class="cite">[S5]</span>。
+                </p>
+              </div>
+            </div>
+            <div class="work-mechanism">
+              <strong>仕掛けの核心（複数視点の衝突・認識論的危機）：</strong>
+              作品内に「正解」を裁定する客観的な語り手が存在しない。謎解きではなく、「人間のエゴと記憶を通過したあと、客観的な真実など本当に到達できるのか」という認識論的な問いそのものを読者に委ねる<span class="cite">[S5]</span>。
+            </div>
+          </div>
+        </div>
+
+        <h3 class="subsection-title">3作品の構造比較</h3>
+        <div class="scroll-wrap">
+          <table class="comp-table">
+            <thead>
+              <tr>
+                <th>比較軸</th>
+                <th>『アクロイド殺し』<br><span style="font-weight:400; font-size:12px; color:#78716C;">クリスティ（1926）</span></th>
+                <th>『日の名残り』<br><span style="font-weight:400; font-size:12px; color:#78716C;">イシグロ（1989）</span></th>
+                <th>『藪の中』<br><span style="font-weight:400; font-size:12px; color:#78716C;">芥川龍之介（1922）</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th>主な動機</th>
+                <td>犯罪の隠蔽・探偵の目をごまかす（他者欺瞞）</td>
+                <td>心の崩壊を防ぎ、人生の意味を守る（自己欺瞞）</td>
+                <td>自尊心・体面・自己像の防衛（多視点の衝突）</td>
+              </tr>
+              <tr>
+                <th>主な語りの技法</th>
+                <td>決定的な時間の省略（エリプシス）、語彙の二重性</td>
+                <td>婉曲表現、業務論へのすり替え、感情の過小報告</td>
+                <td>矛盾する複数の一人称証言を裁定者なしで並置</td>
+              </tr>
+              <tr>
+                <th>フィーランの軸</th>
+                <td>過小報告（Underreporting）</td>
+                <td>過小解釈・過小評価（Underreading / Underevaluating）</td>
+                <td>誤報告・誤評価の相互衝突</td>
+              </tr>
+              <tr>
+                <th>読者が得る体験</th>
+                <td>衝撃・ジャンル契約の裏切り・再読の知的快感</td>
+                <td>徐々に深まる哀切さ（離反から連帯への移行）</td>
+                <td>単一の真実への懐疑・人間心理への深い戦慄</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <details class="accordion">
+          <summary>歴史的背景：『アクロイド殺し』が引き起こしたミステリーの「フェアプレイ論争」</summary>
+          <div class="accordion-body">
+            <p>
+              1926年の刊行当時、『アクロイド殺し』は推理小説界に激しい賛否を巻き起こした<span class="cite">[S6]</span>。批判派は「読者の目となる語り手が犯人であるのは、読者との暗黙の契約を破る反則（チート）だ」と非難した。一方、擁護派は「シェパードの記述は厳密には嘘をついておらず、手がかりも読者の前に公平に置かれている」と反論した。
+            </p>
+            <p>
+              この論争は、黄金期ミステリーにおける<span class="term" tabindex="0" data-term="フェアプレイ規約">フェアプレイ規約</span>の成文化を促したとされる。直後の1928年にはS・S・ヴァン・ダインが「探偵小説二十則」を、1929年にはロナルド・ノックスが「探偵小説十戒」を発表し、探偵や語り手が読者を不当に欺いてはならないというルールが議論の基準点となった<span class="cite">[S6]</span>。
+            </p>
+          </div>
+        </details>
+      </section>
+
+      <!-- Section 4 -->
+      <section class="section" id="sec-debate">
+        <div class="section-eyebrow">Section 04 / Rhetorical vs Cognitive Debate</div>
+        <h2 class="section-title">不信頼性は「テキスト」にあるのか、「読者」にあるのか</h2>
+
+        <p>
+          物語論の内部では、「信頼できない語り手」をどこに位置づけるかをめぐって大きな理論的対立がある。テキストに埋め込まれた作者の設計を重視する<strong>修辞的アプローチ</strong>と、読者の側にある知識や文化的常識との衝突を重視する<strong>認知・文化的アプローチ</strong>である<span class="cite">[S1][S3]</span>。
+        </p>
+
+        <div class="vs-grid">
+          <article class="vs-card vs-card-a">
+            <span class="vs-badge">修辞的アプローチ（Rhetorical）</span>
+            <h3>ブース ／ フィーラン：テキストに刻まれた設計</h3>
+            <p>
+              不信頼性は「暗黙の著者」が作品内に意図的に組み込んだ構造であり、読者はその手がかりを解読する立場にあると捉える<span class="cite">[S1][S2]</span>。
+            </p>
+            <ul class="vs-list">
+              <li><strong>強み</strong>：作品の緻密なアイロニーや、作者が仕掛けた倫理的構造を鮮やかに分析できる。</li>
+              <li><strong>課題</strong>：「暗黙の著者」の規範をどう客観的に特定するかが曖昧になりやすく、循環論法に陥る危険が指摘されている<span class="cite">[S3]</span>。</li>
+            </ul>
+          </article>
+
+          <article class="vs-card vs-card-b">
+            <span class="vs-badge">認知・文化的アプローチ（Cognitive）</span>
+            <h3>アンスガー・ニュニング：読者のスキーマとの衝突</h3>
+            <p>
+              不信頼性はテキストに固定された属性ではなく、語り手の発言が読者の<span class="term" tabindex="0" data-term="認知スキーマ">認知スキーマ</span>（現実知識・常識・時代ごとの価値観）と衝突したとき、読者が矛盾を解消しようとして立ち上げる現象だと論じる<span class="cite">[S3]</span>。
+            </p>
+            <ul class="vs-list">
+              <li><strong>強み</strong>：時代が変わることで「かつては普通に見えた語り手」が現代読者には偏見に満ちて映る文化的再評価や、自伝・歴史記述の分析にも応用できる。</li>
+              <li><strong>課題</strong>：読者ごとの主観に寄りすぎると、作品の意図的な設計と単なる誤読の境界が曖昧になりやすい。</li>
+            </ul>
+          </article>
+        </div>
+
+        <h3 class="subsection-title">なぜ「再読」で同じ一文が別物に見えるのか</h3>
+        <p>
+          修辞論と認知論のどちらから見ても、信頼できない語り手を備えた作品が強烈な読書体験を生む最大の理由は、<strong>フレームの崩壊と再読（リリーディング）による意味の反転</strong>にある。初読時と再読時では、読者がテキストに当てはめる解釈の枠組みそのものが入れ替わる。
+        </p>
+
+        <div class="reread-grid">
+          <div class="reread-step">
+            <div class="reread-num">PHASE 01</div>
+            <h4>初読：語りのフレームを借りる</h4>
+            <p>読者はまず語り手の誠実さを仮定し、語り手が提示する価値観や時間軸のなかで出来事を追う。</p>
+          </div>
+          <div class="reread-step">
+            <div class="reread-num">PHASE 02</div>
+            <h4>亀裂：違和感の蓄積と反転</h4>
+            <p>小さな矛盾、不自然な省略、他者の反応とのズレが限界を超え、語り手の前提が崩れる。</p>
+          </div>
+          <div class="reread-step">
+            <div class="reread-num">PHASE 03</div>
+            <h4>再読：同じ言葉が別の意味を帯びる</h4>
+            <p>無害に見えた一文が「アリバイ工作の痕跡」や「抑圧された悲鳴」として立ち上がり、作品が二重の奥行きを得る。</p>
+          </div>
+        </div>
+
+        <details class="accordion">
+          <summary><span class="supp-tag">背景補足</span>文学を超えて ― SNSの自己語り・回顧録・AIの流暢な回答との接点</summary>
+          <div class="accordion-body">
+            <p>
+              ※以下は一次資料の文学理論を踏まえた現代メディアへの応用視点（背景補足）である。
+            </p>
+            <p>
+              ニュニングが認知ナラトロジーを自伝や歴史記述へ広げたように<span class="cite">[S3]</span>、「信頼できない語り手」を読み解く視点は小説の外側にもそのまま通じる。SNS上の自己演出は「ピカロ（誇張）」や「過小報告（不都合な文脈の省略）」に近く、当事者の回顧録は『藪の中』のように自尊心を守る方向へ記憶が再編されやすい。
+            </p>
+            <p>
+              さらに、もっともらしい文体で誤情報を生成するAIのハルシネーションも、「語り口の流暢さ（もっともらしさ）と、事実としての信頼性はまったく別物である」という文学理論の教訓を現代のインターフェース上で突きつけているといえる。
+            </p>
+          </div>
+        </details>
+      </section>
+
+      <!-- Closing Questions -->
+      <section class="section" id="sec-questions">
+        <div class="questions-box">
+          <div class="section-eyebrow" style="margin-bottom: 4px;">Closing / Questions for Reading</div>
+          <h2 class="section-title" style="border-bottom: none; padding-bottom: 0; margin-bottom: 8px;">物語と現実の「語り」を読み解く4つの問い</h2>
+          <p style="font-size: 14.5px; color: var(--text-sub); margin-bottom: 0;">
+            次に小説や映画、あるいは誰かの体験談に触れるとき、次の4つのレンズを当てると「語りの裏側」が見えやすくなる。
+          </p>
+
+          <div class="questions-grid">
+            <div class="q-item">
+              <div class="q-num">Q1 / OMISSION</div>
+              <div class="q-title">何が「語られていない」か？</div>
+              <div class="q-desc">語り手が丁寧に説明する箇所よりも、急に話題を逸らす箇所や時間が飛ぶ箇所（省略）にこそ核心が隠れていることが多い。</div>
+            </div>
+            <div class="q-item">
+              <div class="q-num">Q2 / SELF-IMAGE</div>
+              <div class="q-title">語り手は何を守ろうとしているか？</div>
+              <div class="q-desc">保身や犯罪隠蔽（他者欺瞞）なのか、それとも「自分は正しい・品格がある」という自己像の維持（自己欺瞞）なのかを見分ける。</div>
+            </div>
+            <div class="q-item">
+              <div class="q-num">Q3 / DISTANCE</div>
+              <div class="q-title">このズレは私を突き放すか、引き寄せるか？</div>
+              <div class="q-desc">語り手の歪みに冷ややかな距離（離反）を感じるのか、それとも不器用な人間味への共感（連帯）を感じるのかを点検する。</div>
+            </div>
+            <div class="q-item">
+              <div class="q-num">Q4 / SCHEMA</div>
+              <div class="q-title">違和感の根拠は「テキスト」か「自分の常識」か？</div>
+              <div class="q-desc">語り手がおかしいと感じたとき、それが作品の意図的な手がかりなのか、自分が持つ時代・文化のスキーマとの衝突なのかを問い直す。</div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Sources Footer -->
+    <footer class="sources-section" id="sec-sources">
+      <h2 class="subsection-title" style="margin-top: 0;">出典一覧（調査基準日：2026-12-29）</h2>
+      <ul class="sources-list">
+        <li><span class="source-id">[S1]</span>Dan Shen, "Unreliability" / <em>The Living Handbook of Narratology</em>（Hamburg University Press、Wayne C. Booth <em>The Rhetoric of Fiction</em> 1961 ほか解説） — <a href="http://hup.sub.uni-hamburg.de/lhn/index.php?title=Unreliability" target="_blank" rel="noopener noreferrer">hup.sub.uni-hamburg.de</a></li>
+        <li><span class="source-id">[S2]</span>James Phelan, <em>Living to Tell About It: A Rhetoric and Ethics of Character Narration</em>（Cornell University Press, 2005）および "Estranging Unreliability, Bonding Unreliability, and the Ethics of <em>Lolita</em>", <em>Narrative</em> 15(2), 2007</li>
+        <li><span class="source-id">[S3]</span>Ansgar Nünning, Cognitive-Cultural Approach to Unreliable Narration / <em>The Living Handbook of Narratology</em> ほかナラトロジー研究概説</li>
+        <li><span class="source-id">[S4]</span>William Riggan, <em>Pícaros, Madmen, Naïfs, and Clowns: The Unreliable First-Person Narrator</em>（University of Oklahoma Press, 1981）</li>
+        <li><span class="source-id">[S5]</span>芥川龍之介『藪の中』（『新潮』1922年1月号初出）および多視点語り・認識論的分析</li>
+        <li><span class="source-id">[S6]</span>Agatha Christie, <em>The Murder of Roger Ackroyd</em>（1926）／ S. S. Van Dine「探偵小説二十則」（1928）／ Ronald Knox「探偵小説十戒」（1929）フェアプレイ論争解説</li>
+        <li><span class="source-id">[S7]</span>Kazuo Ishiguro, <em>The Remains of the Day</em>（Faber and Faber, 1989）における自己欺瞞・過小報告のナラトロジー分析</li>
+        <li><span class="source-id">[S8]</span>Wikipedia, "Unreliable narrator" / 「信頼できない語り手」 — <a href="https://en.wikipedia.org/wiki/Unreliable_narrator" target="_blank" rel="noopener noreferrer">en.wikipedia.org</a></li>
+      </ul>
+    </footer>
+  </div>
+
+  <!-- Tooltip Popover -->
+  <div
+    id="tooltipPopover"
+    class="tooltip-popover no-print"
+    role="tooltip"
+    aria-hidden="true"
+  >
+    <div class="tooltip-popover-head">
+      <span id="popTitle" class="tooltip-popover-title"></span>
+      <span id="popOrig" class="tooltip-popover-orig"></span>
+    </div>
+    <p id="popBody" class="tooltip-popover-body"></p>
+  </div>
+
+  <script>
+    (() => {
+      /* 1. Term Tooltip & Toggle */
+      const TERM_DICT = {
+        "ナラトロジー": {
+          orig: "Narratology（物語論）",
+          desc: "小説・映画・日常の語りなど、あらゆる物語の構造・視点・時間・語りの仕組みを体系的に分析する学問領域。"
+        },
+        "信頼できない語り手": {
+          orig: "Unreliable Narrator",
+          desc: "語り手の事実報告・解釈・価値判断が、作品の暗黙の規範や読者の現実認識と食い違う語り手。1961年にウェイン・C・ブースが提唱。"
+        },
+        "暗黙の著者": {
+          orig: "Implied Author",
+          desc: "実在の作家本人ではなく、作品全体の構成・文体・価値基準から読者が推し量る「作品に内在する設計者像」。"
+        },
+        "秘密の共犯関係": {
+          orig: "Secret Communion",
+          desc: "語り手が気づいていない（あるいは隠している）真実を、暗黙の著者と読者だけが共有することで生まれるアイロニーの連帯感。"
+        },
+        "離反的不信頼性": {
+          orig: "Estranging Unreliability",
+          desc: "語り手の歪みや非倫理性に気づくことで、語り手と読者の心理的・倫理的距離が広がる効果（ジェームズ・フィーラン）。"
+        },
+        "連帯的不信頼性": {
+          orig: "Bonding Unreliability",
+          desc: "語り手が不完全で歪んでいるにもかかわらず、脆さや痛ましい誠実さを通じてかえって読者の共感が深まる効果（ジェームズ・フィーラン）。"
+        },
+        "認知スキーマ": {
+          orig: "Cognitive Schema",
+          desc: "読者が現実世界や物語ジャンルについてあらかじめ持っている知識や常識の枠組み。ニュニングは語りとの衝突から不信頼性が立ち上がると論じた。"
+        },
+        "省略": {
+          orig: "Ellipsis",
+          desc: "物語の中で特定の時間帯や出来事を意図的に書き落とす技法。『アクロイド殺し』では犯行時刻を隠す要となる。"
+        },
+        "フェアプレイ規約": {
+          orig: "Fair Play Rules",
+          desc: "推理小説において、読者にも探偵と同じ手がかりを公平に提示すべきとする暗黙の約束。ヴァン・ダイン二十則やノックス十戒が代表。"
+        }
+      };
+
+      const tooltipToggle = document.getElementById("tooltipToggle");
+      const tooltipToggleState = document.getElementById("tooltipToggleState");
+      const popover = document.getElementById("tooltipPopover");
+      const popTitle = document.getElementById("popTitle");
+      const popOrig = document.getElementById("popOrig");
+      const popBody = document.getElementById("popBody");
+
+      let tooltipsEnabled = true;
+      let activeTermEl = null;
+      let openedByFocusAt = 0;
+
+      function hideTooltip() {
+        if (!popover) return;
+        popover.classList.remove("is-visible");
+        popover.setAttribute("aria-hidden", "true");
+        activeTermEl = null;
+      }
+
+      function positionTooltip(targetEl) {
+        const rect = targetEl.getBoundingClientRect();
+        const popRect = popover.getBoundingClientRect();
+        const margin = 12;
+
+        let left = rect.left + rect.width / 2 - popRect.width / 2;
+        if (left < margin) left = margin;
+        if (left + popRect.width > window.innerWidth - margin) {
+          left = window.innerWidth - popRect.width - margin;
+        }
+
+        let top = rect.top - popRect.height - 10;
+        if (top < margin) {
+          top = rect.bottom + 10;
+        }
+        if (top + popRect.height > window.innerHeight - margin) {
+          top = Math.max(margin, window.innerHeight - popRect.height - margin);
+        }
+
+        popover.style.left = Math.round(left) + "px";
+        popover.style.top = Math.round(top) + "px";
+      }
+
+      function showTooltip(targetEl) {
+        if (!tooltipsEnabled || !popover) return;
+        const key = targetEl.getAttribute("data-term");
+        const entry = TERM_DICT[key];
+        if (!entry) return;
+
+        activeTermEl = targetEl;
+        popTitle.textContent = key;
+        popOrig.textContent = entry.orig || "";
+        popBody.textContent = entry.desc || "";
+
+        popover.classList.add("is-visible");
+        popover.setAttribute("aria-hidden", "false");
+        positionTooltip(targetEl);
+      }
+
+      if (tooltipToggle) {
+        tooltipToggle.addEventListener("click", () => {
+          tooltipsEnabled = !tooltipsEnabled;
+          document.body.classList.toggle("tooltips-off", !tooltipsEnabled);
+          tooltipToggle.setAttribute("aria-pressed", tooltipsEnabled ? "true" : "false");
+          if (tooltipToggleState) {
+            tooltipToggleState.textContent = tooltipsEnabled ? "ON" : "OFF";
+          }
+          if (!tooltipsEnabled) {
+            hideTooltip();
+          }
+        });
+      }
+
+      document.querySelectorAll(".term[data-term]").forEach((el) => {
+        el.addEventListener("mouseenter", () => showTooltip(el));
+        el.addEventListener("mouseleave", () => {
+          if (activeTermEl === el) hideTooltip();
+        });
+        el.addEventListener("focus", () => {
+          openedByFocusAt = Date.now();
+          showTooltip(el);
+        });
+        el.addEventListener("blur", () => {
+          if (activeTermEl === el) hideTooltip();
+        });
+        el.addEventListener("click", (e) => {
+          if (!tooltipsEnabled) return;
+          e.stopPropagation();
+          if (activeTermEl === el && popover.classList.contains("is-visible")) {
+            if (Date.now() - openedByFocusAt < 300) return;
+            hideTooltip();
+          } else {
+            showTooltip(el);
+          }
+        });
+      });
+
+      document.addEventListener("click", (e) => {
+        if (activeTermEl && !e.target.closest(".term")) {
+          hideTooltip();
+        }
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          hideTooltip();
+        }
+      });
+
+      window.addEventListener("scroll", () => {
+        if (activeTermEl && popover && popover.classList.contains("is-visible")) {
+          positionTooltip(activeTermEl);
+        }
+      }, { passive: true });
+
+      window.addEventListener("resize", () => {
+        if (activeTermEl && popover && popover.classList.contains("is-visible")) {
+          positionTooltip(activeTermEl);
+        }
+      });
+
+      /* 2. Masterpieces Explorer Tabs */
+      const tabButtons = Array.from(document.querySelectorAll('.tab-btn[role="tab"]'));
+      const tabPanels = Array.from(document.querySelectorAll('.explorer-panel[role="tabpanel"]'));
+
+      function activateTab(targetBtn) {
+        const panelId = targetBtn.getAttribute("aria-controls");
+        tabButtons.forEach((btn) => {
+          const isSelected = btn === targetBtn;
+          btn.setAttribute("aria-selected", isSelected ? "true" : "false");
+        });
+        tabPanels.forEach((panel) => {
+          panel.hidden = panel.id !== panelId;
+        });
+      }
+
+      tabButtons.forEach((btn) => {
+        btn.addEventListener("click", () => activateTab(btn));
+        btn.addEventListener("keydown", (e) => {
+          const idx = tabButtons.indexOf(btn);
+          if (e.key === "ArrowRight") {
+            e.preventDefault();
+            const next = tabButtons[(idx + 1) % tabButtons.length];
+            next.focus();
+            activateTab(next);
+          } else if (e.key === "ArrowLeft") {
+            e.preventDefault();
+            const prev = tabButtons[(idx - 1 + tabButtons.length) % tabButtons.length];
+            prev.focus();
+            activateTab(prev);
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
