@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "totalCount": 7,
+  "totalCount": 8,
   "categories": [
     {
       "name": "AIエージェント設計",
@@ -9,6 +9,10 @@
     {
       "name": "AI活用ワークフロー",
       "count": 2
+    },
+    {
+      "name": "一般教養",
+      "count": 1
     },
     {
       "name": "政治経済",
@@ -77,6 +81,18 @@
       "count": 1
     },
     {
+      "name": "アルゴリズム的ゲーム理論",
+      "count": 1
+    },
+    {
+      "name": "ゲーム理論",
+      "count": 1
+    },
+    {
+      "name": "ナッシュ均衡",
+      "count": 1
+    },
+    {
       "name": "ニューヨーク市政",
       "count": 1
     },
@@ -85,7 +101,15 @@
       "count": 1
     },
     {
+      "name": "メカニズムデザイン",
+      "count": 1
+    },
+    {
       "name": "現代思想",
+      "count": 1
+    },
+    {
+      "name": "行動経済学",
       "count": 1
     },
     {
@@ -94,6 +118,10 @@
     },
     {
       "name": "自動化",
+      "count": 1
+    },
+    {
+      "name": "囚人のジレンマ",
       "count": 1
     },
     {
@@ -122,6 +150,28 @@
     }
   ],
   "articles": [
+    {
+      "id": "2026-12-29_game-theory-society-and-systems",
+      "title": "ゲーム理論で読み解く社会とシステム：囚人のジレンマからメカニズムデザインまで",
+      "summary": "囚人のジレンマとナッシュ均衡から、繰り返しゲームにおける協調の進化（しっぺ返し戦略・パブロフ戦略）、ルールを逆算設計するメカニズムデザイン、Web広告や交通網を扱うアルゴリズム的ゲーム理論、行動ゲーム理論からの限界までを、インタラクティブな実験UIと図解で体系的に解説する。",
+      "category": "一般教養",
+      "tags": [
+        "ゲーム理論",
+        "メカニズムデザイン",
+        "囚人のジレンマ",
+        "ナッシュ均衡",
+        "アルゴリズム的ゲーム理論",
+        "行動経済学"
+      ],
+      "createdAt": "2026-12-29",
+      "updatedAt": "2026-12-29",
+      "registeredAt": "2026-12-29T12:45:05.319Z",
+      "path": "articles/2026-12-29_game-theory-society-and-systems/index.html",
+      "sourceUrl": null,
+      "sourceAuthor": null,
+      "theme": "explorable",
+      "origin": "learnforge"
+    },
     {
       "id": "2026-12-29_history-of-philosophy",
       "title": "哲学史の変遷：問いの重心が「存在」から「認識」「言語」、そして「AI・グローバル時代」へ移るまで",

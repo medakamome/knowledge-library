@@ -1,0 +1,2203 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="explorable">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ゲーム理論で読み解く社会とシステム：囚人のジレンマからメカニズムデザインまで</title>
+
+  <meta name="description" content="囚人のジレンマとナッシュ均衡から、繰り返しゲームにおける協調の進化、ルールを逆算設計するメカニズムデザイン、Web広告や交通網を扱うアルゴリズム的ゲーム理論、行動ゲーム理論の限界までをインタラクティブな実験UIと図解で解説する。">
+  <meta name="keywords" content="ゲーム理論, メカニズムデザイン, 囚人のジレンマ, ナッシュ均衡, アルゴリズム的ゲーム理論, 行動経済学">
+  <meta name="learnforge:theme" content="explorable">
+  <meta name="learnforge:profile" content="humanities-social">
+  <meta name="learnforge:density" content="standard">
+  <meta name="learnforge:category" content="一般教養">
+  <meta name="learnforge:source-type" content="topic-research">
+  <meta name="learnforge:date" content="2026-12-29">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "inLanguage": "ja",
+    "headline": "ゲーム理論で読み解く社会とシステム：囚人のジレンマからメカニズムデザインまで",
+    "description": "囚人のジレンマとナッシュ均衡から、繰り返しゲームにおける協調の進化、ルールを逆算設計するメカニズムデザイン、Web広告や交通網を扱うアルゴリズム的ゲーム理論、行動ゲーム理論の限界までをインタラクティブな実験UIと図解で解説する。",
+    "datePublished": "2026-12-29",
+    "articleSection": "一般教養",
+    "keywords": [
+      "ゲーム理論",
+      "メカニズムデザイン",
+      "囚人のジレンマ",
+      "ナッシュ均衡",
+      "アルゴリズム的ゲーム理論",
+      "行動経済学"
+    ],
+    "isBasedOn": [
+      {
+        "@type": "CreativeWork",
+        "name": "Game Theory (Stanford Encyclopedia of Philosophy)",
+        "url": "https://plato.stanford.edu/entries/game-theory/"
+      },
+      {
+        "@type": "CreativeWork",
+        "name": "Prisoner's Dilemma (Stanford Encyclopedia of Philosophy)",
+        "url": "https://plato.stanford.edu/entries/prisoner-dilemma/"
+      },
+      {
+        "@type": "CreativeWork",
+        "name": "The Sveriges Riksbank Prize in Economic Sciences in Memory of Alfred Nobel 1994",
+        "url": "https://www.nobelprize.org/prizes/economic-sciences/1994/summary/"
+      },
+      {
+        "@type": "CreativeWork",
+        "name": "The Sveriges Riksbank Prize in Economic Sciences in Memory of Alfred Nobel 2005",
+        "url": "https://www.nobelprize.org/prizes/economic-sciences/2005/summary/"
+      },
+      {
+        "@type": "CreativeWork",
+        "name": "The Sveriges Riksbank Prize in Economic Sciences in Memory of Alfred Nobel 2007",
+        "url": "https://www.nobelprize.org/prizes/economic-sciences/2007/summary/"
+      },
+      {
+        "@type": "CreativeWork",
+        "name": "The Sveriges Riksbank Prize in Economic Sciences in Memory of Alfred Nobel 2012",
+        "url": "https://www.nobelprize.org/prizes/economic-sciences/2012/summary/"
+      },
+      {
+        "@type": "CreativeWork",
+        "name": "The Sveriges Riksbank Prize in Economic Sciences in Memory of Alfred Nobel 2020",
+        "url": "https://www.nobelprize.org/prizes/economic-sciences/2020/summary/"
+      },
+      {
+        "@type": "CreativeWork",
+        "name": "Stability Concepts in Evolutionary Games (SEP)",
+        "url": "https://plato.stanford.edu/entries/prisoner-dilemma/stability.html"
+      },
+      {
+        "@type": "CreativeWork",
+        "name": "Algorithmic Game Theory (Tim Roughgarden)",
+        "url": "https://timroughgarden.org/"
+      },
+      {
+        "@type": "CreativeWork",
+        "name": "Ultimatum Game & Behavioral Game Theory (The Decision Lab)",
+        "url": "https://thedecisionlab.com/reference-guide/economics/ultimatum-game"
+      }
+    ],
+    "additionalProperty": [
+      {
+        "@type": "PropertyValue",
+        "name": "learnforge:theme",
+        "value": "explorable"
+      },
+      {
+        "@type": "PropertyValue",
+        "name": "learnforge:profile",
+        "value": "humanities-social"
+      },
+      {
+        "@type": "PropertyValue",
+        "name": "learnforge:density",
+        "value": "standard"
+      },
+      {
+        "@type": "PropertyValue",
+        "name": "learnforge:sourceType",
+        "value": "topic-research"
+      }
+    ]
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root[data-theme="explorable"] {
+      --bg-page: #FFFFFF;
+      --bg-card: #F7F7F8;
+      --bg-subtle: #F4F4F5;
+      --text-main: #18181B;
+      --text-sub: #52525B;
+      --text-muted: #71717A;
+      --border-light: #E4E4E7;
+      --border-strong: #D4D4D8;
+      --accent-primary: #4F46E5;
+      --accent-primary-soft: #EEF2FF;
+      --accent-secondary: #10B981;
+      --accent-secondary-soft: #ECFDF5;
+      --accent-warn: #F59E0B;
+      --accent-warn-soft: #FFFBEB;
+      --accent-danger: #DC2626;
+      --accent-danger-soft: #FEF2F2;
+      --font-heading: "Noto Sans JP", "BIZ UDPGothic", "Hiragino Kaku Gothic ProN", "Yu Gothic Medium", "Meiryo", system-ui, sans-serif;
+      --font-sans: "Noto Sans JP", "BIZ UDPGothic", "Hiragino Kaku Gothic ProN", "Yu Gothic Medium", "Meiryo", system-ui, sans-serif;
+      --font-mono: "JetBrains Mono", "Cascadia Mono", Consolas, "BIZ UDGothic", ui-monospace, monospace;
+      --radius-sm: 6px;
+      --radius-md: 12px;
+      --shadow-card: 0 1px 3px rgba(24, 24, 27, 0.06);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-page);
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.85;
+      text-autospace: normal;
+      line-break: strict;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page-shell {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 28px 24px 80px;
+    }
+
+    h1, h2, h3, h4, .lead, .subtitle {
+      font-feature-settings: "palt" 1;
+      word-break: auto-phrase;
+      overflow-wrap: break-word;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: var(--font-heading);
+      color: var(--text-main);
+      margin-top: 0;
+    }
+
+    .keep-phrase {
+      display: inline-block;
+    }
+
+    p {
+      margin: 0 0 1.1em;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    a {
+      color: var(--accent-primary);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    code, pre, .mono-badge {
+      font-family: var(--font-mono);
+    }
+
+    /* Header & Utility Bar */
+    .utility-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 18px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .meta-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--bg-subtle);
+      color: var(--text-sub);
+      border: 1px solid var(--border-light);
+    }
+
+    .badge-accent {
+      background: var(--accent-primary-soft);
+      color: var(--accent-primary);
+      border-color: #C7D2FE;
+    }
+
+    .hero {
+      margin-bottom: 36px;
+    }
+
+    .hero h1 {
+      font-size: clamp(26px, 4vw, 38px);
+      line-height: 1.32;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+    }
+
+    .subtitle {
+      font-size: 17px;
+      color: var(--text-sub);
+      line-height: 1.75;
+      margin-bottom: 20px;
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    /* TL;DR Box */
+    .tldr-box {
+      background: var(--accent-primary-soft);
+      border: 1px solid #C7D2FE;
+      border-radius: var(--radius-md);
+      padding: 22px 24px;
+      margin-bottom: 36px;
+    }
+
+    .tldr-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--accent-primary);
+      margin-bottom: 12px;
+      letter-spacing: 0.02em;
+    }
+
+    .tldr-list {
+      margin: 0;
+      padding-left: 20px;
+      color: var(--text-main);
+    }
+
+    .tldr-list li {
+      margin-bottom: 8px;
+    }
+
+    .tldr-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Section Styling */
+    .content-section {
+      margin-bottom: 52px;
+    }
+
+    .section-eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent-primary);
+      letter-spacing: 0.06em;
+      margin-bottom: 6px;
+    }
+
+    .content-section h2 {
+      font-size: clamp(21px, 3vw, 27px);
+      line-height: 1.4;
+      font-weight: 700;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--border-light);
+    }
+
+    .content-section h3 {
+      font-size: 18px;
+      font-weight: 700;
+      margin: 24px 0 10px;
+    }
+
+    .cite {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--accent-primary);
+      text-decoration: none;
+      margin-left: 2px;
+      vertical-align: super;
+    }
+
+    .cite:hover {
+      text-decoration: underline;
+    }
+
+    /* Timeline Strip (Nobel Prizes) */
+    .timeline-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+      margin: 20px 0 0;
+    }
+
+    .timeline-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+    }
+
+    .timeline-year {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent-primary);
+      margin-bottom: 4px;
+    }
+
+    .timeline-laureates {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 6px;
+      line-height: 1.45;
+    }
+
+    .timeline-topic {
+      font-size: 12.5px;
+      color: var(--text-sub);
+      line-height: 1.55;
+    }
+
+    /* Interactive Panel Base */
+    .interactive-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 22px 24px;
+      margin: 22px 0;
+      box-shadow: var(--shadow-card);
+    }
+
+    .panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .panel-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin: 0;
+      max-width: 100%;
+      overflow-wrap: anywhere;
+    }
+
+    .panel-hint {
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    /* Payoff Matrix Explorer */
+    .matrix-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    .matrix-table-wrap {
+      min-width: 0;
+      max-width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .payoff-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 6px;
+      min-width: 260px;
+    }
+
+    .payoff-table th {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-sub);
+      padding: 6px 8px;
+      text-align: center;
+    }
+
+    .payoff-cell-btn {
+      width: 100%;
+      padding: 14px 10px;
+      border-radius: var(--radius-sm);
+      border: 2px solid var(--border-light);
+      background: #FFFFFF;
+      cursor: pointer;
+      text-align: center;
+      font-family: var(--font-sans);
+      transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .payoff-cell-btn:hover {
+      border-color: #A5B4FC;
+      background: #FAFAFE;
+    }
+
+    .payoff-cell-btn.is-active {
+      border-color: var(--accent-primary);
+      background: var(--accent-primary-soft);
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+    }
+
+    .payoff-cell-btn.is-nash {
+      position: relative;
+    }
+
+    .cell-score {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 4px;
+    }
+
+    .cell-label {
+      display: block;
+      font-size: 12px;
+      color: var(--text-sub);
+      line-height: 1.4;
+    }
+
+    .cell-tag {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .tag-pareto {
+      background: var(--accent-secondary-soft);
+      color: #047857;
+    }
+
+    .tag-nash {
+      background: var(--accent-warn-soft);
+      color: #B45309;
+    }
+
+    .tag-asym {
+      background: var(--bg-subtle);
+      color: var(--text-sub);
+    }
+
+    .matrix-inspector {
+      background: #FFFFFF;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      padding: 16px 18px;
+    }
+
+    .inspector-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .status-pareto {
+      background: var(--accent-secondary-soft);
+      color: #047857;
+    }
+
+    .status-nash {
+      background: var(--accent-warn-soft);
+      color: #B45309;
+    }
+
+    .status-unstable {
+      background: var(--accent-danger-soft);
+      color: var(--accent-danger);
+    }
+
+    .inspector-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin: 0 0 8px;
+    }
+
+    .inspector-desc {
+      font-size: 14px;
+      color: var(--text-sub);
+      margin-bottom: 12px;
+    }
+
+    .deviation-box {
+      background: var(--bg-subtle);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-size: 13.5px;
+      color: var(--text-main);
+    }
+
+    /* Iterated PD Simulator */
+    .sim-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .sim-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .sim-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-sub);
+    }
+
+    .sim-select {
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      padding: 6px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: #FFFFFF;
+      color: var(--text-main);
+      cursor: pointer;
+    }
+
+    .sim-btn {
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: #FFFFFF;
+      color: var(--text-main);
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .sim-btn:hover:not(:disabled) {
+      background: var(--bg-subtle);
+    }
+
+    .sim-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .sim-btn-primary {
+      background: var(--accent-primary);
+      border-color: var(--accent-primary);
+      color: #FFFFFF;
+    }
+
+    .sim-btn-primary:hover:not(:disabled) {
+      background: #4338CA;
+    }
+
+    .sim-btn-toggle[aria-pressed="true"] {
+      background: var(--accent-warn-soft);
+      border-color: var(--accent-warn);
+      color: #92400E;
+    }
+
+    .sim-scoreboard {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .score-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+    }
+
+    .score-card-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+
+    .score-card-val {
+      font-family: var(--font-mono);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .rounds-track {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(56px, 1fr));
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .round-col {
+      background: #FFFFFF;
+      border: 1.5px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      padding: 6px 4px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.15s ease, opacity 0.15s ease;
+    }
+
+    .round-col.is-future {
+      opacity: 0.35;
+    }
+
+    .round-col.is-current {
+      border-color: var(--accent-primary);
+      background: var(--accent-primary-soft);
+    }
+
+    .round-col.is-noise {
+      border-color: var(--accent-warn);
+    }
+
+    .round-num {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .move-pill {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 4px;
+      border-radius: 4px;
+      margin: 2px 0;
+    }
+
+    .move-c {
+      background: var(--accent-secondary-soft);
+      color: #047857;
+    }
+
+    .move-d {
+      background: var(--accent-danger-soft);
+      color: #B91C1C;
+    }
+
+    .round-pts {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-sub);
+      margin-top: 3px;
+    }
+
+    .sim-narration {
+      background: #FFFFFF;
+      border-left: 4px solid var(--accent-primary);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      padding: 12px 16px;
+      font-size: 14px;
+      color: var(--text-main);
+    }
+
+    /* Feature 4-grid (Axelrod traits) */
+    .trait-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin: 18px 0;
+    }
+
+    .trait-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+    }
+
+    .trait-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--accent-primary);
+      margin-bottom: 6px;
+    }
+
+    .trait-desc {
+      font-size: 13.5px;
+      color: var(--text-sub);
+      line-height: 1.65;
+    }
+
+    /* SVG Diagram Container */
+    .diagram-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      margin: 22px 0;
+      box-shadow: var(--shadow-card);
+    }
+
+    .diagram-caption {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 10px;
+      text-align: center;
+    }
+
+    .scroll-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    /* Comparison Table */
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 560px;
+      font-size: 14.5px;
+      margin: 16px 0;
+      background: #FFFFFF;
+    }
+
+    .compare-table th,
+    .compare-table td {
+      padding: 12px 14px;
+      border: 1px solid var(--border-light);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .compare-table th {
+      background: var(--bg-card);
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    /* Versus Cards */
+    .vs-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin: 18px 0;
+    }
+
+    .vs-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+    }
+
+    .vs-card-head {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .vs-card ul {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 14.5px;
+      color: var(--text-sub);
+    }
+
+    .vs-card li {
+      margin-bottom: 6px;
+    }
+
+    /* Accordion */
+    details.accordion {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      margin: 14px 0;
+    }
+
+    details.accordion summary {
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--text-main);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    details.accordion summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.accordion summary::after {
+      content: "+";
+      font-family: var(--font-mono);
+      font-size: 18px;
+      color: var(--accent-primary);
+      flex-shrink: 0;
+    }
+
+    details.accordion[open] summary::after {
+      content: "−";
+    }
+
+    details.accordion[open] summary {
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .accordion-body {
+      font-size: 14.5px;
+      color: var(--text-sub);
+    }
+
+    .label-supplement {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--accent-warn-soft);
+      color: #92400E;
+      border: 1px solid #FDE68A;
+      margin-right: 8px;
+    }
+
+    /* Questions / Watchlist */
+    .questions-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .question-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-top: 3px solid var(--accent-primary);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+    }
+
+    .question-num {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent-primary);
+      margin-bottom: 6px;
+    }
+
+    .question-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .question-desc {
+      font-size: 13.5px;
+      color: var(--text-sub);
+      line-height: 1.65;
+    }
+
+    /* Sources Footer */
+    .sources-section {
+      margin-top: 48px;
+      padding-top: 24px;
+      border-top: 2px solid var(--border-light);
+    }
+
+    .sources-list {
+      list-style: none;
+      padding: 0;
+      margin: 14px 0 0;
+      font-size: 13.5px;
+      color: var(--text-sub);
+    }
+
+    .sources-list li {
+      margin-bottom: 8px;
+      padding-left: 42px;
+      text-indent: -42px;
+      overflow-wrap: anywhere;
+    }
+
+    .source-id {
+      display: inline-block;
+      width: 36px;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      color: var(--accent-primary);
+      text-indent: 0;
+    }
+
+    /* Tooltip & Toggle UI */
+    .tooltip-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.16s ease, border-color 0.16s ease;
+    }
+
+    .tooltip-toggle-btn:hover {
+      background: var(--bg-subtle);
+    }
+
+    .tooltip-toggle-btn:focus-visible {
+      outline: 2px solid var(--accent-primary);
+      outline-offset: 2px;
+    }
+
+    .tooltip-toggle-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 34px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--accent-secondary);
+      color: #FFFFFF;
+    }
+
+    .tooltip-toggle-btn[aria-pressed="false"] .tooltip-toggle-pill {
+      background: var(--text-muted);
+    }
+
+    .term {
+      border-bottom: 1.5px dashed var(--accent-primary);
+      cursor: help;
+      padding-bottom: 1px;
+      border-radius: 2px;
+    }
+
+    .term::after {
+      content: "?";
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 14px;
+      height: 14px;
+      margin-left: 3px;
+      border-radius: 50%;
+      background: var(--accent-primary-soft);
+      color: var(--accent-primary);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      vertical-align: super;
+      line-height: 1;
+    }
+
+    .term:focus-visible {
+      outline: 2px solid var(--accent-primary);
+      outline-offset: 2px;
+    }
+
+    body.tooltips-off .term {
+      border-bottom: none;
+      cursor: auto;
+      padding-bottom: 0;
+    }
+
+    body.tooltips-off .term::after {
+      display: none;
+    }
+
+    .tooltip-popover {
+      position: fixed;
+      z-index: 9999;
+      max-width: min(340px, calc(100vw - 24px));
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: #FFFFFF;
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.16);
+      color: var(--text-main);
+      font-size: 13.5px;
+      line-height: 1.65;
+      pointer-events: none;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(4px);
+      transition: opacity 0.14s ease, transform 0.14s ease, visibility 0.14s ease;
+    }
+
+    .tooltip-popover.is-visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .tooltip-popover-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+
+    .tooltip-popover-title {
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .tooltip-popover-orig {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .tooltip-popover-body {
+      margin: 0;
+      color: var(--text-sub);
+    }
+
+    /* Responsive */
+    @media (max-width: 780px) {
+      .matrix-layout,
+      .vs-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .sim-scoreboard {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-shell {
+        padding: 20px 16px 56px;
+      }
+      .interactive-panel {
+        padding: 16px;
+      }
+      .tldr-box {
+        padding: 16px 18px;
+      }
+    }
+
+    @media print {
+      body {
+        background: #FFFFFF !important;
+        color: #000000 !important;
+      }
+      .no-print,
+      .tooltip-toggle-btn,
+      .tooltip-popover,
+      .sim-controls {
+        display: none !important;
+      }
+      details.accordion {
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <div class="utility-bar">
+      <div class="meta-badges">
+        <span class="badge badge-accent">一般教養・社会システム</span>
+        <span class="badge">Explorable 図鑑</span>
+        <span class="badge">調査基準日：2026-12-29</span>
+      </div>
+      <button
+        type="button"
+        id="tooltipToggle"
+        class="tooltip-toggle-btn no-print"
+        aria-pressed="true"
+        aria-label="専門用語ツールチップの表示を切り替え"
+      >
+        <span>用語ツールチップ</span>
+        <span id="tooltipToggleState" class="tooltip-toggle-pill">ON</span>
+      </button>
+    </div>
+
+    <header class="hero">
+      <h1>
+        <span class="keep-phrase">ゲーム理論で</span><wbr><span class="keep-phrase">読み解く</span><wbr><span class="keep-phrase">社会とシステム：</span><wbr><span class="keep-phrase">囚人のジレンマから</span><wbr><span class="keep-phrase">メカニズムデザインまで</span>
+      </h1>
+      <p class="subtitle">
+        個人の合理的な選択がなぜ全員の損につながるのか。そして、中央の強制力がない環境で協調を生み出し、望ましい結果へ導くルールをどう逆算設計するのか。基礎モデルから現代のインフラ設計、行動科学からの限界までを体系的に整理します。
+      </p>
+      <div class="meta-row">
+        <span>出典：Stanford Encyclopedia of Philosophy・ノーベル経済学賞公式資料ほか全10件</span>
+        <span>読了目安：約8〜10分</span>
+      </div>
+    </header>
+
+    <section class="tldr-box" aria-label="30秒サマリー">
+      <div class="tldr-title">TL;DR ― 30秒で掴む全体像</div>
+      <ul class="tldr-list">
+        <li><strong>安定と効率は一致しない</strong>：囚人のジレンマが示す通り、各自が合理的に最善手を選ぶ結果（<span class="term" tabindex="0" data-term="ナッシュ均衡">ナッシュ均衡</span>）は、全員にとって望ましい状態（<span class="term" tabindex="0" data-term="パレート最適">パレート最適</span>）を下回ることがある<a class="cite" href="#s1">[S1]</a><a class="cite" href="#s2">[S2]</a>。</li>
+        <li><strong>繰り返しが協調を生むが、ノイズに弱い</strong>：将来も関係が続く環境では「<span class="term" tabindex="0" data-term="しっぺ返し戦略">しっぺ返し戦略</span>」のような互恵戦略が協調を維持できる。ただし誤解・ミスがある環境では報復ループに陥りやすく、回復力のある戦略設計が必要になる<a class="cite" href="#s4">[S4]</a><a class="cite" href="#s8">[S8]</a><a class="cite" href="#s10">[S10]</a>。</li>
+        <li><strong>予測から「ルール設計」への転換</strong>：現代のゲーム理論は、望ましい社会・システム目標を利己的行動から自律達成させる<span class="term" tabindex="0" data-term="メカニズムデザイン">メカニズムデザイン</span>へと発展し、電波オークション・臓器交換・Web広告・ネットワーク制御の基盤になっている<a class="cite" href="#s5">[S5]</a><a class="cite" href="#s6">[S6]</a><a class="cite" href="#s7">[S7]</a><a class="cite" href="#s9">[S9]</a>。</li>
+      </ul>
+    </section>
+
+    <section class="content-section">
+      <div class="section-eyebrow">OVERVIEW</div>
+      <h2>ノーベル経済学賞でたどるゲーム理論の展開</h2>
+      <p>
+        1944年にフォン・ノイマンとモルゲンシュテルンが『ゲームの理論と経済行動』で基礎を築いて以降、ゲーム理論は「抽象的な数理モデル」から「社会制度や情報システムを設計する工学」へと役割を広げてきました<a class="cite" href="#s1">[S1]</a>。主要な転換点はノーベル経済学賞の受賞テーマに明確に表れています。
+      </p>
+      <div class="timeline-grid">
+        <div class="timeline-card">
+          <div class="timeline-year">1994</div>
+          <div class="timeline-laureates">ナッシュ / ハーサニ / ゼルテン</div>
+          <div class="timeline-topic">非協力ゲームの均衡分析。ナッシュ均衡・不完備情報・部分ゲーム完全均衡を確立<a class="cite" href="#s3">[S3]</a>。</div>
+        </div>
+        <div class="timeline-card">
+          <div class="timeline-year">2005</div>
+          <div class="timeline-laureates">オーマン / シェリング</div>
+          <div class="timeline-topic">繰り返しゲームによる長期協調の解明と、フォーカルポイント・コミットメントの理論<a class="cite" href="#s4">[S4]</a>。</div>
+        </div>
+        <div class="timeline-card">
+          <div class="timeline-year">2007</div>
+          <div class="timeline-laureates">ハーヴィッツ / マスキン / マイヤーソン</div>
+          <div class="timeline-topic">メカニズムデザインの基礎構築。誘因両立性と顕示原理を定式化<a class="cite" href="#s5">[S5]</a>。</div>
+        </div>
+        <div class="timeline-card">
+          <div class="timeline-year">2012</div>
+          <div class="timeline-laureates">ロス / シャプレー</div>
+          <div class="timeline-topic">安定マッチングと市場設計。研修医配属・腎臓交換・学校選択を社会実装<a class="cite" href="#s6">[S6]</a>。</div>
+        </div>
+        <div class="timeline-card">
+          <div class="timeline-year">2020</div>
+          <div class="timeline-laureates">ミルグロム / ウィルソン</div>
+          <div class="timeline-topic">オークション理論の改善と新方式（SMRA）の発明。電波周波数配分に応用<a class="cite" href="#s7">[S7]</a>。</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 1 -->
+    <section class="content-section" id="sec-pd">
+      <div class="section-eyebrow">SECTION 01</div>
+      <h2>囚人のジレンマとナッシュ均衡 ― なぜ「全員の合理性」が損を招くのか</h2>
+      <p>
+        1950年にメリル・フラッドとメルビン・ドレッシャーが原型を考案し、アルバート・タッカーが名付けた「囚人のジレンマ」は、個人の合理性と集団全体の利益が衝突する構造を最も簡潔に示す思考実験です<a class="cite" href="#s2">[S2]</a>。
+      </p>
+      <p>
+        2人のプレイヤー（AとB）は連絡を取れない状態で「協調（黙秘）」か「裏切り（自白）」を選びます。典型的な利得の順序は、自分だけ裏切る誘惑利得 <strong>T（5点）</strong> ＞ 双方協調の報酬 <strong>R（3点）</strong> ＞ 双方裏切りの罰 <strong>P（1点）</strong> ＞ 自分だけ協調するお人好し利得 <strong>S（0点）</strong> です（懲役年数モデルでは 0年 / 1年 / 5年 / 10年 に対応）<a class="cite" href="#s2">[S2]</a><a class="cite" href="#s8">[S8]</a>。下の4マスをクリックして、各状態が安定かどうかを確認できます。
+      </p>
+
+      <div class="interactive-panel" aria-label="囚人のジレンマ 利得行列エクスプローラー">
+        <div class="panel-header">
+          <h3 class="panel-title">インタラクティブ<wbr>利得行列<wbr>エクスプローラー</h3>
+          <span class="panel-hint">4つのマスをクリックして、各状態での逸脱動機を確認</span>
+        </div>
+        <div class="matrix-layout">
+          <div class="matrix-table-wrap">
+            <table class="payoff-table">
+              <thead>
+                <tr>
+                  <th>A ＼ B</th>
+                  <th>B：協調（C）</th>
+                  <th>B：裏切り（D）</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th>A：協調（C）</th>
+                  <td>
+                    <button type="button" class="payoff-cell-btn is-active" data-cell="CC">
+                      <span class="cell-score">A: 3 / B: 3</span>
+                      <span class="cell-label">双方協調（懲役1年 / 1年）</span>
+                      <span class="cell-tag tag-pareto">パレート最適</span>
+                    </button>
+                  </td>
+                  <td>
+                    <button type="button" class="payoff-cell-btn" data-cell="CD">
+                      <span class="cell-score">A: 0 / B: 5</span>
+                      <span class="cell-label">Bだけ裏切り（10年 / 0年）</span>
+                      <span class="cell-tag tag-asym">Aが損をする</span>
+                    </button>
+                  </td>
+                </tr>
+                <tr>
+                  <th>A：裏切り（D）</th>
+                  <td>
+                    <button type="button" class="payoff-cell-btn" data-cell="DC">
+                      <span class="cell-score">A: 5 / B: 0</span>
+                      <span class="cell-label">Aだけ裏切り（0年 / 10年）</span>
+                      <span class="cell-tag tag-asym">Bが損をする</span>
+                    </button>
+                  </td>
+                  <td>
+                    <button type="button" class="payoff-cell-btn is-nash" data-cell="DD">
+                      <span class="cell-score">A: 1 / B: 1</span>
+                      <span class="cell-label">双方裏切り（懲役5年 / 5年）</span>
+                      <span class="cell-tag tag-nash">ナッシュ均衡</span>
+                    </button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="matrix-inspector" id="matrixInspector" aria-live="polite">
+            <div class="inspector-status status-pareto" id="inspectorStatus">効率的だが不安定</div>
+            <h4 class="inspector-title" id="inspectorTitle">（協調, 協調）― 全員にとって最善の組</h4>
+            <p class="inspector-desc" id="inspectorDesc">
+              2人の合計利得は 6点（3＋3）で最大であり、パレート最適です。しかし相手が協調すると分かっているなら、自分だけ裏切りへ変えることで 3点 → 5点 へ利得を増やせます。
+            </p>
+            <div class="deviation-box" id="inspectorDeviation">
+              <strong>単独で手を変える動機：</strong> AもBも「裏切り」へ切り替えると得をするため、拘束力のない約束だけではこの状態は崩れます。
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p>
+        相手が協調しても裏切っても、自分にとっては「裏切り」の方が常に高い利得をもたらします（5＞3、かつ 1＞0）。このように相手の選択によらず常に最善となる手を<span class="term" tabindex="0" data-term="支配戦略">支配戦略</span>と呼びます<a class="cite" href="#s2">[S2]</a>。双方が支配戦略を選んだ結果である（裏切り, 裏切り）は、どちらかが単独で手を変えても損をする（1→0）ため安定した<span class="term" tabindex="0" data-term="ナッシュ均衡">ナッシュ均衡</span>になりますが、双方協調（3, 3）より明確に劣る結果に留まります<a class="cite" href="#s1">[S1]</a><a class="cite" href="#s2">[S2]</a>。公共財のただ乗り、軍拡競争、価格破壊競争など、多くの社会問題にこの構造が潜んでいます。
+      </p>
+    </section>
+
+    <!-- Section 2 -->
+    <section class="content-section" id="sec-repeated">
+      <div class="section-eyebrow">SECTION 02</div>
+      <h2>繰り返しゲームと協調の進化 ― 「未来の影」とノイズの罠</h2>
+      <p>
+        1回限りの取引では裏切りが合理的でも、同じ相手と何度もやり取りが続く「繰り返し囚人のジレンマ」では状況が一変します。将来また出会う可能性（ロバート・アクセルロッドの言う「未来の影」）が大きいほど、目先の裏切りより長期的な互恵関係の利益が上回るためです<a class="cite" href="#s4">[S4]</a><a class="cite" href="#s8">[S8]</a>。
+      </p>
+      <p>
+        1980年代初頭、政治学者のアクセルロッドは多様な戦略プログラムを総当たり戦で競わせるコンピュータトーナメントを実施しました（第1回：14戦略・各200ラウンド、第2回：62戦略）。両大会で優勝したのは、アナトール・ラパポートが提出したわずか数行の「<span class="term" tabindex="0" data-term="しっぺ返し戦略">しっぺ返し戦略</span>（Tit-for-Tat: TFT）」でした<a class="cite" href="#s8">[S8]</a>。
+      </p>
+
+      <div class="trait-grid">
+        <div class="trait-card">
+          <div class="trait-title">1. 善良（Nice）</div>
+          <div class="trait-desc">自分からは決して先に裏切らない。協調的な相手と出会ったとき、最初から高い報酬を積み上げられる<a class="cite" href="#s8">[S8]</a>。</div>
+        </div>
+        <div class="trait-card">
+          <div class="trait-title">2. 報復的（Retaliatory）</div>
+          <div class="trait-desc">相手が裏切ったら即座に裏切り返す。搾取を狙う戦略に「裏切っても得をしない」ことを知らしめる<a class="cite" href="#s8">[S8]</a>。</div>
+        </div>
+        <div class="trait-card">
+          <div class="trait-title">3. 寛容（Forgiving）</div>
+          <div class="trait-desc">相手が協調に戻れば直ちに協調へ復帰する。過去の裏切りを引きずって双方共倒れになるのを防ぐ<a class="cite" href="#s8">[S8]</a>。</div>
+        </div>
+        <div class="trait-card">
+          <div class="trait-title">4. 明快（Clear）</div>
+          <div class="trait-desc">ルールが単純で予測しやすい。相手が「協調すれば協調が返る」と素早く学習できる<a class="cite" href="#s8">[S8]</a>。</div>
+        </div>
+      </div>
+
+      <p>
+        しかし、現実の社会やシステムには「実行ミス」や「伝達エラー（ノイズ）」が存在します。ノイズのある環境で TFT 同士が対戦すると、たった1回の誤作動から交互に報復し合う無限ループ（エコー効果）に陥ります。これに対し、ノヴァクとジグムントの進化シミュレーションで注目されたのが、前回高利得（3点・5点）なら同じ手を続け、低利得（0点・1点）なら手を変える<span class="term" tabindex="0" data-term="パブロフ戦略">パブロフ戦略</span>（Win-Stay, Lose-Shift）です<a class="cite" href="#s10">[S10]</a>。下のシミュレーターでノイズの有無を切り替えて挙動の違いを確かめてみてください。
+      </p>
+
+      <div class="interactive-panel" aria-label="繰り返し囚人のジレンマ シミュレーター">
+        <div class="panel-header">
+          <h3 class="panel-title">繰り返し囚人のジレンマ・ミニシミュレーター（12ラウンド）</h3>
+          <span class="panel-hint">対戦カードとノイズを切り替えてステップ再生</span>
+        </div>
+
+        <div class="sim-toolbar sim-controls">
+          <div class="sim-group">
+            <label class="sim-label" for="matchupSelect">対戦カード：</label>
+            <select id="matchupSelect" class="sim-select">
+              <option value="tft-tft">しっぺ返し (A) vs しっぺ返し (B)</option>
+              <option value="pavlov-pavlov">パブロフ (A) vs パブロフ (B)</option>
+              <option value="tft-alld">しっぺ返し (A) vs 常時裏切り (B)</option>
+              <option value="tft-pavlov">しっぺ返し (A) vs パブロフ (B)</option>
+            </select>
+            <button type="button" id="noiseToggleBtn" class="sim-btn sim-btn-toggle" aria-pressed="false">
+              第4Rノイズ（Aの誤作動）：OFF
+            </button>
+          </div>
+
+          <div class="sim-group">
+            <button type="button" id="simPrevBtn" class="sim-btn">戻る</button>
+            <button type="button" id="simPlayBtn" class="sim-btn sim-btn-primary">自動再生</button>
+            <button type="button" id="simNextBtn" class="sim-btn">次へ</button>
+            <button type="button" id="simResetBtn" class="sim-btn">リセット</button>
+          </div>
+        </div>
+
+        <div class="sim-scoreboard">
+          <div class="score-card">
+            <div class="score-card-label" id="scoreLabelA">プレイヤーA 累積スコア</div>
+            <div class="score-card-val" id="scoreValA">3</div>
+          </div>
+          <div class="score-card">
+            <div class="score-card-label" id="scoreLabelB">プレイヤーB 累積スコア</div>
+            <div class="score-card-val" id="scoreValB">3</div>
+          </div>
+          <div class="score-card">
+            <div class="score-card-label">現在ラウンド</div>
+            <div class="score-card-val" id="roundCounter">1 / 12</div>
+          </div>
+        </div>
+
+        <div class="scroll-wrap">
+          <div class="rounds-track" id="roundsTrack" role="list" aria-label="ラウンド履歴"></div>
+        </div>
+
+        <div class="sim-narration" id="simNarration" aria-live="polite"></div>
+      </div>
+
+      <p>
+        注目すべき点として、しっぺ返し戦略は個別の1対1対戦で相手に勝ち越すことは一度もありません（せいぜい引き分け）<a class="cite" href="#s8">[S8]</a>。それでも総当たり戦で優勝したのは、相手を打ち負かすのではなく、相手から協調を引き出して全体のパイを広げたためです。非ゼロサムの社会・システムでは「相対的な勝ち負け」と「絶対的な成果の最大化」が別物であることがわかります。
+      </p>
+    </section>
+
+    <!-- Section 3 -->
+    <section class="content-section" id="sec-mechanism">
+      <div class="section-eyebrow">SECTION 03</div>
+      <h2>メカニズムデザイン（逆ゲーム理論） ― インセンティブを逆算設計する</h2>
+      <p>
+        従来のゲーム理論は「与えられたルールのもとで何が起きるか」を分析する順問題でした。これに対し、レオニード・ハーヴィッツ、エリック・マスキン、ロジャー・マイヤーソン（2007年ノーベル経済学賞）が体系化した<span class="term" tabindex="0" data-term="メカニズムデザイン">メカニズムデザイン</span>は、「望ましい社会的・経済的目標を達成するために、どのようなルールを設計すべきか」を問う<strong>逆ゲーム理論</strong>です<a class="cite" href="#s5">[S5]</a>。
+      </p>
+
+      <div class="diagram-card">
+        <div class="scroll-wrap">
+          <svg viewBox="0 0 880 300" width="880" height="300" role="img" aria-label="順ゲーム理論とメカニズムデザインの思考の反転">
+            <defs>
+              <marker id="arrowIndigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#4F46E5"/>
+              </marker>
+              <marker id="arrowEmerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#10B981"/>
+              </marker>
+            </defs>
+
+            <!-- Row 1: Forward Game Theory -->
+            <rect x="16" y="18" width="848" height="114" rx="12" fill="#F7F7F8" stroke="#E4E4E7" stroke-width="1.5"/>
+            <text x="36" y="44" font-size="13" font-weight="700" fill="#52525B">従来のゲーム理論（順問題：予測・分析）</text>
+
+            <rect x="36" y="60" width="210" height="54" rx="8" fill="#FFFFFF" stroke="#D4D4D8" stroke-width="1.5"/>
+            <text x="141" y="83" text-anchor="middle" font-size="14" font-weight="700" fill="#18181B">既存のルール・制度</text>
+            <text x="141" y="102" text-anchor="middle" font-size="12" fill="#71717A">利得表・情報構造は固定</text>
+
+            <line x1="252" y1="87" x2="320" y2="87" stroke="#4F46E5" stroke-width="2" marker-end="url(#arrowIndigo)"/>
+
+            <rect x="330" y="60" width="220" height="54" rx="8" fill="#FFFFFF" stroke="#D4D4D8" stroke-width="1.5"/>
+            <text x="440" y="83" text-anchor="middle" font-size="14" font-weight="700" fill="#18181B">プレイヤーの利己的行動</text>
+            <text x="440" y="102" text-anchor="middle" font-size="12" fill="#71717A">私的情報を隠す・戦略的操作</text>
+
+            <line x1="556" y1="87" x2="624" y2="87" stroke="#4F46E5" stroke-width="2" marker-end="url(#arrowIndigo)"/>
+
+            <rect x="634" y="60" width="210" height="54" rx="8" fill="#EEF2FF" stroke="#4F46E5" stroke-width="1.5"/>
+            <text x="739" y="83" text-anchor="middle" font-size="14" font-weight="700" fill="#4F46E5">均衡（結果）を予測</text>
+            <text x="739" y="102" text-anchor="middle" font-size="12" fill="#4338CA">非効率な均衡が起きうる</text>
+
+            <!-- Row 2: Mechanism Design -->
+            <rect x="16" y="152" width="848" height="130" rx="12" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1.5"/>
+            <text x="36" y="178" font-size="13" font-weight="700" fill="#047857">メカニズムデザイン（逆問題：制度・システム設計）</text>
+
+            <rect x="36" y="194" width="210" height="68" rx="8" fill="#FFFFFF" stroke="#10B981" stroke-width="1.5"/>
+            <text x="141" y="218" text-anchor="middle" font-size="14" font-weight="700" fill="#047857">望ましい社会目標</text>
+            <text x="141" y="237" text-anchor="middle" font-size="12" fill="#52525B">効率配分・安定マッチング</text>
+            <text x="141" y="253" text-anchor="middle" font-size="12" fill="#52525B">・収益最大化など</text>
+
+            <line x1="252" y1="228" x2="320" y2="228" stroke="#10B981" stroke-width="2" marker-end="url(#arrowEmerald)"/>
+
+            <rect x="330" y="194" width="220" height="68" rx="8" fill="#FFFFFF" stroke="#10B981" stroke-width="1.5"/>
+            <text x="440" y="218" text-anchor="middle" font-size="14" font-weight="700" fill="#18181B">誘因両立的なルール設計</text>
+            <text x="440" y="237" text-anchor="middle" font-size="12" fill="#52525B">「正直に振る舞うのが最も得」</text>
+            <text x="440" y="253" text-anchor="middle" font-size="12" fill="#52525B">になるインセンティブ構造</text>
+
+            <line x1="556" y1="228" x2="624" y2="228" stroke="#10B981" stroke-width="2" marker-end="url(#arrowEmerald)"/>
+
+            <rect x="634" y="194" width="210" height="68" rx="8" fill="#FFFFFF" stroke="#10B981" stroke-width="1.5"/>
+            <text x="739" y="218" text-anchor="middle" font-size="14" font-weight="700" fill="#18181B">現実の社会インフラ</text>
+            <text x="739" y="237" text-anchor="middle" font-size="12" fill="#52525B">電波オークション（SMRA）</text>
+            <text x="739" y="253" text-anchor="middle" font-size="12" fill="#52525B">腎臓交換・研修医配属</text>
+          </svg>
+        </div>
+        <div class="diagram-caption">図1：順ゲーム理論（ルールから均衡を予測）とメカニズムデザイン（目標からルールを逆算設計）の対比 [S5][S6][S7]</div>
+      </div>
+
+      <p>
+        制度設計の最大の障壁は<strong>情報の非対称性</strong>です。設計者は参加者の「本当の評価額」や「本当のコスト」を知らないため、素朴なルールでは参加者が嘘をついて得をしようとします<a class="cite" href="#s5">[S5]</a>。ここで鍵となるのが2つの概念です。
+      </p>
+      <ul>
+        <li><strong><span class="term" tabindex="0" data-term="誘因両立性">誘因両立性</span>（Incentive Compatibility）</strong>：参加者が自分の利益を追求した結果として、正直に私的情報を申告したり、設計者の意図通りに振る舞ったりすることが最適になる性質<a class="cite" href="#s5">[S5]</a>。</li>
+        <li><strong><span class="term" tabindex="0" data-term="顕示原理">顕示原理</span>（Revelation Principle）</strong>：どんなに複雑な戦略的ルールで達成できる成果でも、全員が正直に申告する「直接メカニズム」で同じ成果を達成できるという定理。これにより設計者は、膨大なルール案の中から「正直申告が最適になる仕組み」だけに絞って探索できます<a class="cite" href="#s5">[S5]</a>。</li>
+      </ul>
+
+      <p>
+        この理論は社会実装で大きな成果を上げています。お金による取引が禁じられる・機能しにくい市場では、アルヴィン・ロスとロイド・シャプレーの<strong>安定マッチング理論</strong>（ゲール＝シャプレーの受入保留アルゴリズム）が米国の研修医配属（NRMP）や腎臓交換ネットワーク、公立学校選択制に応用されました<a class="cite" href="#s6">[S6]</a>。また、価値が相互に依存する電波周波数の割当では、最も過大評価した者が落札して損をする「勝者の呪い」を抑えるため、ポール・ミルグロムとロバート・ウィルソンが<strong>同時多ラウンドオークション（SMRA）</strong>を考案し、各国の通信インフラ整備に採用されています<a class="cite" href="#s7">[S7]</a>。
+      </p>
+
+      <details class="accordion">
+        <summary>身近な誘因両立性の例：「ケーキ分割法（Divide and Choose）」</summary>
+        <div class="accordion-body">
+          <p>
+            2人の子どもで1つのケーキを公平に分けたいとき、親が「均等に分けなさい」と命令しても、切る側が大きい方を取りたがる誘因が残ります。そこで<strong>「Aがケーキを2つに切り、Bが先に好きな方を選ぶ」</strong>というルールに変えます<a class="cite" href="#s5">[S5]</a>。
+          </p>
+          <p>
+            するとAは「不均等に切ればBが大きい方を選び、自分は小さい方しか残らない」と理解するため、自己利益の追求（自分が得られる最小分を最大化する行動）だけで、正確に半分に切ることが最適戦略になります。善意や監視に頼らず、ルール構造だけで望ましい行動を引き出すのがメカニズムデザインの核心です。
+          </p>
+        </div>
+      </details>
+    </section>
+
+    <!-- Section 4 -->
+    <section class="content-section" id="sec-agt">
+      <div class="section-eyebrow">SECTION 04</div>
+      <h2>アルゴリズム的ゲーム理論 ― ネットワークとWebインフラの設計</h2>
+      <p>
+        1990年代末から2000年代にかけて、インターネットの経路制御やWeb検索広告のように「中央管理者が全ユーザーの行動を強制できず、かつ計算量（アルゴリズム）の制約もある大規模システム」が増えたことで、計算機科学と経済学が融合した<strong>アルゴリズム的ゲーム理論（AGT）</strong>が発展しました<a class="cite" href="#s9">[S9]</a>。
+      </p>
+
+      <h3>道路を増やすと全員が遅くなる：<span class="term" tabindex="0" data-term="ブライスのパラドックス">ブライスのパラドックス</span>と<span class="term" tabindex="0" data-term="無秩序の代償">無秩序の代償</span></h3>
+      <p>
+        1968年にディートリッヒ・ブライスが示した逆説は、分散システム設計の落とし穴を鮮やかに示しています。スタートからゴールへ移動する交通網に、所要時間ゼロの便利なショートカット道路を追加したはずなのに、各ドライバーが利己的に最短経路を選んだ結果、全員の移動時間が悪化します<a class="cite" href="#s9">[S9]</a>。
+      </p>
+
+      <div class="diagram-card">
+        <div class="scroll-wrap">
+          <svg viewBox="0 0 880 310" width="880" height="310" role="img" aria-label="ブライスのパラドックス：ショートカット追加前と追加後の所要時間比較">
+            <defs>
+              <marker id="arrGray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#71717A"/>
+              </marker>
+              <marker id="arrWarn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#D97706"/>
+              </marker>
+            </defs>
+
+            <!-- Left Panel: Before -->
+            <rect x="14" y="14" width="414" height="282" rx="12" fill="#F7F7F8" stroke="#E4E4E7" stroke-width="1.5"/>
+            <text x="34" y="42" font-size="14" font-weight="700" fill="#18181B">追加前：上下ルートへ 50% ずつ分散</text>
+            <text x="34" y="62" font-size="12" fill="#52525B">※ 混雑道路の所要時間 = 利用割合 x、定数道路 = 1</text>
+
+            <!-- Edges Left -->
+            <line x1="88" y1="158" x2="190" y2="104" stroke="#4F46E5" stroke-width="3" marker-end="url(#arrGray)"/>
+            <line x1="250" y1="104" x2="348" y2="154" stroke="#4F46E5" stroke-width="3" marker-end="url(#arrGray)"/>
+            <line x1="88" y1="168" x2="190" y2="222" stroke="#4F46E5" stroke-width="3" marker-end="url(#arrGray)"/>
+            <line x1="250" y1="222" x2="348" y2="172" stroke="#4F46E5" stroke-width="3" marker-end="url(#arrGray)"/>
+
+            <!-- Edge Labels Left (placed cleanly outside diagonal arrows) -->
+            <text x="128" y="96" text-anchor="end" font-size="12" font-weight="700" fill="#4F46E5">時間 = x (0.5)</text>
+            <text x="312" y="96" text-anchor="start" font-size="12" font-weight="600" fill="#52525B">時間 = 1.0</text>
+            <text x="128" y="236" text-anchor="end" font-size="12" font-weight="600" fill="#52525B">時間 = 1.0</text>
+            <text x="312" y="236" text-anchor="start" font-size="12" font-weight="700" fill="#4F46E5">時間 = x (0.5)</text>
+
+            <!-- Nodes Left -->
+            <circle cx="66" cy="163" r="24" fill="#FFFFFF" stroke="#18181B" stroke-width="2"/>
+            <text x="66" y="168" text-anchor="middle" font-size="13" font-weight="700" fill="#18181B">出発</text>
+
+            <circle cx="220" cy="96" r="22" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2"/>
+            <text x="220" y="101" text-anchor="middle" font-size="13" font-weight="700" fill="#4F46E5">A</text>
+
+            <circle cx="220" cy="230" r="22" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2"/>
+            <text x="220" y="235" text-anchor="middle" font-size="13" font-weight="700" fill="#4F46E5">B</text>
+
+            <circle cx="374" cy="163" r="24" fill="#FFFFFF" stroke="#18181B" stroke-width="2"/>
+            <text x="374" y="168" text-anchor="middle" font-size="13" font-weight="700" fill="#18181B">到着</text>
+
+            <!-- Result Left -->
+            <rect x="34" y="256" width="374" height="28" rx="6" fill="#ECFDF5" stroke="#A7F3D0"/>
+            <text x="221" y="275" text-anchor="middle" font-size="13" font-weight="700" fill="#047857">全員の所要時間：0.5 + 1.0 = 1.5（社会最適）</text>
+
+            <!-- Right Panel: After -->
+            <rect x="452" y="14" width="414" height="282" rx="12" fill="#FFFBEB" stroke="#FDE68A" stroke-width="1.5"/>
+            <text x="472" y="42" font-size="14" font-weight="700" fill="#92400E">追加後：全員が A→B 短絡路へ集中</text>
+            <text x="472" y="62" font-size="12" fill="#78350F">所要時間 0 の新道路（A→B）を追加したナッシュ均衡</text>
+
+            <!-- Edges Right -->
+            <line x1="526" y1="158" x2="628" y2="104" stroke="#D97706" stroke-width="4" marker-end="url(#arrWarn)"/>
+            <line x1="688" y1="104" x2="786" y2="154" stroke="#D4D4D8" stroke-width="2" stroke-dasharray="5 4"/>
+            <line x1="526" y1="168" x2="628" y2="222" stroke="#D4D4D8" stroke-width="2" stroke-dasharray="5 4"/>
+            <line x1="688" y1="222" x2="786" y2="172" stroke="#D97706" stroke-width="4" marker-end="url(#arrWarn)"/>
+            <line x1="658" y1="120" x2="658" y2="202" stroke="#DC2626" stroke-width="3.5" marker-end="url(#arrWarn)"/>
+
+            <!-- Edge Labels Right (placed cleanly outside diagonal arrows) -->
+            <text x="566" y="96" text-anchor="end" font-size="12" font-weight="700" fill="#B45309">時間 = x (1.0)</text>
+            <text x="750" y="96" text-anchor="start" font-size="12" fill="#71717A">未使用 (1.0)</text>
+            <text x="566" y="236" text-anchor="end" font-size="12" fill="#71717A">未使用 (1.0)</text>
+            <text x="750" y="236" text-anchor="start" font-size="12" font-weight="700" fill="#B45309">時間 = x (1.0)</text>
+            <text x="672" y="167" font-size="12" font-weight="700" fill="#DC2626">新道路 (0)</text>
+
+            <!-- Nodes Right -->
+            <circle cx="504" cy="163" r="24" fill="#FFFFFF" stroke="#18181B" stroke-width="2"/>
+            <text x="504" y="168" text-anchor="middle" font-size="13" font-weight="700" fill="#18181B">出発</text>
+
+            <circle cx="658" cy="96" r="22" fill="#FFFFFF" stroke="#D97706" stroke-width="2"/>
+            <text x="658" y="101" text-anchor="middle" font-size="13" font-weight="700" fill="#B45309">A</text>
+
+            <circle cx="658" cy="230" r="22" fill="#FFFFFF" stroke="#D97706" stroke-width="2"/>
+            <text x="658" y="235" text-anchor="middle" font-size="13" font-weight="700" fill="#B45309">B</text>
+
+            <circle cx="812" cy="163" r="24" fill="#FFFFFF" stroke="#18181B" stroke-width="2"/>
+            <text x="812" y="168" text-anchor="middle" font-size="13" font-weight="700" fill="#18181B">到着</text>
+
+            <!-- Result Right -->
+            <rect x="472" y="256" width="374" height="28" rx="6" fill="#FEF2F2" stroke="#FECACA"/>
+            <text x="659" y="275" text-anchor="middle" font-size="13" font-weight="700" fill="#B91C1C">全員の所要時間：1.0 + 0 + 1.0 = 2.0（33%悪化）</text>
+          </svg>
+        </div>
+        <div class="diagram-caption">図2：ブライスのパラドックス。全員が「出発→A→B→到着」を選ぶと、どのドライバーも別ルートへ移っても時間が縮まらないナッシュ均衡になる [S9]</div>
+      </div>
+
+      <p>
+        このように、利己的な分散行動によってシステム全体がどれだけ非効率になるかを測る指標が、クツピアスとパパディミトリウが提唱し、ティム・ラフガーデンらが体系化した<strong><span class="term" tabindex="0" data-term="無秩序の代償">無秩序の代償</span>（Price of Anarchy: PoA）</strong>です<a class="cite" href="#s9">[S9]</a>。上の例では、最悪ナッシュ均衡コスト（2.0）÷ 社会最適コスト（1.5）＝ <strong>4/3（約1.33）</strong> となります。
+      </p>
+
+      <h3>Web検索広告オークション：理論の美しさ（<span class="term" tabindex="0" data-term="VCG">VCG</span>）vs 実務の単純さ（<span class="term" tabindex="0" data-term="GSP">GSP</span>）</h3>
+      <p>
+        アルゴリズム的ゲーム理論のもう一つの代表例が、検索エンジンの連動型広告オークションです。理論的に理想とされる VCG と、初期の検索エンジン（Yahoo! や Google）が実際に採用した GSP の対比は、システム設計における「理論上の最適性」と「実装・説明のしやすさ」のトレードオフを象徴しています<a class="cite" href="#s9">[S9]</a>。
+      </p>
+
+      <div class="scroll-wrap">
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th>比較軸</th>
+              <th>VCG オークション（Vickrey-Clarke-Groves）</th>
+              <th>GSP オークション（一般化第2価格）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>支払額の決め方</strong></td>
+              <td>自分の参加によって「他の入札者に与えた機会損失（外部性）」の合計を支払う<a class="cite" href="#s9">[S9]</a>。</td>
+              <td>順位 <em>k</em> の広告枠の落札者が、すぐ下（<em>k+1</em>位）の入札額を支払う<a class="cite" href="#s9">[S9]</a>。</td>
+            </tr>
+            <tr>
+              <td><strong>正直入札の性質</strong></td>
+              <td><strong>支配戦略（耐戦略的）</strong>。真の評価額を正直に入札することが常に最善<a class="cite" href="#s9">[S9]</a>。</td>
+              <td><strong>耐戦略的ではない</strong>。複数枠ではあえて入札額を下げて順位を落とす方が得な場合がある<a class="cite" href="#s9">[S9]</a>。</td>
+            </tr>
+            <tr>
+              <td><strong>実務での評価・特徴</strong></td>
+              <td>社会厚生を最大化するが、支払額の計算根拠が広告主に直感的に伝わりにくい面がある。</td>
+              <td>ルールが直感的で導入しやすい。理論解析により、均衡での無秩序の代償（PoA）は実務上十分小さいことが示された<a class="cite" href="#s9">[S9]</a>。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 5 -->
+    <section class="content-section" id="sec-behavioral">
+      <div class="section-eyebrow">SECTION 05</div>
+      <h2>行動ゲーム理論からの批判と理論の限界</h2>
+      <p>
+        古典的なゲーム理論は、すべてのプレイヤーが無限の計算能力と完全な合理性を持つ経済人（ホモ・エコノミクス）であることを前提としています<a class="cite" href="#s10">[S10]</a>。しかし、実際の人間を対象とした実験では、理論予測と大きく異なる行動が繰り返し観測されています。
+      </p>
+      <p>
+        代表的な例が<strong><span class="term" tabindex="0" data-term="最後通牒ゲーム">最後通牒ゲーム</span>（Ultimatum Game）</strong>です。提案者が100ドルの分配案を提示し、応答者が受諾すればその通りに分配され、拒否すれば双方とも0ドルになります。古典理論では「応答者は0ドルより1ドルでも得なので受諾するはず。ゆえに提案者は最小額（1ドル）を提示する」と予測します。ところが実際の実験では、文化圏を問わず<strong>20〜30%未満の提示は「不公平だ」として拒否される</strong>ことが多く、提案者もそれを予見して<strong>40〜50%前後</strong>を提示する傾向が一貫して見られます<a class="cite" href="#s10">[S10]</a>。
+      </p>
+
+      <div class="vs-grid">
+        <div class="vs-card">
+          <div class="vs-card-head">古典的ゲーム理論の強みと役割</div>
+          <ul>
+            <li>完全合理性・自己利益最大化を仮定することで、制度やルールの「抜け穴」や構造的な誘因の歪みを鋭く抽出できる<a class="cite" href="#s1">[S1]</a>。</li>
+            <li>ソフトウェアやボット、金融アルゴリズムなど、感情を持たない自動エージェントの相互作用分析には特に有効。</li>
+            <li>現実をそのまま予言する法則というより、設計の破綻リスクを測る<strong>思考のベンチマーク</strong>として機能する<a class="cite" href="#s1">[S1]</a>。</li>
+          </ul>
+        </div>
+        <div class="vs-card">
+          <div class="vs-card-head">行動ゲーム理論が補う現実の視点</div>
+          <ul>
+            <li>人間は<span class="term" tabindex="0" data-term="限定合理性">限定合理性</span>（認知・記憶・計算時間の制約）のもとで、複雑な均衡計算の代わりに経験則（ヒューリスティック）を使う<a class="cite" href="#s10">[S10]</a>。</li>
+            <li>金銭的利得だけでなく、公平性・信頼・不公平への懲罰欲求といった社会的選好が意思決定を左右する<a class="cite" href="#s10">[S10]</a>。</li>
+            <li>制度設計では「理論上の誘因両立性」に加え、参加者がルールを直感的に理解し納得できるかも重要になる。</li>
+          </ul>
+        </div>
+      </div>
+
+      <details class="accordion">
+        <summary>
+          <span><span class="label-supplement">背景補足</span>AIマルチエージェント時代のインセンティブ設計</span>
+        </summary>
+        <div class="accordion-body">
+          <p>
+            ここまでの本文は経済学・計算機科学の確立された出典に基づく整理ですが、今後の展開として注目されるのが「自律的なAIエージェント同士の相互作用」です。
+          </p>
+          <p>
+            価格設定・交渉・リソース配分をAIエージェントが代行する環境では、人間のような公平性への配慮や計算疲労がない一方で、プロンプトや学習目標の設定次第で「暗黙の談合」や「予期せぬ報復ループ」が生じる可能性があります。人間中心のUX設計だけでなく、エージェント間のプロトコルや評価基準にメカニズムデザインの視点を取り入れる重要性が高まっています。
+          </p>
+        </div>
+      </details>
+    </section>
+
+    <!-- Closing -->
+    <section class="content-section" id="sec-closing">
+      <div class="section-eyebrow">CLOSING PERSPECTIVES</div>
+      <h2>社会とシステムを読み解くための4つの問い</h2>
+      <p>
+        ニュースで報じられる国際交渉や政策対立から、日々のプロダクト設計・組織のKPI設計まで、ゲーム理論のレンズを通すと「人の善悪」ではなく「構造」が見えてきます。問題に直面したとき、次の4つの問いを当ててみてください。
+      </p>
+      <div class="questions-grid">
+        <div class="question-card">
+          <div class="question-num">Q1</div>
+          <div class="question-title">それは「単発」か「繰り返し」か？</div>
+          <div class="question-desc">匿名の1回限りの場では裏切りが合理的になりやすい。履歴の可視化や継続的な関係性（「未来の影」）を設計に組み込めているか。</div>
+        </div>
+        <div class="question-card">
+          <div class="question-num">Q2</div>
+          <div class="question-title">誰が「正直に振る舞うと損をする」か？</div>
+          <div class="question-desc">善意やマナーに頼るルールは崩れやすい。参加者が自己利益で動いた結果、正直な申告や協調が最適になる誘因両立性を満たしているか。</div>
+        </div>
+        <div class="question-card">
+          <div class="question-num">Q3</div>
+          <div class="question-title">機能追加が「ブライスのパラドックス」を起こしていないか？</div>
+          <div class="question-desc">良かれと思って追加したショートカットや優遇措置が、全員の行動を変えて全体の混雑や品質低下を招いていないか。</div>
+        </div>
+        <div class="question-card">
+          <div class="question-num">Q4</div>
+          <div class="question-title">ノイズ（誤解・ミス）からの回復経路はあるか？</div>
+          <div class="question-desc">厳格すぎる自動ペナルティは1回の誤作動で報復ループを招く。人間やシステムのエラーを前提とした寛容さと回復手順が用意されているか。</div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="sources-section" id="sources">
+      <h2>出典一覧（調査基準日：2026-12-29）</h2>
+      <p style="font-size: 13.5px; color: var(--text-muted);">
+        本記事の事実関係・理論定義・ノーベル経済学賞の受賞理由は、以下の学術事典・公式機関・専門資料に基づいて整理しています。
+      </p>
+      <ul class="sources-list">
+        <li id="s1"><span class="source-id">[S1]</span>Game Theory / Stanford Encyclopedia of Philosophy (SEP) — <a href="https://plato.stanford.edu/entries/game-theory/" target="_blank" rel="noopener noreferrer">https://plato.stanford.edu/entries/game-theory/</a></li>
+        <li id="s2"><span class="source-id">[S2]</span>Prisoner's Dilemma / Stanford Encyclopedia of Philosophy (SEP) — <a href="https://plato.stanford.edu/entries/prisoner-dilemma/" target="_blank" rel="noopener noreferrer">https://plato.stanford.edu/entries/prisoner-dilemma/</a></li>
+        <li id="s3"><span class="source-id">[S3]</span>The Sveriges Riksbank Prize in Economic Sciences in Memory of Alfred Nobel 1994 (Harsanyi, Nash, Selten) / The Nobel Prize — <a href="https://www.nobelprize.org/prizes/economic-sciences/1994/summary/" target="_blank" rel="noopener noreferrer">https://www.nobelprize.org/prizes/economic-sciences/1994/summary/</a></li>
+        <li id="s4"><span class="source-id">[S4]</span>The Sveriges Riksbank Prize in Economic Sciences in Memory of Alfred Nobel 2005 (Aumann, Schelling) / The Nobel Prize — <a href="https://www.nobelprize.org/prizes/economic-sciences/2005/summary/" target="_blank" rel="noopener noreferrer">https://www.nobelprize.org/prizes/economic-sciences/2005/summary/</a></li>
+        <li id="s5"><span class="source-id">[S5]</span>The Sveriges Riksbank Prize in Economic Sciences in Memory of Alfred Nobel 2007 (Hurwicz, Maskin, Myerson) / The Nobel Prize — <a href="https://www.nobelprize.org/prizes/economic-sciences/2007/summary/" target="_blank" rel="noopener noreferrer">https://www.nobelprize.org/prizes/economic-sciences/2007/summary/</a></li>
+        <li id="s6"><span class="source-id">[S6]</span>The Sveriges Riksbank Prize in Economic Sciences in Memory of Alfred Nobel 2012 (Roth, Shapley) / The Nobel Prize — <a href="https://www.nobelprize.org/prizes/economic-sciences/2012/summary/" target="_blank" rel="noopener noreferrer">https://www.nobelprize.org/prizes/economic-sciences/2012/summary/</a></li>
+        <li id="s7"><span class="source-id">[S7]</span>The Sveriges Riksbank Prize in Economic Sciences in Memory of Alfred Nobel 2020 (Milgrom, Wilson) / The Nobel Prize — <a href="https://www.nobelprize.org/prizes/economic-sciences/2020/summary/" target="_blank" rel="noopener noreferrer">https://www.nobelprize.org/prizes/economic-sciences/2020/summary/</a></li>
+        <li id="s8"><span class="source-id">[S8]</span>Stability Concepts in Evolutionary Games (Supplement to Prisoner's Dilemma) / Stanford Encyclopedia of Philosophy (SEP) — <a href="https://plato.stanford.edu/entries/prisoner-dilemma/stability.html" target="_blank" rel="noopener noreferrer">https://plato.stanford.edu/entries/prisoner-dilemma/stability.html</a></li>
+        <li id="s9"><span class="source-id">[S9]</span>Algorithmic Game Theory (Braess's Paradox, Price of Anarchy, VCG &amp; GSP Auctions) / Tim Roughgarden — <a href="https://timroughgarden.org/" target="_blank" rel="noopener noreferrer">https://timroughgarden.org/</a></li>
+        <li id="s10"><span class="source-id">[S10]</span>Ultimatum Game &amp; Behavioral Game Theory / The Decision Lab — <a href="https://thedecisionlab.com/reference-guide/economics/ultimatum-game" target="_blank" rel="noopener noreferrer">https://thedecisionlab.com/reference-guide/economics/ultimatum-game</a></li>
+      </ul>
+    </footer>
+  </div>
+
+  <div id="tooltipPopover" class="tooltip-popover no-print" role="tooltip" aria-hidden="true">
+    <div class="tooltip-popover-head">
+      <span id="popTitle" class="tooltip-popover-title"></span>
+      <span id="popOrig" class="tooltip-popover-orig"></span>
+    </div>
+    <p id="popBody" class="tooltip-popover-body"></p>
+  </div>
+
+  <script>
+    (() => {
+      /* =====================================================================
+         1. Term Tooltip + Header ON/OFF Toggle
+         ===================================================================== */
+      const TERM_DICT = {
+        "ナッシュ均衡": {
+          orig: "Nash Equilibrium",
+          desc: "他のプレイヤーの戦略を固定したとき、どのプレイヤーも自分だけ戦略を変えても利得を改善できない安定した状態。"
+        },
+        "支配戦略": {
+          orig: "Dominant Strategy",
+          desc: "相手がどの戦略を選んでも、他の選択肢より常に高い利得をもたらす戦略。"
+        },
+        "パレート最適": {
+          orig: "Pareto Optimality",
+          desc: "誰かの利得を下げない限り、他の誰の利得も上げられない効率的な状態。"
+        },
+        "しっぺ返し戦略": {
+          orig: "Tit-for-Tat (TFT)",
+          desc: "初回は協調し、以降は相手が直前に選んだ手をそのまま返す互恵戦略。アクセルロッドの大会で連覇した。"
+        },
+        "パブロフ戦略": {
+          orig: "Win-Stay, Lose-Shift (WSLS)",
+          desc: "前回の利得が高ければ同じ手を続け、低ければ手を変える戦略。ノイズによる誤作動から回復しやすい。"
+        },
+        "メカニズムデザイン": {
+          orig: "Mechanism Design",
+          desc: "望ましい社会目標が参加者の利己的行動を通じて達成されるよう、ゲームのルールを逆算設計する理論（逆ゲーム理論）。"
+        },
+        "誘因両立性": {
+          orig: "Incentive Compatibility",
+          desc: "参加者が自分の利益を追求した結果、正直に私的情報を申告したり設計者の意図通りに振る舞ったりすることが最適になる性質。"
+        },
+        "顕示原理": {
+          orig: "Revelation Principle",
+          desc: "複雑な戦略的ルールで達成可能な成果は、全員が正直に申告する直接メカニズムでも同等に達成できるという基本定理。"
+        },
+        "無秩序の代償": {
+          orig: "Price of Anarchy (PoA)",
+          desc: "利己的行動による最悪のナッシュ均衡コストと、中央管理による社会最適コストの比率。"
+        },
+        "ブライスのパラドックス": {
+          orig: "Braess's Paradox",
+          desc: "交通網やネットワークに新しい経路を追加すると、利己的な経路選択の結果として全員の所要時間が悪化する逆説。"
+        },
+        "VCG": {
+          orig: "Vickrey-Clarke-Groves Auction",
+          desc: "落札者が自分の参加によって他者に与えた機会損失を支払うことで、正直入札を支配戦略にするオークション方式。"
+        },
+        "GSP": {
+          orig: "Generalized Second-Price Auction",
+          desc: "1位の広告枠の落札者が2位の入札額を支払う検索広告オークション方式。直感的だが正直入札は支配戦略ではない。"
+        },
+        "最後通牒ゲーム": {
+          orig: "Ultimatum Game",
+          desc: "提案者の分配案を応答者が拒否すると双方ゼロになる実験ゲーム。人間の公平性選好や不公平への報復傾向を示す。"
+        },
+        "限定合理性": {
+          orig: "Bounded Rationality",
+          desc: "現実の人間は認知能力・記憶・計算時間に限界があり、完全な最適化ではなく経験則で判断するという概念。"
+        }
+      };
+
+      const tooltipToggle = document.getElementById("tooltipToggle");
+      const tooltipToggleState = document.getElementById("tooltipToggleState");
+      const popover = document.getElementById("tooltipPopover");
+      const popTitle = document.getElementById("popTitle");
+      const popOrig = document.getElementById("popOrig");
+      const popBody = document.getElementById("popBody");
+
+      let tooltipsEnabled = true;
+      let activeTermEl = null;
+
+      function hideTooltip() {
+        if (!popover) return;
+        popover.classList.remove("is-visible");
+        popover.setAttribute("aria-hidden", "true");
+        activeTermEl = null;
+      }
+
+      function positionTooltip(targetEl) {
+        const rect = targetEl.getBoundingClientRect();
+        const popRect = popover.getBoundingClientRect();
+        const margin = 12;
+
+        let left = rect.left + rect.width / 2 - popRect.width / 2;
+        if (left < margin) left = margin;
+        if (left + popRect.width > window.innerWidth - margin) {
+          left = window.innerWidth - popRect.width - margin;
+        }
+
+        let top = rect.top - popRect.height - 10;
+        if (top < margin) {
+          top = rect.bottom + 10;
+        }
+        if (top + popRect.height > window.innerHeight - margin) {
+          top = Math.max(margin, window.innerHeight - popRect.height - margin);
+        }
+
+        popover.style.left = Math.round(left) + "px";
+        popover.style.top = Math.round(top) + "px";
+      }
+
+      function showTooltip(targetEl) {
+        if (!tooltipsEnabled || !popover) return;
+        const key = targetEl.getAttribute("data-term");
+        const entry = TERM_DICT[key];
+        if (!entry) return;
+
+        activeTermEl = targetEl;
+        popTitle.textContent = key;
+        popOrig.textContent = entry.orig || "";
+        popBody.textContent = entry.desc || "";
+
+        popover.classList.add("is-visible");
+        popover.setAttribute("aria-hidden", "false");
+        positionTooltip(targetEl);
+      }
+
+      if (tooltipToggle) {
+        tooltipToggle.addEventListener("click", () => {
+          tooltipsEnabled = !tooltipsEnabled;
+          document.body.classList.toggle("tooltips-off", !tooltipsEnabled);
+          tooltipToggle.setAttribute("aria-pressed", tooltipsEnabled ? "true" : "false");
+          if (tooltipToggleState) {
+            tooltipToggleState.textContent = tooltipsEnabled ? "ON" : "OFF";
+          }
+          if (!tooltipsEnabled) hideTooltip();
+        });
+      }
+
+      document.querySelectorAll(".term[data-term]").forEach((el) => {
+        el.addEventListener("mouseenter", () => showTooltip(el));
+        el.addEventListener("mouseleave", () => {
+          if (activeTermEl === el) hideTooltip();
+        });
+        el.addEventListener("focus", () => showTooltip(el));
+        el.addEventListener("blur", () => {
+          if (activeTermEl === el) hideTooltip();
+        });
+        el.addEventListener("click", (e) => {
+          if (!tooltipsEnabled) return;
+          e.stopPropagation();
+          if (activeTermEl === el && popover.classList.contains("is-visible")) {
+            hideTooltip();
+          } else {
+            showTooltip(el);
+          }
+        });
+      });
+
+      document.addEventListener("click", (e) => {
+        if (activeTermEl && !e.target.closest(".term")) hideTooltip();
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") hideTooltip();
+      });
+
+      window.addEventListener("scroll", () => {
+        if (activeTermEl && popover.classList.contains("is-visible")) {
+          positionTooltip(activeTermEl);
+        }
+      }, { passive: true });
+
+      window.addEventListener("resize", () => {
+        if (activeTermEl && popover.classList.contains("is-visible")) {
+          positionTooltip(activeTermEl);
+        }
+      });
+
+      /* =====================================================================
+         2. Prisoner's Dilemma Payoff Matrix Explorer
+         ===================================================================== */
+      const CELL_INFO = {
+        CC: {
+          status: "効率的だが不安定",
+          statusClass: "status-pareto",
+          title: "（協調, 協調）― 全員にとって最善の組",
+          desc: "2人の合計利得は 6点（3＋3）で最大であり、パレート最適です。しかし相手が協調すると分かっているなら、自分だけ裏切りへ変えることで 3点 → 5点 へ利得を増やせます。",
+          deviation: "単独で手を変える動機：AもBも「裏切り」へ切り替えると得をするため、拘束力のない約束だけではこの状態は崩れます。"
+        },
+        CD: {
+          status: "不安定（Aが即座に裏切りへ移動）",
+          statusClass: "status-unstable",
+          title: "（協調, 裏切り）― Bが単独で最大利得を得る状態",
+          desc: "Bは最高点（5点／懲役0年）を得ますが、協調したAは最悪の結果（0点／懲役10年）を受けます。",
+          deviation: "単独で手を変える動機：Aが「協調→裏切り」へ変えれば 0点 → 1点（10年→5年）へ改善できるため、この状態は維持されません。"
+        },
+        DC: {
+          status: "不安定（Bが即座に裏切りへ移動）",
+          statusClass: "status-unstable",
+          title: "（裏切り, 協調）― Aが単独で最大利得を得る状態",
+          desc: "Aは最高点（5点／懲役0年）を得ますが、協調したBは最悪の結果（0点／懲役10年）を受けます。",
+          deviation: "単独で手を変える動機：Bが「協調→裏切り」へ変えれば 0点 → 1点（10年→5年）へ改善できるため、この状態は維持されません。"
+        },
+        DD: {
+          status: "安定だが非効率（唯一のナッシュ均衡）",
+          statusClass: "status-nash",
+          title: "（裏切り, 裏切り）― 誰も単独では抜け出せない均衡",
+          desc: "合計利得は 2点（1＋1）と双方協調（6点）より大きく劣ります。しかし相手が裏切っている限り、自分だけ協調へ変えると 1点 → 0点（5年→10年）とさらに悪化します。",
+          deviation: "単独で手を変える動機：AにもBにも単独で手を変える動機がありません。これが「安定性」と「効率性」のズレです。"
+        }
+      };
+
+      const cellButtons = document.querySelectorAll(".payoff-cell-btn");
+      const inspectorStatus = document.getElementById("inspectorStatus");
+      const inspectorTitle = document.getElementById("inspectorTitle");
+      const inspectorDesc = document.getElementById("inspectorDesc");
+      const inspectorDeviation = document.getElementById("inspectorDeviation");
+
+      cellButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const key = btn.getAttribute("data-cell");
+          const info = CELL_INFO[key];
+          if (!info) return;
+
+          cellButtons.forEach((b) => b.classList.remove("is-active"));
+          btn.classList.add("is-active");
+
+          inspectorStatus.textContent = info.status;
+          inspectorStatus.className = "inspector-status " + info.statusClass;
+          inspectorTitle.textContent = info.title;
+          inspectorDesc.textContent = info.desc;
+          inspectorDeviation.innerHTML = "<strong>" + info.deviation.split("：")[0] + "：</strong>" + info.deviation.split("：")[1];
+        });
+      });
+
+      /* =====================================================================
+         3. Iterated Prisoner's Dilemma Mini Simulator (12 Rounds)
+         ===================================================================== */
+      const TOTAL_ROUNDS = 12;
+      const PAYOFF = {
+        CC: [3, 3],
+        CD: [0, 5],
+        DC: [5, 0],
+        DD: [1, 1]
+      };
+
+      const STRATEGY_LABELS = {
+        tft: "しっぺ返し (TFT)",
+        pavlov: "パブロフ (WSLS)",
+        alld: "常時裏切り (AllD)"
+      };
+
+      function nextMove(strategy, myLast, oppLast, myLastScore) {
+        if (!myLast) return strategy === "alld" ? "D" : "C";
+        if (strategy === "alld") return "D";
+        if (strategy === "tft") return oppLast;
+        if (strategy === "pavlov") {
+          return myLastScore >= 3 ? myLast : (myLast === "C" ? "D" : "C");
+        }
+        return "C";
+      }
+
+      function computeRounds(stratA, stratB, noiseOn) {
+        const rounds = [];
+        let lastA = null;
+        let lastB = null;
+        let lastScoreA = 0;
+        let lastScoreB = 0;
+        let cumA = 0;
+        let cumB = 0;
+
+        for (let r = 1; r <= TOTAL_ROUNDS; r++) {
+          let moveA = nextMove(stratA, lastA, lastB, lastScoreA);
+          let moveB = nextMove(stratB, lastB, lastA, lastScoreB);
+          let noiseTriggered = false;
+
+          if (noiseOn && r === 4) {
+            moveA = moveA === "C" ? "D" : "C";
+            noiseTriggered = true;
+          }
+
+          const [ptA, ptB] = PAYOFF[moveA + moveB];
+          cumA += ptA;
+          cumB += ptB;
+
+          rounds.push({
+            round: r,
+            moveA,
+            moveB,
+            ptA,
+            ptB,
+            cumA,
+            cumB,
+            noiseTriggered
+          });
+
+          lastA = moveA;
+          lastB = moveB;
+          lastScoreA = ptA;
+          lastScoreB = ptB;
+        }
+        return rounds;
+      }
+
+      const matchupSelect = document.getElementById("matchupSelect");
+      const noiseToggleBtn = document.getElementById("noiseToggleBtn");
+      const simPrevBtn = document.getElementById("simPrevBtn");
+      const simPlayBtn = document.getElementById("simPlayBtn");
+      const simNextBtn = document.getElementById("simNextBtn");
+      const simResetBtn = document.getElementById("simResetBtn");
+      const scoreLabelA = document.getElementById("scoreLabelA");
+      const scoreLabelB = document.getElementById("scoreLabelB");
+      const scoreValA = document.getElementById("scoreValA");
+      const scoreValB = document.getElementById("scoreValB");
+      const roundCounter = document.getElementById("roundCounter");
+      const roundsTrack = document.getElementById("roundsTrack");
+      const simNarration = document.getElementById("simNarration");
+
+      let noiseEnabled = false;
+      let currentStep = 1;
+      let playTimer = null;
+      let currentRounds = [];
+
+      function stopAutoPlay() {
+        if (playTimer) {
+          clearInterval(playTimer);
+          playTimer = null;
+        }
+        if (simPlayBtn) simPlayBtn.textContent = "自動再生";
+      }
+
+      function getNarration(matchupKey, rData, noiseOn) {
+        const r = rData.round;
+        const mA = rData.moveA === "C" ? "協調" : "裏切り";
+        const mB = rData.moveB === "C" ? "協調" : "裏切り";
+        let head = `第${r}ラウンド：Aは「${mA}」、Bは「${mB}」（獲得 A:${rData.ptA}点 / B:${rData.ptB}点）。`;
+
+        if (rData.noiseTriggered) {
+          return head + "【ノイズ発生】Aは意図せず手が反転しました。次ラウンド以降の相手の反応に注目してください。";
+        }
+
+        if (matchupKey === "tft-tft") {
+          if (!noiseOn) {
+            return head + "ノイズがない環境では、双方の「善良」な性質により全12ラウンドで協調が維持されます（各36点）。";
+          }
+          if (r < 4) return head + "第3ラウンドまでは互いに協調を続けています。";
+          return head + "TFT同士は直前の手をそのまま返すため、第4ラウンドの1回の誤作動から交互に報復し合う「エコー効果（報復ループ）」から抜け出せなくなります。";
+        }
+
+        if (matchupKey === "pavlov-pavlov") {
+          if (!noiseOn) {
+            return head + "ノイズがなければ毎回高利得（3点）を得るため、同じ手（協調）を維持し続けます（各36点）。";
+          }
+          if (r < 4) return head + "第3ラウンドまでは双方協調が続いています。";
+          if (r === 5) return head + "第4ラウンドで0点だったBは手を変えて裏切り、5点だったAは裏切りを維持するため、第5ラウンドは双方裏切り（1点ずつ）になります。";
+          if (r === 6) return head + "【協調へ自動回復】第5ラウンドで双方とも低利得（1点）だったため、A・Bともに手を反転させて協調へ復帰します。これがパブロフ戦略のノイズ耐性です。";
+          return head + "第6ラウンドで協調へ復帰した後は、再び安定した高報酬（3点ずつ）を積み上げます。";
+        }
+
+        if (matchupKey === "tft-alld") {
+          if (r === 1) return head + "初回に協調したTFTを常時裏切りが搾取し、Bが5点を獲得します。";
+          return head + "第2ラウンド以降はTFTが即座に報復して裏切り続けるため、常時裏切りは1点ずつしか稼げず、協調ペア（3点/R）に大きく差をつけられます。";
+        }
+
+        if (matchupKey === "tft-pavlov") {
+          if (!noiseOn) return head + "ノイズがない環境では、TFTとパブロフは初回から協調を維持し続けます。";
+          if (r < 4) return head + "第3ラウンドまでは双方協調が続いています。";
+          return head + "ノイズ後、TFTは直前の相手の手を返し、パブロフは前回利得の大小で手を切り替えるため、数ラウンドの揺らぎを経て協調または再調整が起きます。";
+        }
+
+        return head;
+      }
+
+      function renderSimulator() {
+        const matchupKey = matchupSelect.value;
+        const [stratA, stratB] = matchupKey.split("-");
+        currentRounds = computeRounds(stratA, stratB, noiseEnabled);
+
+        scoreLabelA.textContent = "A：" + STRATEGY_LABELS[stratA];
+        scoreLabelB.textContent = "B：" + STRATEGY_LABELS[stratB];
+
+        const activeData = currentRounds[currentStep - 1];
+        scoreValA.textContent = activeData.cumA + " pt";
+        scoreValB.textContent = activeData.cumB + " pt";
+        roundCounter.textContent = currentStep + " / " + TOTAL_ROUNDS;
+
+        simPrevBtn.disabled = currentStep <= 1;
+        simNextBtn.disabled = currentStep >= TOTAL_ROUNDS;
+
+        roundsTrack.innerHTML = "";
+        currentRounds.forEach((rd) => {
+          const col = document.createElement("button");
+          col.type = "button";
+          col.className = "round-col";
+          if (rd.round > currentStep) col.classList.add("is-future");
+          if (rd.round === currentStep) col.classList.add("is-current");
+          if (rd.noiseTriggered) col.classList.add("is-noise");
+          col.setAttribute("aria-label", `第${rd.round}ラウンドへ移動`);
+
+          col.innerHTML = `
+            <div class="round-num">R${rd.round}${rd.noiseTriggered ? "!" : ""}</div>
+            <span class="move-pill ${rd.moveA === "C" ? "move-c" : "move-d"}">A:${rd.moveA === "C" ? "協" : "裏"}</span>
+            <span class="move-pill ${rd.moveB === "C" ? "move-c" : "move-d"}">B:${rd.moveB === "C" ? "協" : "裏"}</span>
+            <div class="round-pts">${rd.ptA}-${rd.ptB}</div>
+          `;
+
+          col.addEventListener("click", () => {
+            stopAutoPlay();
+            currentStep = rd.round;
+            renderSimulator();
+          });
+
+          roundsTrack.appendChild(col);
+        });
+
+        simNarration.textContent = getNarration(matchupKey, activeData, noiseEnabled);
+      }
+
+      if (matchupSelect) {
+        matchupSelect.addEventListener("change", () => {
+          stopAutoPlay();
+          currentStep = 1;
+          renderSimulator();
+        });
+
+        noiseToggleBtn.addEventListener("click", () => {
+          stopAutoPlay();
+          noiseEnabled = !noiseEnabled;
+          noiseToggleBtn.setAttribute("aria-pressed", noiseEnabled ? "true" : "false");
+          noiseToggleBtn.textContent = "第4Rノイズ（Aの誤作動）：" + (noiseEnabled ? "ON" : "OFF");
+          currentStep = noiseEnabled ? 6 : 1;
+          renderSimulator();
+        });
+
+        simPrevBtn.addEventListener("click", () => {
+          stopAutoPlay();
+          if (currentStep > 1) {
+            currentStep--;
+            renderSimulator();
+          }
+        });
+
+        simNextBtn.addEventListener("click", () => {
+          stopAutoPlay();
+          if (currentStep < TOTAL_ROUNDS) {
+            currentStep++;
+            renderSimulator();
+          }
+        });
+
+        simResetBtn.addEventListener("click", () => {
+          stopAutoPlay();
+          currentStep = 1;
+          renderSimulator();
+        });
+
+        simPlayBtn.addEventListener("click", () => {
+          if (playTimer) {
+            stopAutoPlay();
+            return;
+          }
+          if (currentStep >= TOTAL_ROUNDS) {
+            currentStep = 1;
+            renderSimulator();
+          }
+          simPlayBtn.textContent = "停止";
+          playTimer = setInterval(() => {
+            if (currentStep < TOTAL_ROUNDS) {
+              currentStep++;
+              renderSimulator();
+            } else {
+              stopAutoPlay();
+            }
+          }, 650);
+        });
+
+        renderSimulator();
+      }
+    })();
+  </script>
+</body>
+</html>

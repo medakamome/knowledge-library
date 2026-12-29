@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "2026-12-29_game-theory-society-and-systems",
+  "title": "ゲーム理論で読み解く社会とシステム：囚人のジレンマからメカニズムデザインまで",
+  "summary": "囚人のジレンマとナッシュ均衡から、繰り返しゲームにおける協調の進化（しっぺ返し戦略・パブロフ戦略）、ルールを逆算設計するメカニズムデザイン、Web広告や交通網を扱うアルゴリズム的ゲーム理論、行動ゲーム理論からの限界までを、インタラクティブな実験UIと図解で体系的に解説する。",
+  "category": "一般教養",
+  "tags": [
+    "ゲーム理論",
+    "メカニズムデザイン",
+    "囚人のジレンマ",
+    "ナッシュ均衡",
+    "アルゴリズム的ゲーム理論",
+    "行動経済学"
+  ],
+  "createdAt": "2026-12-29",
+  "updatedAt": "2026-12-29",
+  "registeredAt": "2026-12-29T12:45:05.319Z",
+  "path": "articles/2026-12-29_game-theory-society-and-systems/index.html",
+  "sourceUrl": null,
+  "sourceAuthor": null,
+  "theme": "explorable",
+  "origin": "learnforge",
+  "sourceRef": "2026-12-29_game-theory-society-and-systems",
+  "contentHash": "304bc7a340bd5e68aebfa407f484009820c16982b5a05597ef31a004cd148e6c",
+  "assets": []
+}
