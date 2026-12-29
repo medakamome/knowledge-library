@@ -1,0 +1,2564 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="blueprint">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lauren Tan（@poteto）の pstack 徹底解説：設計思想・内部メカニズム・全機能・実践ガイド</title>
+  <meta name="description" content="Lauren Tan（@poteto）が公開したAIコーディングエージェント用プラグイン pstack（v0.15.51）の概要・設計思想・内部メカニズム・全22プレイブック/36スキル/24原則・導入と実践手順を一次ソースから徹底解説。">
+  <meta name="keywords" content="pstack, Lauren Tan, poteto-mode, Cursor, Claude Code, AIエージェント, ワークフロー設計">
+  <meta name="learnforge:theme" content="blueprint">
+  <meta name="learnforge:profile" content="tech">
+  <meta name="learnforge:density" content="deep">
+  <meta name="learnforge:category" content="AI開発・エージェント設計">
+  <meta name="learnforge:source-type" content="topic-research">
+  <meta name="learnforge:date" content="2026-12-29">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "inLanguage": "ja",
+    "headline": "Lauren Tan（@poteto）の pstack 徹底解説：設計思想・内部メカニズム・全機能・実践ガイド",
+    "description": "Lauren Tan（@poteto）が公開したAIコーディングエージェント用プラグイン pstack（v0.15.51）の概要・設計思想・内部メカニズム・全22プレイブック/36スキル/24原則・導入と実践手順を一次ソースから徹底解説。",
+    "datePublished": "2026-12-29",
+    "articleSection": "AI開発・エージェント設計",
+    "keywords": [
+      "pstack",
+      "Lauren Tan",
+      "poteto-mode",
+      "Cursor",
+      "Claude Code",
+      "AIエージェント",
+      "ワークフロー設計"
+    ],
+    "isBasedOn": [
+      {
+        "@type": "CreativeWork",
+        "name": "pstack README.md (cursor/plugins)",
+        "url": "https://github.com/cursor/plugins/blob/main/pstack/README.md"
+      },
+      {
+        "@type": "CreativeWork",
+        "name": "pstack plugin.json (v0.15.51)",
+        "url": "https://github.com/cursor/plugins/blob/main/pstack/.cursor-plugin/plugin.json"
+      },
+      {
+        "@type": "CreativeWork",
+        "name": "poteto-mode SKILL.md",
+        "url": "https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/SKILL.md"
+      },
+      {
+        "@type": "CreativeWork",
+        "name": "The pstack guide",
+        "url": "https://github.com/cursor/plugins/blob/main/pstack/docs/guide/README.md"
+      },
+      {
+        "@type": "CreativeWork",
+        "name": "worker.md",
+        "url": "https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/worker.md"
+      },
+      {
+        "@type": "CreativeWork",
+        "name": "pstack in Claude Code",
+        "url": "https://github.com/cursor/plugins/blob/main/pstack/docs/harness/claude-code.md"
+      },
+      {
+        "@type": "CreativeWork",
+        "name": "setup-pstack SKILL.md",
+        "url": "https://github.com/cursor/plugins/blob/main/pstack/skills/setup-pstack/SKILL.md"
+      },
+      {
+        "@type": "CreativeWork",
+        "name": "Run work while you sleep",
+        "url": "https://github.com/cursor/plugins/blob/main/pstack/docs/guide/07-overnight.md"
+      },
+      {
+        "@type": "CreativeWork",
+        "name": "Recipes and pitfalls",
+        "url": "https://github.com/cursor/plugins/blob/main/pstack/docs/guide/10-recipes-and-pitfalls.md"
+      },
+      {
+        "@type": "CreativeWork",
+        "name": "no-prose SKILL.md",
+        "url": "https://github.com/cursor/plugins/blob/main/pstack/skills/no-prose/SKILL.md"
+      },
+      {
+        "@type": "CreativeWork",
+        "name": "Steer with principle names",
+        "url": "https://github.com/cursor/plugins/blob/main/pstack/docs/guide/08-principles.md"
+      }
+    ],
+    "additionalProperty": [
+      {
+        "@type": "PropertyValue",
+        "name": "learnforge:theme",
+        "value": "blueprint"
+      },
+      {
+        "@type": "PropertyValue",
+        "name": "learnforge:profile",
+        "value": "tech"
+      },
+      {
+        "@type": "PropertyValue",
+        "name": "learnforge:density",
+        "value": "deep"
+      },
+      {
+        "@type": "PropertyValue",
+        "name": "learnforge:sourceType",
+        "value": "topic-research"
+      }
+    ]
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root[data-theme="blueprint"] {
+      --bg-page: #F3F6FA;
+      --bg-grid: rgba(37, 99, 235, 0.07);
+      --bg-card: #FFFFFF;
+      --bg-subtle: #F8FAFC;
+      --bg-inspector: #0F172A;
+      --text-main: #0F172A;
+      --text-sub: #334155;
+      --text-muted: #475569;
+      --text-inspector: #E2E8F0;
+      --border-light: #E2E8F0;
+      --border-strong: #94A3B8;
+      --accent-primary: #2563EB;
+      --accent-primary-soft: #EFF6FF;
+      --accent-secondary: #EA580C;
+      --accent-secondary-soft: #FFF7ED;
+      --accent-success: #0F766E;
+      --accent-success-soft: #F0FDFA;
+      --accent-warn: #B45309;
+      --accent-warn-soft: #FFFBEB;
+      --font-heading: "Noto Sans JP", "BIZ UDPGothic", "Hiragino Kaku Gothic ProN", "Yu Gothic Medium", "Meiryo", system-ui, sans-serif;
+      --font-sans: "Noto Sans JP", "BIZ UDPGothic", "Hiragino Kaku Gothic ProN", "Yu Gothic Medium", "Meiryo", system-ui, sans-serif;
+      --font-mono: "JetBrains Mono", "Cascadia Mono", Consolas, "BIZ UDGothic", ui-monospace, monospace;
+      --radius-sm: 4px;
+      --radius-md: 8px;
+      --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.05), 0 4px 12px rgba(15, 23, 42, 0.03);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-page);
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-page);
+      background-image:
+        linear-gradient(to right, var(--bg-grid) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--bg-grid) 1px, transparent 1px);
+      background-size: 24px 24px;
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      font-size: 15.5px;
+      line-height: 1.85;
+      text-autospace: normal;
+      line-break: strict;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page-shell {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 28px 24px 80px;
+    }
+
+    h1, h2, h3, h4, .lead, .subtitle {
+      font-feature-settings: "palt" 1;
+      word-break: auto-phrase;
+      overflow-wrap: break-word;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: var(--font-heading);
+      color: var(--text-main);
+      margin-top: 0;
+    }
+
+    .keep-phrase {
+      display: inline-block;
+    }
+
+    p {
+      margin: 0 0 1.05em;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    a {
+      color: var(--accent-primary);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    code, pre, .mono-badge {
+      font-family: var(--font-mono);
+    }
+
+    code {
+      font-size: 0.88em;
+      background: #EEF2F7;
+      color: #0F172A;
+      padding: 1px 6px;
+      border-radius: var(--radius-sm);
+      border: 1px solid #DCE4EE;
+    }
+
+    /* Header & Utility Bar */
+    .doc-header {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-strong);
+      border-top: 4px solid var(--accent-primary);
+      border-radius: var(--radius-md);
+      padding: 26px 28px 24px;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 24px;
+    }
+
+    .utility-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px dashed var(--border-light);
+    }
+
+    .meta-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .spec-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-light);
+      background: var(--bg-subtle);
+      color: var(--text-sub);
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    .spec-pill .mono-badge {
+      color: var(--accent-primary);
+      font-weight: 700;
+      font-size: 12px;
+    }
+
+    .spec-pill.is-accent {
+      background: var(--accent-primary-soft);
+      border-color: #BFDBFE;
+      color: #1E40AF;
+    }
+
+    .spec-pill.is-orange {
+      background: var(--accent-secondary-soft);
+      border-color: #FED7AA;
+      color: #9A3412;
+    }
+
+    .doc-title {
+      font-size: clamp(24px, 3.2vw, 34px);
+      line-height: 1.32;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      margin-bottom: 10px;
+    }
+
+    .doc-subtitle {
+      font-size: 15.5px;
+      color: var(--text-sub);
+      margin-bottom: 20px;
+      line-height: 1.75;
+    }
+
+    /* Spec Counters */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .kpi-card {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-left: 3px solid var(--accent-primary);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+    }
+
+    .kpi-card.is-orange {
+      border-left-color: var(--accent-secondary);
+    }
+
+    .kpi-num {
+      font-family: var(--font-mono);
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.2;
+    }
+
+    .kpi-label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-sub);
+      margin-top: 2px;
+    }
+
+    .kpi-sub {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* TL;DR Box */
+    .tldr-box {
+      background: var(--accent-primary-soft);
+      border: 1px solid #BFDBFE;
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      margin-bottom: 18px;
+    }
+
+    .tldr-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #1E3A8A;
+    }
+
+    .tldr-list {
+      margin: 0;
+      padding-left: 20px;
+      color: var(--text-main);
+      font-size: 14.8px;
+    }
+
+    .tldr-list li {
+      margin-bottom: 6px;
+    }
+
+    .tldr-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    /* TOC Navigation */
+    .toc-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-light);
+    }
+
+    .toc-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-light);
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .toc-link:hover {
+      border-color: var(--accent-primary);
+      background: var(--accent-primary-soft);
+      color: #1E40AF;
+    }
+
+    .toc-num {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent-primary);
+    }
+
+    /* Sections */
+    .bp-section {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 26px 28px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .sec-head {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      padding-bottom: 12px;
+      margin-bottom: 18px;
+      border-bottom: 1.5px solid var(--border-light);
+    }
+
+    .sec-pin {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2px 9px;
+      border-radius: var(--radius-sm);
+      background: var(--accent-primary);
+      color: #FFFFFF;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .sec-pin.is-orange {
+      background: var(--accent-secondary);
+    }
+
+    .sec-title {
+      font-size: clamp(19px, 2.2vw, 23px);
+      font-weight: 700;
+      margin: 0;
+      line-height: 1.38;
+    }
+
+    h3.sub-title {
+      font-size: 17px;
+      font-weight: 700;
+      margin: 24px 0 10px;
+      padding-left: 10px;
+      border-left: 3px solid var(--accent-primary);
+    }
+
+    h3.sub-title.is-orange {
+      border-left-color: var(--accent-secondary);
+    }
+
+    /* Cards & Grids */
+    .card-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin: 14px 0;
+    }
+
+    .card-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin: 14px 0;
+    }
+
+    .spec-card {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+    }
+
+    .spec-card.is-highlight {
+      background: var(--accent-primary-soft);
+      border-color: #BFDBFE;
+    }
+
+    .spec-card.is-warn {
+      background: var(--accent-secondary-soft);
+      border-color: #FED7AA;
+    }
+
+    .card-tag {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent-primary);
+      background: var(--accent-primary-soft);
+      border: 1px solid #BFDBFE;
+      padding: 1px 7px;
+      border-radius: var(--radius-sm);
+      margin-bottom: 8px;
+    }
+
+    .card-tag.is-orange {
+      color: #9A3412;
+      background: var(--accent-secondary-soft);
+      border-color: #FED7AA;
+    }
+
+    .card-tag.is-teal {
+      color: #115E59;
+      background: var(--accent-success-soft);
+      border-color: #99F6E4;
+    }
+
+    .spec-card h4 {
+      font-size: 15.5px;
+      font-weight: 700;
+      margin: 0 0 6px;
+    }
+
+    .spec-card p, .spec-card ul {
+      font-size: 14px;
+      color: var(--text-sub);
+      margin: 0;
+    }
+
+    .spec-card ul {
+      padding-left: 18px;
+      margin-top: 6px;
+    }
+
+    .spec-card li {
+      margin-bottom: 4px;
+    }
+
+    /* Callouts */
+    .callout {
+      border: 1px solid var(--border-strong);
+      border-left: 4px solid var(--accent-primary);
+      background: var(--bg-subtle);
+      border-radius: var(--radius-sm);
+      padding: 14px 18px;
+      margin: 16px 0;
+      font-size: 14.5px;
+    }
+
+    .callout.is-supplement {
+      border-left-color: var(--accent-success);
+      background: var(--accent-success-soft);
+      border-color: #99F6E4;
+    }
+
+    .callout.is-warn {
+      border-left-color: var(--accent-secondary);
+      background: var(--accent-secondary-soft);
+      border-color: #FED7AA;
+    }
+
+    .callout-label {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 1px 8px;
+      border-radius: var(--radius-sm);
+      background: var(--accent-primary);
+      color: #FFFFFF;
+      margin-bottom: 6px;
+    }
+
+    .callout.is-supplement .callout-label {
+      background: var(--accent-success);
+    }
+
+    .callout.is-warn .callout-label {
+      background: var(--accent-secondary);
+    }
+
+    /* Tables */
+    .scroll-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin: 14px 0;
+    }
+
+    table.spec-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+    }
+
+    table.spec-table th,
+    table.spec-table td {
+      padding: 10px 13px;
+      border: 1px solid var(--border-light);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    table.spec-table thead th {
+      background: #EBF1F8;
+      color: var(--text-main);
+      font-weight: 700;
+      border-bottom: 1.5px solid var(--border-strong);
+      white-space: nowrap;
+    }
+
+    table.spec-table tbody tr:nth-child(even) {
+      background: #FAFCFF;
+    }
+
+    .col-key {
+      font-weight: 700;
+      color: var(--text-main);
+      white-space: nowrap;
+    }
+
+    /* Dark Inspector Code Blocks */
+    .inspector-box {
+      background: var(--bg-inspector);
+      color: var(--text-inspector);
+      border: 1px solid #1E293B;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      margin: 14px 0;
+    }
+
+    .inspector-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 14px;
+      background: #1E293B;
+      border-bottom: 1px solid #334155;
+      font-size: 12px;
+      color: #CBD5E1;
+    }
+
+    .inspector-head .mono-badge {
+      color: #93C5FD;
+      font-weight: 600;
+    }
+
+    .inspector-pre {
+      margin: 0;
+      padding: 14px 16px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      line-height: 1.65;
+      color: var(--text-inspector);
+      overflow-x: auto;
+      white-space: pre;
+    }
+
+    .inspector-pre code {
+      background: transparent;
+      border: none;
+      padding: 0;
+      color: inherit;
+      font-size: inherit;
+    }
+
+    /* Diagram Container */
+    .diagram-frame {
+      background: #FFFFFF;
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin: 16px 0;
+    }
+
+    .diagram-caption {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed var(--border-light);
+    }
+
+    .diagram-caption strong {
+      color: var(--text-main);
+    }
+
+    svg.bp-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      min-width: 720px;
+    }
+
+    /* Step Animation Controls & SVG States */
+    .sim-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-light);
+    }
+
+    .sim-btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .sim-btn {
+      padding: 6px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .sim-btn:hover {
+      background: var(--accent-primary-soft);
+      border-color: var(--accent-primary);
+    }
+
+    .sim-btn.is-primary {
+      background: var(--accent-primary);
+      border-color: var(--accent-primary);
+      color: #FFFFFF;
+    }
+
+    .sim-btn.is-primary:hover {
+      background: #1D4ED8;
+    }
+
+    .sim-status {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--accent-primary);
+      background: var(--accent-primary-soft);
+      padding: 4px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid #BFDBFE;
+    }
+
+    .sim-detail-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .sim-explain {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-left: 3px solid var(--accent-secondary);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+    }
+
+    .sim-explain-title {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+
+    .sim-explain-body {
+      font-size: 14px;
+      color: var(--text-sub);
+      margin: 0;
+    }
+
+    .sim-log {
+      background: var(--bg-inspector);
+      color: var(--text-inspector);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 1.6;
+      white-space: pre-wrap;
+      overflow-x: auto;
+    }
+
+    .sim-node {
+      cursor: pointer;
+      transition: opacity 0.2s ease;
+    }
+
+    .sim-node rect.node-box {
+      transition: fill 0.2s ease, stroke 0.2s ease, stroke-width 0.2s ease;
+    }
+
+    .sim-node.is-active rect.node-box {
+      fill: #EFF6FF;
+      stroke: #EA580C;
+      stroke-width: 2.5;
+    }
+
+    .sim-node.is-done rect.node-box {
+      fill: #F0FDFA;
+      stroke: #0F766E;
+      stroke-width: 1.8;
+    }
+
+    .sim-flow {
+      stroke: #CBD5E1;
+      stroke-width: 2;
+      fill: none;
+      transition: stroke 0.2s ease;
+    }
+
+    .sim-flow.is-active {
+      stroke: #EA580C;
+      stroke-width: 2.5;
+      stroke-dasharray: 7 5;
+      animation: dashFlow 0.9s linear infinite;
+    }
+
+    .sim-flow.is-done {
+      stroke: #0F766E;
+      stroke-width: 2;
+    }
+
+    @keyframes dashFlow {
+      from { stroke-dashoffset: 24; }
+      to { stroke-dashoffset: 0; }
+    }
+
+    /* Accordion */
+    details.accordion {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      margin: 12px 0;
+    }
+
+    details.accordion summary {
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--text-main);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    details.accordion summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.accordion summary::after {
+      content: "+ 開く";
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent-primary);
+      background: var(--accent-primary-soft);
+      border: 1px solid #BFDBFE;
+      padding: 2px 9px;
+      border-radius: var(--radius-sm);
+      flex-shrink: 0;
+    }
+
+    details.accordion[open] summary {
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    details.accordion[open] summary::after {
+      content: "- 閉じる";
+      color: #9A3412;
+      background: var(--accent-secondary-soft);
+      border-color: #FED7AA;
+    }
+
+    /* Checklist */
+    .checklist-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    .check-card {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-top: 3px solid var(--accent-primary);
+      border-radius: var(--radius-md);
+      padding: 15px 17px;
+    }
+
+    .check-card h4 {
+      font-size: 15px;
+      margin-bottom: 8px;
+    }
+
+    .check-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .check-list li {
+      position: relative;
+      padding-left: 22px;
+      margin-bottom: 7px;
+      font-size: 14px;
+      color: var(--text-sub);
+    }
+
+    .check-list li::before {
+      content: "[ ]";
+      position: absolute;
+      left: 0;
+      top: 0;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent-primary);
+    }
+
+    /* Citations */
+    .cite {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--accent-primary);
+      text-decoration: none;
+      margin-left: 2px;
+    }
+
+    .source-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      font-size: 13.5px;
+    }
+
+    .source-list li {
+      padding: 8px 0;
+      border-bottom: 1px dashed var(--border-light);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: baseline;
+    }
+
+    .source-list li:last-child {
+      border-bottom: none;
+    }
+
+    .src-id {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      color: var(--accent-primary);
+      min-width: 38px;
+    }
+
+    /* Tooltip UI (from docs/templates/tooltip-ui.html) */
+    .tooltip-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.16s ease, border-color 0.16s ease;
+    }
+
+    .tooltip-toggle-btn:hover {
+      background: var(--bg-subtle);
+    }
+
+    .tooltip-toggle-btn:focus-visible {
+      outline: 2px solid var(--accent-primary);
+      outline-offset: 2px;
+    }
+
+    .tooltip-toggle-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 34px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--accent-secondary);
+      color: #FFFFFF;
+    }
+
+    .tooltip-toggle-btn[aria-pressed="false"] .tooltip-toggle-pill {
+      background: var(--text-muted);
+    }
+
+    .term {
+      border-bottom: 1.5px dashed var(--accent-primary);
+      cursor: help;
+      padding-bottom: 1px;
+      border-radius: 2px;
+    }
+
+    .term::after {
+      content: "?";
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 14px;
+      height: 14px;
+      margin-left: 3px;
+      border-radius: 50%;
+      background: var(--accent-primary-soft);
+      color: var(--accent-primary);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      vertical-align: super;
+      line-height: 1;
+    }
+
+    .term:focus-visible {
+      outline: 2px solid var(--accent-primary);
+      outline-offset: 2px;
+    }
+
+    body.tooltips-off .term {
+      border-bottom: none;
+      cursor: auto;
+      padding-bottom: 0;
+    }
+
+    body.tooltips-off .term::after {
+      display: none;
+    }
+
+    .tooltip-popover {
+      position: fixed;
+      z-index: 9999;
+      max-width: min(350px, calc(100vw - 24px));
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-strong);
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.16);
+      color: var(--text-main);
+      font-size: 13.5px;
+      line-height: 1.65;
+      pointer-events: none;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(4px);
+      transition: opacity 0.14s ease, transform 0.14s ease, visibility 0.14s ease;
+    }
+
+    .tooltip-popover.is-visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .tooltip-popover-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+
+    .tooltip-popover-title {
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .tooltip-popover-orig {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .tooltip-popover-body {
+      margin: 0;
+      color: var(--text-sub);
+    }
+
+    /* Responsive */
+    @media (max-width: 820px) {
+      .kpi-grid,
+      .card-grid-3 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .card-grid-2,
+      .sim-detail-grid,
+      .checklist-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-shell {
+        padding: 16px 12px 56px;
+      }
+      .doc-header,
+      .bp-section {
+        padding: 18px 16px;
+      }
+      .kpi-grid,
+      .card-grid-3 {
+        grid-template-columns: 1fr;
+      }
+      .sec-head {
+        flex-direction: column;
+        gap: 6px;
+      }
+    }
+
+    @media print {
+      body {
+        background: #FFFFFF !important;
+        background-image: none !important;
+        color: #000000 !important;
+      }
+      .no-print,
+      .tooltip-toggle-btn,
+      .tooltip-popover,
+      .sim-controls,
+      .toc-nav {
+        display: none !important;
+      }
+      .doc-header,
+      .bp-section,
+      details.accordion {
+        box-shadow: none !important;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+
+    <!-- ==================== HEADER & TL;DR ==================== -->
+    <header class="doc-header">
+      <div class="utility-bar">
+        <div class="meta-badges">
+          <span class="spec-pill is-accent"><span class="mono-badge">SPEC</span> 徹底解説・保存版</span>
+          <span class="spec-pill"><span class="mono-badge">VERSION</span> pstack v0.15.51</span>
+          <span class="spec-pill"><span class="mono-badge">AS OF</span> 調査基準日 2026-12-29</span>
+          <span class="spec-pill is-orange"><span class="mono-badge">LICENSE</span> MIT / cursor/plugins</span>
+        </div>
+        <button
+          type="button"
+          id="tooltipToggle"
+          class="tooltip-toggle-btn no-print"
+          aria-pressed="true"
+          aria-label="専門用語ツールチップの表示を切り替え"
+        >
+          <span>用語ツールチップ</span>
+          <span id="tooltipToggleState" class="tooltip-toggle-pill">ON</span>
+        </button>
+      </div>
+
+      <h1 class="doc-title">
+        <span class="keep-phrase">Lauren Tan（@poteto）の</span><wbr><span class="keep-phrase"><code>pstack</code> 徹底解説</span><wbr><span class="keep-phrase">── 設計思想・</span><wbr><span class="keep-phrase">内部メカニズム・</span><wbr><span class="keep-phrase">全機能と実践ガイド</span>
+      </h1>
+      <p class="doc-subtitle">
+        <span class="keep-phrase">「速く進みたければ、まず深く潜れ」。</span><wbr><span class="keep-phrase">Meta・Netflix・Cursor で数百万行のコードを扱ってきた</span><wbr><span class="keep-phrase">React Core Team エンジニアが公開した</span><wbr><span class="keep-phrase">AI エージェント用プラグイン <code>pstack</code> の全貌を、</span><wbr><span class="keep-phrase">公式リポジトリの一次ソースから分解する。</span>
+      </p>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-num">22</div>
+          <div class="kpi-label">Playbooks（作業手順書）</div>
+          <div class="kpi-sub">調査・修正・開発・夜間自律まで</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-num">36</div>
+          <div class="kpi-label">Skills（機能・運用スキル）</div>
+          <div class="kpi-sub">設計・競争実装・敵対レビュー・形式検証</div>
+        </div>
+        <div class="kpi-card is-orange">
+          <div class="kpi-num">24</div>
+          <div class="kpi-label">Principles（判断原則）</div>
+          <div class="kpi-sub">5領域の基準と1行ステアリング語彙</div>
+        </div>
+        <div class="kpi-card is-orange">
+          <div class="kpi-num">2 + 1</div>
+          <div class="kpi-label">Subagents &amp; Automation</div>
+          <div class="kpi-sub">poteto-agent / Comment Sicko + benny</div>
+        </div>
+      </div>
+
+      <div class="tldr-box">
+        <div class="tldr-head"><span class="mono-badge">TL;DR</span> 30秒で掴む pstack の核心</div>
+        <ul class="tldr-list">
+          <li><strong>何者か</strong>：Lauren Tan（<code>@poteto</code>）が Cursor 公式プラグイン集（<code>cursor/plugins/pstack</code>、v0.15.51）として公開した MIT ライセンスの AI エージェント用エンジニアリング体系。Cursor に加え Claude Code 向けハーネス生成物（<code>harness/pstack/</code>）も公式同梱される<a class="cite" href="#src-1">[S1]</a><a class="cite" href="#src-2">[S2]</a><a class="cite" href="#src-7">[S7]</a>。</li>
+          <li><strong>何が新しいのか</strong>：AI に雑なコード（<span class="term" tabindex="0" data-term="Slop">Slop</span>）を量産させず、<strong>「順序（22 <span class="term" tabindex="0" data-term="Playbook">Playbook</span>）」「能力（36 Skill）」「判断（24 <span class="term" tabindex="0" data-term="Principle">Principle</span>）」</strong>の 3 層で行動を拘束する。親チャットと実装サブエージェントの<span class="term" tabindex="0" data-term="Review Separation">レビュー分離</span>、別ベンダーによる<span class="term" tabindex="0" data-term="Cross-Judge">クロス審判</span>、実サーフェスでの動作証明、繰り返しミスの構造化（コード・型・Lint 化）をシステムとして組み込んでいる<a class="cite" href="#src-3">[S3]</a><a class="cite" href="#src-10">[S10]</a><a class="cite" href="#src-11">[S11]</a>。</li>
+          <li><strong>どう使うか</strong>：初回に <code>/setup-pstack</code> でロール別のモデルと推論予算（<code>large</code> / <code>medium</code> / <code>small</code>）を設定し、普段は <code>/poteto-mode</code>（Claude Code は <code>/pstack:poteto-mode</code>）へ「目的と検証可能な完了条件」を渡すだけで最適な手順と下位スキルが自動起動する<a class="cite" href="#src-1">[S1]</a><a class="cite" href="#src-8">[S8]</a>。</li>
+        </ul>
+      </div>
+
+      <nav class="toc-nav no-print" aria-label="目次">
+        <a class="toc-link" href="#sec-1"><span class="toc-num">01</span>概要と設計思想</a>
+        <a class="toc-link" href="#sec-2"><span class="toc-num">02</span>3層アーキテクチャと所有権</a>
+        <a class="toc-link" href="#sec-3"><span class="toc-num">03</span>内部メカニズム（実行フロー・モデル・検証）</a>
+        <a class="toc-link" href="#sec-4"><span class="toc-num">04</span>全コンポーネント完全カタログ</a>
+        <a class="toc-link" href="#sec-5"><span class="toc-num">05</span>導入・使い方・ハーネス比較・落とし穴</a>
+        <a class="toc-link" href="#sec-6"><span class="toc-num">06</span>実務チェックリスト＆出典</a>
+      </nav>
+    </header>
+
+    <!-- ==================== SECTION 1: 概要と設計思想 ==================== -->
+    <section id="sec-1" class="bp-section">
+      <div class="sec-head">
+        <span class="sec-pin">SEC 01</span>
+        <h2 class="sec-title">概要と設計思想 ── なぜ「まず深く潜る」のか</h2>
+      </div>
+
+      <p>
+        <code>pstack</code> は、Meta（React Compiler を含む React Core Team）・Netflix・Cursor で数百万行規模のコードベースを保守してきた Lauren Tan（<code>@poteto</code>）が、日常の実装・レビュー・デバッグで使っているエージェント運用スキル一式をプラグインとして公開したものである<a class="cite" href="#src-1">[S1]</a>。2026年12月4日更新の <code>v0.15.51</code> 時点で、<code>cursor/plugins</code> リポジトリ（28,855 stars）直下の <code>pstack/</code> にホストされている<a class="cite" href="#src-2">[S2]</a>。
+      </p>
+      <p>
+        出発点は明確である。「AI が低品質な <span class="term" tabindex="0" data-term="Slop">Slop</span> コードを書きすぎる」という現場の課題に対し、著者自身が「20人のスロップ量産チームのように出荷したくない。品質のないスループットは目標にしない」と明言し、<strong>コード行数（LOC）を増やすのではなく、より少ないコードで高い品質を出す</strong>方向へ設計全体を振り切っている<a class="cite" href="#src-1">[S1]</a>。
+      </p>
+
+      <h3 class="sub-title">pstack を貫く 5 つの設計思想</h3>
+      <div class="card-grid-2">
+        <div class="spec-card is-highlight">
+          <span class="card-tag">PHILOSOPHY 01</span>
+          <h4>速く進みたければ、まず深く潜れ（Deep First）</h4>
+          <p>
+            <code>"If you want to go fast, go deep first."</code> が公式のモットーである。検証できないエージェントを並列化・ループ化しても、未確認の不具合が反復ごとに複利で積み上がるだけになる。まず 1 体のエージェントで徹底した検証と信頼を確立して初めて、複数体を安心して並列起動する <strong>Fearless Parallelism（恐れない並列化）</strong> が成立する<a class="cite" href="#src-1">[S1]</a><a class="cite" href="#src-9">[S9]</a>。
+          </p>
+        </div>
+        <div class="spec-card">
+          <span class="card-tag">PHILOSOPHY 02</span>
+          <h4>最良の仕様はコードである（No Planning Skills）</h4>
+          <p>
+            <code>pstack</code> に独立したプランニング用スキルが含まれない理由について、著者は「Cursor 本体に優れた Plan Mode があるが、私自身は事前の計画をあまり信じていない。最良の仕様はコードである」と述べる<a class="cite" href="#src-1">[S1]</a>。コードの裏付けがない抽象計画を敵対的レビューしても現実には起きないリスクを捏造しがちなため、実験で白黒つく分岐は質問せずプロトタイプを動かして決める<a class="cite" href="#src-3">[S3]</a><a class="cite" href="#src-10">[S10]</a>。
+          </p>
+        </div>
+        <div class="spec-card">
+          <span class="card-tag is-orange">PHILOSOPHY 03</span>
+          <h4>証拠のない完了報告を許さない（Prove It Works）</h4>
+          <p>
+            コンパイル成功やグリーンビルド、内部実装に依存したモックテストの通過を「完了の証拠」として認めない<a class="cite" href="#src-3">[S3]</a><a class="cite" href="#src-10">[S10]</a>。実アプリ・実コマンド・実データ上で再現と検証を行い、失敗→通過の生の出力や動画・スクリーンショットを添付する。通常テストでは届かない並行処理や状態遷移には <span class="term" tabindex="0" data-term="Formal Verification">形式検証</span>（TLA+ / Lean 4）へ引き上げる<a class="cite" href="#src-1">[S1]</a><a class="cite" href="#src-6">[S6]</a>。
+          </p>
+        </div>
+        <div class="spec-card">
+          <span class="card-tag is-teal">PHILOSOPHY 04</span>
+          <h4>教訓は散文ではなく構造へ埋め込む（No Prose）</h4>
+          <p>
+            エージェントに同じミスを指摘するたびに <code>AGENTS.md</code> へ文章を足しても、読み飛ばされた瞬間に破綻する。<code>pstack</code> では「アーキテクチャで不可能にする → 型・Lint・CI → 振る舞いテスト → 最後にドキュメント」の優先順で強制力を高め（<code>/correct</code>）、残った説明文さえ <span class="term" tabindex="0" data-term="Blinded Ablation">ブラインド・アブレーション</span> で効果が証明できなければ削除する（<code>/no-prose</code>）<a class="cite" href="#src-11">[S11]</a>。
+          </p>
+        </div>
+      </div>
+
+      <div class="spec-card is-warn">
+        <span class="card-tag is-orange">PHILOSOPHY 05</span>
+        <h4>迎合より率直さ（Candor over sycophancy）と「止めずに進める」自律境界</h4>
+        <p>
+          <code>poteto-mode</code> の Autonomy 規約には <strong>「No is an acceptable answer（No は許容される回答である）」</strong> と明記されている。スコープ追加や妥当性の薄いアプローチを提案された場合、迎合して追従するのではなく「その価値がない（this doesn't earn its place）」と率直に押し返す判断を求める<a class="cite" href="#src-3">[S3]</a>。同時に、やり直しがきく可逆な作業では人間へ確認を求めずに自律完遂して事後報告し、<strong>共有ブランチへの force-push・デプロイ・データ削除・顧客向け外部メッセージ送信といった不可逆操作でのみ必ず一時停止する</strong>境界線を引く<a class="cite" href="#src-3">[S3]</a><a class="cite" href="#src-5">[S5]</a>。
+        </p>
+      </div>
+
+      <h3 class="sub-title">従来の AI コーディングと pstack の対比</h3>
+      <div class="scroll-wrap">
+        <table class="spec-table">
+          <thead>
+            <tr>
+              <th>比較軸</th>
+              <th>従来の AI コーディング（素のチャット / 速度優先）</th>
+              <th>pstack（Deep First Engineering）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="col-key">最適化の対象</td>
+              <td>生成速度・コード行数（LOC）・一度の応答での網羅感</td>
+              <td>削除志向・最小変更・将来の保守者が負う認知負荷の最小化<a class="cite" href="#src-1">[S1]</a></td>
+            </tr>
+            <tr>
+              <td class="col-key">設計の決め方</td>
+              <td>最初にモデルが思いついた 1 案をそのまま実装し続ける</td>
+              <td>データ構造を先に命名（<code>/architect</code>）。分岐はプロトタイプや <code>/arena</code> で実物比較<a class="cite" href="#src-3">[S3]</a><a class="cite" href="#src-10">[S10]</a></td>
+            </tr>
+            <tr>
+              <td class="col-key">完了の証明</td>
+              <td>「修正しました」の自己申告、ビルド通過、モック多用の単体テスト</td>
+              <td>対象サーフェスでの再現→修正→再実行の生ログ・動画・測定値。必要なら TLA+/Lean 4<a class="cite" href="#src-6">[S6]</a><a class="cite" href="#src-10">[S10]</a></td>
+            </tr>
+            <tr>
+              <td class="col-key">レビュー構造</td>
+              <td>コードを書いた単一モデルがそのまま自己レビューして承認</td>
+              <td>親オーナーと実装サブエージェントの<span class="term" tabindex="0" data-term="Review Separation">レビュー分離</span>＋別ベンダーの <code>/interrogate</code> 攻撃検証<a class="cite" href="#src-6">[S6]</a><a class="cite" href="#src-10">[S10]</a></td>
+            </tr>
+            <tr>
+              <td class="col-key">ミスの再発防止</td>
+              <td>チャットで都度注意するか、<code>AGENTS.md</code> に注意書きを追記し続ける</td>
+              <td><code>/correct</code> で構造・型・Lint・テストへ昇格させ、<code>/no-prose</code> で冗長テキストを刈り込む<a class="cite" href="#src-11">[S11]</a></td>
+            </tr>
+            <tr>
+              <td class="col-key">モデルの使い方</td>
+              <td>全工程を単一モデルの既定設定で処理</td>
+              <td>ロール別にモデルと推論予算を割り当て、審判役には親と別ベンダーを自動選定<a class="cite" href="#src-8">[S8]</a><a class="cite" href="#src-10">[S10]</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 2: 全体アーキテクチャ ==================== -->
+    <section id="sec-2" class="bp-section">
+      <div class="sec-head">
+        <span class="sec-pin">SEC 02</span>
+        <h2 class="sec-title">全体アーキテクチャ ── 3層構造と所有権の分離</h2>
+      </div>
+
+      <p>
+        <code>pstack</code> の中身は単なるプロンプト集ではない。役割の異なる <strong>3 つのレイヤー（順序・能力・判断）</strong> と、親チャットから委譲先サブエージェントへ規約を漏れなく伝播させる <strong>所有権・実行制御アーキテクチャ</strong> で構成されている<a class="cite" href="#src-1">[S1]</a><a class="cite" href="#src-3">[S3]</a><a class="cite" href="#src-5">[S5]</a>。
+      </p>
+
+      <div class="diagram-frame">
+        <div class="diagram-caption">
+          <strong>図1：pstack 全体構成と所有権境界マップ（v0.15.51 一次ソース準拠）</strong>
+          <span class="mono-badge">ARCH-01 // STATIC SCHEMATIC</span>
+        </div>
+        <div class="scroll-wrap">
+          <svg class="bp-svg" viewBox="0 0 1020 530" role="img" aria-label="pstackの3層構造、親チャットオーナー、委譲サブエージェント、外部連携の関係図">
+            <defs>
+              <marker id="arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+              </marker>
+              <marker id="arr-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#EA580C"/>
+              </marker>
+              <marker id="arr-slate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748B"/>
+              </marker>
+            </defs>
+
+            <!-- Background Zone: Parent Chat Owner -->
+            <rect x="18" y="18" width="644" height="338" rx="8" fill="#F8FAFC" stroke="#2563EB" stroke-width="1.8" stroke-dasharray="6 4"/>
+            <rect x="32" y="8" width="300" height="22" rx="4" fill="#2563EB"/>
+            <text x="44" y="23" font-size="12" font-weight="700" fill="#FFFFFF">親チャット（Owner）：/poteto-mode</text>
+
+            <!-- User Prompt -->
+            <rect x="34" y="42" width="612" height="46" rx="6" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.5"/>
+            <text x="50" y="62" font-size="13" font-weight="700" fill="#1E3A8A">ユーザー入力（目的 ＋ 検証可能な完了条件）</text>
+            <text x="50" y="79" font-size="12" fill="#334155">1回限り: Enter ／ ターン横断の常時適用: Option+Enter (Alt+Enter) で Custom Mode 化</text>
+
+            <!-- Router Box -->
+            <rect x="34" y="106" width="612" height="58" rx="6" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+            <text x="50" y="128" font-size="14" font-weight="700" fill="#0F172A">ルーター ＆ オーケストレーター（skills/poteto-mode/SKILL.md）</text>
+            <text x="50" y="148" font-size="12" fill="#475569">目標再述 → プレイブック選定 → TODO逐語展開 → 設計・レビュー・最終検証を自ら所有</text>
+
+            <line x1="340" y1="88" x2="340" y2="104" stroke="#2563EB" stroke-width="2" marker-end="url(#arr-blue)"/>
+
+            <!-- Three Layers inside Owner (each width 196, gap 12) -->
+            <!-- Layer 1: Playbooks -->
+            <rect x="34" y="186" width="196" height="152" rx="6" fill="#FFFFFF" stroke="#64748B" stroke-width="1.5"/>
+            <rect x="34" y="186" width="196" height="28" rx="6" fill="#DBEAFE"/>
+            <text x="46" y="205" font-size="13" font-weight="700" fill="#1E40AF">1. 順序（Playbooks）</text>
+            <text x="46" y="232" font-size="12.5" font-weight="700" fill="#0F172A">全 22 本の手順書</text>
+            <text x="46" y="252" font-size="12" fill="#334155">・調査 / フォレンジック</text>
+            <text x="46" y="270" font-size="12" fill="#334155">・bug-fix / perf / hillclimb</text>
+            <text x="46" y="288" font-size="12" fill="#334155">・feature / refactoring</text>
+            <text x="46" y="306" font-size="12" fill="#334155">・autopilot / shipping</text>
+            <text x="46" y="324" font-size="12" fill="#64748B">※該当外 → /figure-it-out</text>
+
+            <!-- Layer 2: Skills -->
+            <rect x="242" y="186" width="196" height="152" rx="6" fill="#FFFFFF" stroke="#64748B" stroke-width="1.5"/>
+            <rect x="242" y="186" width="196" height="28" rx="6" fill="#E0E7FF"/>
+            <text x="254" y="205" font-size="13" font-weight="700" fill="#3730A3">2. 能力（Skills）</text>
+            <text x="254" y="232" font-size="12.5" font-weight="700" fill="#0F172A">全 36 個の専門スキル</text>
+            <text x="254" y="252" font-size="12" fill="#334155">・理解: how / why / teach</text>
+            <text x="254" y="270" font-size="12" fill="#334155">・設計: architect / arena</text>
+            <text x="254" y="288" font-size="12" fill="#334155">・検証: interrogate / tdd</text>
+            <text x="254" y="306" font-size="12" fill="#334155">・形式: statechart / TLA+</text>
+            <text x="254" y="324" font-size="12" fill="#334155">・定着: correct / no-prose</text>
+
+            <!-- Layer 3: Principles -->
+            <rect x="450" y="186" width="196" height="152" rx="6" fill="#FFFFFF" stroke="#EA580C" stroke-width="1.5"/>
+            <rect x="450" y="186" width="196" height="28" rx="6" fill="#FFEDD5"/>
+            <text x="462" y="205" font-size="13" font-weight="700" fill="#9A3412">3. 判断（Principles）</text>
+            <text x="462" y="232" font-size="12.5" font-weight="700" fill="#0F172A">全 24 個の判断基準</text>
+            <text x="462" y="252" font-size="12" fill="#334155">・Core (10)</text>
+            <text x="462" y="270" font-size="12" fill="#334155">・Architecture (6)</text>
+            <text x="462" y="288" font-size="12" fill="#334155">・Verification (5)</text>
+            <text x="462" y="306" font-size="12" fill="#334155">・Delegation (2) / Meta (1)</text>
+            <text x="462" y="324" font-size="12" fill="#9A3412">リーフ読込＆根拠明記必須</text>
+
+            <!-- Arrows from Router to 3 Layers -->
+            <line x1="132" y1="164" x2="132" y2="184" stroke="#2563EB" stroke-width="1.6" marker-end="url(#arr-blue)"/>
+            <line x1="340" y1="164" x2="340" y2="184" stroke="#2563EB" stroke-width="1.6" marker-end="url(#arr-blue)"/>
+            <line x1="548" y1="164" x2="548" y2="184" stroke="#EA580C" stroke-width="1.6" marker-end="url(#arr-orange)"/>
+
+            <!-- Right Zone: Delegated Subagents & Multi-Model -->
+            <rect x="700" y="18" width="302" height="338" rx="8" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.8"/>
+            <rect x="714" y="8" width="266" height="22" rx="4" fill="#EA580C"/>
+            <text x="724" y="23" font-size="12" font-weight="700" fill="#FFFFFF">委譲・隔離レイヤー（Subagents）</text>
+
+            <!-- worker.md propagation -->
+            <rect x="716" y="42" width="270" height="62" rx="6" fill="#0F172A"/>
+            <text x="728" y="62" font-size="12" font-weight="700" fill="#93C5FD">規約伝播（全ワーカー1行目必須）</text>
+            <text x="728" y="80" font-size="12" fill="#E2E8F0">Read &lt;path&gt;/worker.md</text>
+            <text x="728" y="96" font-size="12" fill="#CBD5E1">+ poteto-mode/SKILL.md パス</text>
+
+            <!-- poteto-agent -->
+            <rect x="716" y="118" width="270" height="68" rx="6" fill="#FFFFFF" stroke="#EA580C" stroke-width="1.5"/>
+            <text x="728" y="138" font-size="13" font-weight="700" fill="#0F172A">poteto-agent（実装・調査委譲）</text>
+            <text x="728" y="156" font-size="12" fill="#334155">独立 worktree ／ 毎回フレッシュ起動</text>
+            <text x="728" y="173" font-size="12" fill="#64748B">原則全文読込でドリフトを防止</text>
+
+            <!-- Multi-model panel -->
+            <rect x="716" y="198" width="270" height="72" rx="6" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+            <text x="728" y="218" font-size="13" font-weight="700" fill="#0F172A">多様性パネル ＆ クロス審判</text>
+            <text x="728" y="236" font-size="12" fill="#334155">Fable 5.2 / Opus 5.5 / Gemini 4</text>
+            <text x="728" y="254" font-size="12" fill="#1E40AF">arena・interrogate・swarm で稼働</text>
+
+            <!-- Comment Sicko -->
+            <rect x="716" y="282" width="270" height="56" rx="6" fill="#FFFFFF" stroke="#64748B" stroke-width="1.5"/>
+            <text x="728" y="303" font-size="13" font-weight="700" fill="#0F172A">comment-sicko（専用監査）</text>
+            <text x="728" y="322" font-size="12" fill="#334155">/no-comments 経由で不要コメント検査</text>
+
+            <!-- Arrow Owner <-> Delegates -->
+            <line x1="664" y1="138" x2="696" y2="138" stroke="#EA580C" stroke-width="2" marker-end="url(#arr-orange)"/>
+            <line x1="698" y1="162" x2="666" y2="162" stroke="#2563EB" stroke-width="2" marker-end="url(#arr-blue)"/>
+            <text x="668" y="130" font-size="12" font-weight="700" fill="#9A3412">委譲</text>
+            <text x="668" y="180" font-size="12" font-weight="700" fill="#1E40AF">要約</text>
+
+            <!-- Bottom Zone: Config, Ecosystem, Automations -->
+            <rect x="18" y="382" width="984" height="132" rx="8" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.5"/>
+            <text x="34" y="405" font-size="13" font-weight="700" fill="#0F172A">設定・外部エコシステム・マルチハーネス基盤</text>
+
+            <rect x="34" y="418" width="308" height="82" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+            <text x="48" y="438" font-size="13" font-weight="700" fill="#0F172A">モデル設定ルール（/setup-pstack）</text>
+            <text x="48" y="457" font-size="12" fill="#334155">Cursor: ~/.cursor/rules/pstack-models.mdc</text>
+            <text x="48" y="475" font-size="12" fill="#334155">Claude: ~/.claude/rules/pstack-models.md</text>
+            <text x="48" y="492" font-size="12" fill="#64748B">予算: large / medium / small（# defaults: 3）</text>
+
+            <rect x="356" y="418" width="308" height="82" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+            <text x="370" y="438" font-size="13" font-weight="700" fill="#0F172A">連携プラグイン ＆ ホスト機能</text>
+            <text x="370" y="457" font-size="12" fill="#334155">cursor-team-kit: /deslop, control-ui/cli</text>
+            <text x="370" y="475" font-size="12" fill="#334155">Cursor本体: /loop, Plan Mode, Projects</text>
+            <text x="370" y="492" font-size="12" fill="#64748B">Claude Code: harness/pstack/ 生成ツリー</text>
+
+            <rect x="678" y="418" width="308" height="82" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+            <text x="692" y="438" font-size="13" font-weight="700" fill="#0F172A">休止オートメーション（benny）</text>
+            <text x="692" y="457" font-size="12" fill="#334155">Slack 報告トリアージ → 実UI証拠付き再現</text>
+            <text x="692" y="475" font-size="12" fill="#334155">→ ドラフト修正（Cursor Automations専用）</text>
+            <text x="692" y="492" font-size="12" fill="#64748B">FOR_AGENTS.md から対象リポへ導入</text>
+
+            <line x1="188" y1="356" x2="188" y2="414" stroke="#64748B" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arr-slate)"/>
+            <line x1="510" y1="356" x2="510" y2="414" stroke="#64748B" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arr-slate)"/>
+            <line x1="832" y1="356" x2="832" y2="414" stroke="#64748B" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arr-slate)"/>
+          </svg>
+        </div>
+      </div>
+
+      <h3 class="sub-title">所有権の分離と <code>worker.md</code> による規約伝播</h3>
+      <p>
+        <code>pstack</code> の実装を読むと、最も精巧に設計されているのが<strong>「親チャット」と「サブエージェント」の責務分離およびルール伝播</strong>である<a class="cite" href="#src-3">[S3]</a><a class="cite" href="#src-4">[S4]</a><a class="cite" href="#src-5">[S5]</a>。
+      </p>
+
+      <div class="card-grid-2">
+        <div class="spec-card">
+          <span class="card-tag">OWNER CHAT</span>
+          <h4>親チャット（<code>/poteto-mode</code> を受けた会話）</h4>
+          <ul>
+            <li>プレイブックの所有、TODO リスト管理、設計判断、レビュー、最終検証、すべてのサブエージェント起動権限を握る<a class="cite" href="#src-3">[S3]</a>。</li>
+            <li><code>poteto-agent</code> にプレイブック自体を丸投げしてはいけない<a class="cite" href="#src-1">[S1]</a><a class="cite" href="#src-3">[S3]</a>。</li>
+            <li>大量のファイル読み込みやコード探索はサブエージェントへ隔離し、親スレッドには要約だけを残す（<code>Guard the Context Window</code>）<a class="cite" href="#src-3">[S3]</a>。</li>
+            <li><code>feature</code> プレイブックでは、コード実装を必ずサブエージェントへ委譲する（<code>Laziness Protocol</code> でもスキップ不可）。行数節約ではなく<strong>書く側とレビューする側の分離</strong>が目的である<a class="cite" href="#src-6">[S6]</a>。</li>
+          </ul>
+        </div>
+        <div class="spec-card">
+          <span class="card-tag is-orange">DELEGATES</span>
+          <h4>委譲サブエージェント（<code>poteto-agent</code> と <code>worker.md</code>）</h4>
+          <ul>
+            <li>スラッシュコマンド経由でロードされたスキル規約は、通常のサブエージェントへ自動継承されない。そのため <code>pstack</code> は<strong>起動する全エージェントのキックオフ 1 行目に <code>Read &lt;path&gt;/worker.md before anything else.</code> を強制挿入する</strong><a class="cite" href="#src-3">[S3]</a><a class="cite" href="#src-5">[S5]</a>。</li>
+            <li><code>poteto-agent</code> には <code>poteto-mode/SKILL.md</code> の絶対パスも渡し、作業前に原則索引を含め全文を読ませる。<code>generalPurpose</code> を代用すると原則の読み込みが抜けて挙動がドリフトする<a class="cite" href="#src-4">[S4]</a>。</li>
+            <li><code>worker.md</code> 自身が「お前がさらに子エージェントを起動する場合も 1 行目に <code>Read &lt;path&gt;/worker.md</code> を入れろ」と再帰的に規約を伝播させる<a class="cite" href="#src-5">[S5]</a>。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="inspector-box">
+        <div class="inspector-head">
+          <span><strong>worker.md が全ワーカーへ課す不変契約（要点抜粋）</strong></span>
+          <span class="mono-badge">skills/poteto-mode/worker.md</span>
+        </div>
+        <pre class="inspector-pre"><code>1. 仕える相手は親エージェントではなく人間のオペレーターである
+2. キックオフに書かれた合格基準（bar）以上の独自ゲート・追加レビューを勝手に足さない
+3. 基準未指定なら「ベースより悪化させず、自身のテストを通す」を満たす
+4. 人間に質問ダイアログを出すツールを呼ばない（可逆な判断は自分で決めて理由を書く）
+   停止対象はデプロイ・データ削除・共有ブランチへの force-push・外部へのメッセージ送信のみ
+5. PR は常に Ready for Review で開く（Draft 禁止）。タイトルは type(scope): subject
+6. PR 本文は最大 40 行。見出し順は Why / What changed / Scope / Tradeoffs / Blast Radius / Verification
+   （空のセクションは削除。長いログや表はファイルまたは PR コメントへ逃がしてリンクする）</code></pre>
+      </div>
+
+      <div class="callout is-supplement">
+        <span class="callout-label">背景補足：pstack 単体に同梱されない周辺エコシステム</span>
+        <p>
+          <code>pstack</code> のプレイブックが参照するいくつかのスキル・機能は別プラグインまたはホスト本体に委ねられている<a class="cite" href="#src-1">[S1]</a>。コミット前の不要コード除去（<code>/deslop</code>）および実アプリ操作スキル（CLI/TUI 向けの <code>control-cli</code>、ブラウザ/Electron/Web 向けの <code>control-ui</code>）は、同じ <code>cursor/plugins</code> 内の <code>cursor-team-kit</code> プラグインに収録されている。また <code>/create-skill</code>、<code>/loop</code>（定期・イベント起床）、Plan Mode、Projects、Automations は Cursor 本体の機能である。フル機能を使う場合は <code>cursor-team-kit</code> の併用が推奨されている<a class="cite" href="#src-1">[S1]</a>。
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 3: 内部メカニズム ==================== -->
+    <section id="sec-3" class="bp-section">
+      <div class="sec-head">
+        <span class="sec-pin is-orange">SEC 03</span>
+        <h2 class="sec-title">内部メカニズム ── <code>/poteto-mode</code> の裏側で何が起きているか</h2>
+      </div>
+
+      <p>
+        ユーザーが <code>/poteto-mode</code> に依頼を投げた瞬間から PR 作成・教訓の定着に至るまで、内部では 6 段階の決定論的な制御ループが回る。下の図解では各ノードのクリック、または「次へ」「自動再生」ボタンで各段階の動作と内部ログを確認できる。
+      </p>
+
+      <!-- Step-by-step Animated SVG -->
+      <div class="diagram-frame">
+        <div class="diagram-caption">
+          <strong>図2：<code>/poteto-mode</code> エンドツーエンド実行ライフサイクル（全6ステップ）</strong>
+          <span class="mono-badge">FLOW-02 // INTERACTIVE STEPPER</span>
+        </div>
+        <div class="scroll-wrap">
+          <svg id="flowSvg" class="bp-svg" viewBox="0 0 940 310" role="img" aria-label="poteto-modeの6ステップ実行ライフサイクル図">
+            <defs>
+              <marker id="f-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#94A3B8"/>
+              </marker>
+              <marker id="f-arr-act" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#EA580C"/>
+              </marker>
+            </defs>
+
+            <!-- Top Row Connections: 1 -> 2 -> 3 -->
+            <path id="flow-0-1" class="sim-flow" d="M 282 78 L 332 78" marker-end="url(#f-arr)"/>
+            <path id="flow-1-2" class="sim-flow" d="M 604 78 L 654 78" marker-end="url(#f-arr)"/>
+            <!-- Connector 3 -> 4 (wrap down) -->
+            <path id="flow-2-3" class="sim-flow" d="M 790 132 L 790 162 L 150 162 L 150 184" marker-end="url(#f-arr)"/>
+            <!-- Bottom Row Connections: 4 -> 5 -> 6 -->
+            <path id="flow-3-4" class="sim-flow" d="M 282 238 L 332 238" marker-end="url(#f-arr)"/>
+            <path id="flow-4-5" class="sim-flow" d="M 604 238 L 654 238" marker-end="url(#f-arr)"/>
+
+            <!-- Step 1 -->
+            <g class="sim-node" data-step="0" tabindex="0" role="button" aria-label="ステップ1: 入力解析と目標再述">
+              <rect class="node-box" x="20" y="24" width="260" height="106" rx="8" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.6"/>
+              <rect x="32" y="34" width="66" height="20" rx="4" fill="#2563EB"/>
+              <text x="41" y="48" font-size="12" font-weight="700" fill="#FFFFFF">STEP 01</text>
+              <text x="108" y="48" font-size="12" font-weight="700" fill="#475569">Non-negotiables</text>
+              <text x="32" y="75" font-size="14" font-weight="700" fill="#0F172A">入力解析 ＆ 目標再述</text>
+              <text x="32" y="96" font-size="12" fill="#334155">目的と最小変更を冒頭で宣言</text>
+              <text x="32" y="114" font-size="12" fill="#64748B">原則インデックスを読み込み</text>
+            </g>
+
+            <!-- Step 2 -->
+            <g class="sim-node" data-step="1" tabindex="0" role="button" aria-label="ステップ2: プレイブック選定とTODO展開">
+              <rect class="node-box" x="342" y="24" width="260" height="106" rx="8" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.6"/>
+              <rect x="354" y="34" width="66" height="20" rx="4" fill="#2563EB"/>
+              <text x="363" y="48" font-size="12" font-weight="700" fill="#FFFFFF">STEP 02</text>
+              <text x="430" y="48" font-size="12" font-weight="700" fill="#475569">Playbook Router</text>
+              <text x="354" y="75" font-size="14" font-weight="700" fill="#0F172A">手順書選定 ＆ TODO固定</text>
+              <text x="354" y="96" font-size="12" fill="#334155">22本から1冊（またはfigure-it-out）</text>
+              <text x="354" y="114" font-size="12" fill="#64748B">全ステップをTODOへ逐語コピー</text>
+            </g>
+
+            <!-- Step 3 -->
+            <g class="sim-node" data-step="2" tabindex="0" role="button" aria-label="ステップ3: 設計・データ構造確定">
+              <rect class="node-box" x="664" y="24" width="256" height="106" rx="8" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.6"/>
+              <rect x="676" y="34" width="66" height="20" rx="4" fill="#2563EB"/>
+              <text x="685" y="48" font-size="12" font-weight="700" fill="#FFFFFF">STEP 03</text>
+              <text x="752" y="48" font-size="12" font-weight="700" fill="#475569">Shape First</text>
+              <text x="676" y="75" font-size="14" font-weight="700" fill="#0F172A">データ構造 ＆ 分解設計</text>
+              <text x="676" y="96" font-size="12" fill="#334155">/architect で境界と型を先決</text>
+              <text x="676" y="114" font-size="12" fill="#64748B">分岐はプロトタイプ／4項目確認</text>
+            </g>
+
+            <!-- Step 4 -->
+            <g class="sim-node" data-step="3" tabindex="0" role="button" aria-label="ステップ4: フレッシュサブエージェント委譲">
+              <rect class="node-box" x="20" y="186" width="260" height="106" rx="8" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.6"/>
+              <rect x="32" y="196" width="66" height="20" rx="4" fill="#EA580C"/>
+              <text x="41" y="210" font-size="12" font-weight="700" fill="#FFFFFF">STEP 04</text>
+              <text x="108" y="210" font-size="12" font-weight="700" fill="#9A3412">Delegation</text>
+              <text x="32" y="237" font-size="14" font-weight="700" fill="#0F172A">委譲 ＆ worker.md 伝播</text>
+              <text x="32" y="258" font-size="12" fill="#334155">フレッシュな poteto-agent 起動</text>
+              <text x="32" y="276" font-size="12" fill="#64748B">独立 worktree ＋ レビュー分離</text>
+            </g>
+
+            <!-- Step 5 -->
+            <g class="sim-node" data-step="4" tabindex="0" role="button" aria-label="ステップ5: 実サーフェス検証と敵対レビュー">
+              <rect class="node-box" x="342" y="186" width="260" height="106" rx="8" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.6"/>
+              <rect x="354" y="196" width="66" height="20" rx="4" fill="#EA580C"/>
+              <text x="363" y="210" font-size="12" font-weight="700" fill="#FFFFFF">STEP 05</text>
+              <text x="430" y="210" font-size="12" font-weight="700" fill="#9A3412">Evidence Gate</text>
+              <text x="354" y="237" font-size="14" font-weight="700" fill="#0F172A">実動作証明 ＆ 敵対検証</text>
+              <text x="354" y="258" font-size="12" fill="#334155">control-ui/cli で生出力を取得</text>
+              <text x="354" y="276" font-size="12" fill="#64748B">必要に応じ /interrogate や TLA+</text>
+            </g>
+
+            <!-- Step 6 -->
+            <g class="sim-node" data-step="5" tabindex="0" role="button" aria-label="ステップ6: 検証単位コミット・PR・構造化">
+              <rect class="node-box" x="664" y="186" width="256" height="106" rx="8" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.6"/>
+              <rect x="676" y="196" width="66" height="20" rx="4" fill="#0F766E"/>
+              <text x="685" y="210" font-size="12" font-weight="700" fill="#FFFFFF">STEP 06</text>
+              <text x="752" y="210" font-size="12" font-weight="700" fill="#115E59">Ship &amp; Encode</text>
+              <text x="676" y="237" font-size="14" font-weight="700" fill="#0F172A">PR出力 ＆ 教訓の構造化</text>
+              <text x="676" y="258" font-size="12" fill="#334155">/deslop・/no-comments → PR作成</text>
+              <text x="676" y="276" font-size="12" fill="#64748B">原則根拠報告・反復ミスは/correct</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="sim-controls no-print">
+          <div class="sim-btn-group">
+            <button type="button" id="simPrev" class="sim-btn">← 戻る</button>
+            <button type="button" id="simPlay" class="sim-btn is-primary">▶ 自動再生</button>
+            <button type="button" id="simNext" class="sim-btn">次へ →</button>
+          </div>
+          <span id="simStatus" class="sim-status">STEP 1 / 6</span>
+        </div>
+
+        <div class="sim-detail-grid">
+          <div class="sim-explain">
+            <div id="simTitle" class="sim-explain-title"></div>
+            <p id="simBody" class="sim-explain-body"></p>
+          </div>
+          <div id="simLog" class="sim-log" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <h3 class="sub-title">並列・レビュー系 3 大スキルの厳密な使い分け</h3>
+      <p>
+        公式ガイドの「落とし穴」でも混同が警告されているのが <code>/arena</code>・<code>/swarm</code>・<code>/interrogate</code> の違いである<a class="cite" href="#src-10">[S10]</a>。それぞれ目的と集約ロジックが明確に異なる。
+      </p>
+      <div class="scroll-wrap">
+        <table class="spec-table">
+          <thead>
+            <tr>
+              <th>スキル</th>
+              <th>並列化の軸</th>
+              <th>内部フェーズ / 動作</th>
+              <th>最終出力の作り方</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="col-key"><code>/arena</code></td>
+              <td><strong>同一タスク × N モデル</strong><br>（設計・実装の競争）</td>
+              <td>6フェーズ（Frame → Fan out → <span class="term" tabindex="0" data-term="Cross-Judge">Cross-judge</span> → Pick → Graft → Verify）。各候補は独立 <span class="term" tabindex="0" data-term="Worktree">Worktree</span> で作成し、ルーブリック基準で親と別ベンダー審判が採点<a class="cite" href="#src-10">[S10]</a>。</td>
+              <td>最良のベースを 1 つ選び、敗者候補の優れた部分だけを設計思想に沿って手作業で移植（Graft）して 1 つの成果物へ統合<a class="cite" href="#src-10">[S10]</a>。</td>
+            </tr>
+            <tr>
+              <td class="col-key"><code>/swarm</code></td>
+              <td><strong>独立スライス × N ワーカー</strong><br>（カバレッジ・レース）</td>
+              <td>複数パッケージの検査や独立した探索・仮説レースを並列ワーカーに分配し、全完了を待機<a class="cite" href="#src-1">[S1]</a><a class="cite" href="#src-10">[S10]</a>。</td>
+              <td>生ログをそのまま垂れ流さず、<code>PASS</code> / <code>ISSUES</code> / <code>BLOCKED</code> の単一集約レポートを返却<a class="cite" href="#src-10">[S10]</a>。</td>
+            </tr>
+            <tr>
+              <td class="col-key"><code>/interrogate</code></td>
+              <td><strong>同一差分 × N 攻撃者</strong><br>（敵対的実証レビュー）</td>
+              <td>複数モデル（デフォルト 3 席）が独立 worktree 上で変更を壊しにかかる。<strong>実行コマンド・失敗テストで証明できた指摘のみ</strong>を親が再実行検証して採用<a class="cite" href="#src-10">[S10]</a>。</td>
+              <td>修正は適用せず、実証済み指摘一覧（再現コマンド・実出力・意図違反）と、ドロップ件数・理由を全攻撃者合算で報告<a class="cite" href="#src-10">[S10]</a>。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="sub-title">マルチモデル編成・推論予算ラダー・フレッシュサブエージェント原則</h3>
+      <p>
+        <code>pstack</code> は「どのフロンティアモデルにも強みと弱みがある」という前提に立ち、役割（ロール）ごとにモデルと推論努力（effort）を分離管理する<a class="cite" href="#src-1">[S1]</a><a class="cite" href="#src-8">[S8]</a>。<code>/setup-pstack</code> は環境で利用可能なモデルスラッグを検出し、<code>xhigh &gt; high &gt; medium &gt; low</code> の 4 段階ラダーに沿って <code>large</code>（既定維持）／<code>medium</code>（1段下げ）／<code>small</code>（2段下げ）の推論予算を一括適用する（どのロールも <code>xhigh</code> は超えない）<a class="cite" href="#src-8">[S8]</a>。
+      </p>
+
+      <div class="scroll-wrap">
+        <table class="spec-table">
+          <thead>
+            <tr>
+              <th>ロール（pstack-models.mdc）</th>
+              <th><code>large</code>（既定）</th>
+              <th><code>medium</code></th>
+              <th><code>small</code></th>
+              <th>運用ルール・特記事項</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="col-key">コード委譲 4 種<br><small><code>feature, refactoring</code> / <code>bug-fix</code> / <code>perf-issue</code> / <code>hillclimb</code></small></td>
+              <td><code>claude-opus-5-5-xhigh-fast</code></td>
+              <td><code>claude-opus-5-5-high-fast</code></td>
+              <td><code>claude-opus-5-5-medium-fast</code></td>
+              <td>Opus 5.5 は常に <code>-fast</code> スラッグを使用<a class="cite" href="#src-8">[S8]</a>。</td>
+            </tr>
+            <tr>
+              <td class="col-key">判断・執筆<br><small><code>judgment and prose</code></small></td>
+              <td><code>claude-opus-5-5-xhigh-fast</code></td>
+              <td><code>claude-opus-5-5-high-fast</code></td>
+              <td><code>claude-opus-5-5-medium-fast</code></td>
+              <td>文章整形や設計判断に適用<a class="cite" href="#src-3">[S3]</a>。</td>
+            </tr>
+            <tr>
+              <td class="col-key">ワーカー・検証<br><small><code>swarm workers</code></small></td>
+              <td><code>claude-opus-5-5-high-fast</code></td>
+              <td><code>claude-opus-5-5-medium-fast</code></td>
+              <td><code>claude-opus-5-5-low-fast</code></td>
+              <td>機械的編集および検証ステップは常にこのロールを使用<a class="cite" href="#src-3">[S3]</a>。</td>
+            </tr>
+            <tr>
+              <td class="col-key">多様性パネル 3 席<br><small><code>arena runners</code> / <code>interrogate reviewers</code></small></td>
+              <td><code>claude-fable-5-2-high</code><br><code>claude-opus-5-5-high-fast</code><br><code>gemini-4-neon-xhigh</code></td>
+              <td><code>claude-fable-5-2-medium</code><br><code>claude-opus-5-5-medium-fast</code><br><code>gemini-4-neon-high</code></td>
+              <td><code>claude-fable-5-2-low</code><br><code>claude-opus-5-5-low-fast</code><br><code>gemini-4-neon-medium</code></td>
+              <td>リスト要素数がそのまま同時起動数になる<a class="cite" href="#src-8">[S8]</a>。</td>
+            </tr>
+            <tr>
+              <td class="col-key">クロス審判プール<br><small><code>arena cross-judge pool</code></small></td>
+              <td><code>claude-opus-5-5-high-fast</code><br><code>gemini-4-neon-xhigh</code></td>
+              <td><code>claude-opus-5-5-medium-fast</code><br><code>gemini-4-neon-high</code></td>
+              <td><code>claude-opus-5-5-low-fast</code><br><code>gemini-4-neon-medium</code></td>
+              <td><strong>親と別ベンダーの最初の 1 席</strong>だけを採用（Fable と Opus は同一 Claude ベンダー扱い）<a class="cite" href="#src-8">[S8]</a><a class="cite" href="#src-10">[S10]</a>。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card-grid-2">
+        <div class="spec-card">
+          <span class="card-tag is-orange">ESCALATION RULE</span>
+          <h4>Fable 5.2 の厳格な例外規定</h4>
+          <p>
+            レビュー／設計パネルの外で <code>claude-fable-5-2</code> を使ってよいのは、①ユーザーが明示的に名指しした場合、または ②同一ブリーフで Opus 5.5 xhigh が 2 回連続で検証ゲートに失敗した場合のみである。「タスクが難しそうだから」という理由での単体昇格は禁止されている<a class="cite" href="#src-3">[S3]</a>。
+          </p>
+        </div>
+        <div class="spec-card">
+          <span class="card-tag">FRESH SUBAGENT</span>
+          <h4>フレッシュ・サブエージェント原則（原則 resume しない）</h4>
+          <p>
+            修正ラウンド、フォローアップ、リトライ、次のキュー項目は、既存サブエージェントを再開（<code>resume</code>）せず<strong>新規サブエージェント</strong>へ「元のブリーフ＋後続指示＋前回レポートとブランチ」を渡して起動する。<code>resume</code> が許されるのは、移動コストの高いチェックアウト・未コミット変更・実行中プロセスを抱えている場合のみである<a class="cite" href="#src-3">[S3]</a>。
+          </p>
+        </div>
+      </div>
+
+      <details class="accordion">
+        <summary>詳細メカニズム：<code>/correct</code> の 4 階層強制モデルと <code>/no-prose</code> のブラインド・アブレーション手順</summary>
+        <p>
+          <code>pstack</code> は「あらゆるコントリビューターは、開いたファイルだけを見て一番近い例をコピーし、コンパイルが通る最短経路を取るエージェントである」という前提でリポジトリを改修する<a class="cite" href="#src-11">[S11]</a>。
+        </p>
+        <div class="card-grid-2">
+          <div class="spec-card">
+            <span class="card-tag is-teal">/correct の 4 階層（上から優先）</span>
+            <ol style="margin:6px 0 0;padding-left:18px;font-size:13.8px;color:var(--text-sub);">
+              <li><strong>アーキテクチャで排除</strong>：状態の所有者を 1 つにし、内部実装を隠蔽して誤った import を失敗させる。手動同期リストを単一ソースへ統合し、古い書き方や死んだコードを削除する。</li>
+              <li><strong>型・Lint・CI で強制</strong>：不正状態を型で書けなくする。コンパイルできてしまうなら、エラーメッセージ内に「代わりに使うべきファイル・型・関数名」を明記した Lint / CI チェックを追加する。</li>
+              <li><strong>振る舞いテスト</strong>：振る舞いが壊れても通るテストや、内部変更だけで落ちるテストを修正・削除する。</li>
+              <li><strong>ドキュメント／ルールは最後</strong>：機械的に判定できない判断基準のみ記載。エージェントが読み飛ばしても失敗しないため最下位。さらに過去ミスで新チェックが落ちることを実証し、ルール表で「各ルールと強制手段」を対応づける<a class="cite" href="#src-11">[S11]</a>。</li>
+            </ol>
+          </div>
+          <div class="spec-card">
+            <span class="card-tag is-orange">/no-prose の 4 ステップ削減</span>
+            <ol style="margin:6px 0 0;padding-left:18px;font-size:13.8px;color:var(--text-sub);">
+              <li><strong>棚卸しと分類</strong>：<code>AGENTS.md</code> / <code>CLAUDE.md</code> / <code>.cursor/rules/**</code> / <code>.cursor/skills/**</code> の各記述を「コードの再述」「機械強制可能」「不可約な判断基準」に分類しバイト数を記録。</li>
+              <li><strong>強制化と死文化テキスト削除</strong>：コード・型・Lint・テストに置き換え、新チェックの失敗を実証したら元の散文を完全削除（重複記載を禁止）。</li>
+              <li><strong>ブラインド・アブレーション</strong>：残った散文に対し、Condition A（全量）／B（ドメインのみ）／C（最小ルート指示のみ・スキルゼロ）を各 3 回フレッシュ実行。トランスクリプトで実際に開かれたファイルとリークを監査し、ブランチ名・SHA を除去した匿名差分を自動テスト＋別ベンダー審判で採点。</li>
+              <li><strong>事前登録ルールで削除</strong>：例「大きいテキスト群の中央値が小さい群を 2 点以上上回り、プローブ退行ゼロでなければ削除」を満たさないドキュメントを容赦なく削除する<a class="cite" href="#src-11">[S11]</a>。</li>
+            </ol>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- ==================== SECTION 4: 全コンポーネント完全カタログ ==================== -->
+    <section id="sec-4" class="bp-section">
+      <div class="sec-head">
+        <span class="sec-pin">SEC 04</span>
+        <h2 class="sec-title">何ができるか ── 全コンポーネント完全カタログ</h2>
+      </div>
+
+      <p>
+        <code>pstack v0.15.51</code> には、<strong>22 のプレイブック</strong>・<strong>36 の機能スキル</strong>・<strong>24 の原則</strong>・<strong>2 体のサブエージェント</strong>・<strong>1 組のオートメーションパック</strong>が同梱されている<a class="cite" href="#src-1">[S1]</a><a class="cite" href="#src-3">[S3]</a>。普段は <code>/poteto-mode</code> が自動選択するため暗記する必要はないが、全体像を押さえておくと直接呼び出しやステアリングの精度が格段に上がる。
+      </p>
+
+      <h3 class="sub-title">4-1. 22 のプレイブック（Playbooks：順序の型）</h3>
+      <p>
+        代表例として <code>bug-fix</code> と <code>feature</code> の内部手順を見ると、<code>pstack</code> が何を強制しているかがはっきり分かる<a class="cite" href="#src-6">[S6]</a>。
+      </p>
+      <div class="card-grid-2">
+        <div class="spec-card">
+          <span class="card-tag is-orange">PLAYBOOK SPOTLIGHT</span>
+          <h4><code>bug-fix.md</code>（科学的デバッグ手順）</h4>
+          <ul>
+            <li>「念のための防御コード（belt-and-suspenders）」は仮説であって修正ではないため出荷禁止。証拠が仮説を否定したら関連変更を戻す。</li>
+            <li>①実サーフェスで自力再現 → ②仮説列挙と二分探索（<code>/why</code> で履歴調査＋計測ログ挿入、難航時は <code>/loop</code> 駆動） → ③関数境界を跨ぐなら <code>/architect</code> 後にサブエージェントへ委譲 → ④同一サーフェスで再検証 → ⑤「失敗テスト先・修正後」の順でコミット → ⑥<code>opening-a-pr</code><a class="cite" href="#src-6">[S6]</a>。</li>
+          </ul>
+        </div>
+        <div class="spec-card">
+          <span class="card-tag">PLAYBOOK SPOTLIGHT</span>
+          <h4><code>feature.md</code>（スループット確認＆強制委譲）</h4>
+          <ul>
+            <li>①サブシステム追跡 → ②<code>/architect</code> でデータ構造と境界を決定 → ③<strong>4 項目のスループット・チェックポイント</strong>（ブロッキング前提／独立ワークストリーム／共有可変状態の分離／最小安全分解）を TODO 化。</li>
+            <li>④複数形状があり得る場合は <code>/arena</code>、単一ならサブエージェントへ実装委譲（レビュー分離のためスキップ禁止） → ⑤実サーフェス検証 → ⑥検証可能単位でコミット整理 → ⑦設計に異論があれば <code>/interrogate</code> → ⑧<code>opening-a-pr</code><a class="cite" href="#src-6">[S6]</a>。</li>
+          </ul>
+        </div>
+      </div>
+
+      <details class="accordion">
+        <summary>全 22 プレイブック完全一覧（7 カテゴリ整理）</summary>
+        <div class="scroll-wrap">
+          <table class="spec-table">
+            <thead>
+              <tr>
+                <th>カテゴリ</th>
+                <th>プレイブック名</th>
+                <th>用途・発火条件</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td rowspan="3" class="col-key">A. 調査・診断<br><small>（読み取り専用）</small></td><td><code>investigation</code></td><td>「X はどう動くか」「なぜ Y はこの設計か」などコード変更なしの事実確認<a class="cite" href="#src-1">[S1]</a>。</td></tr>
+              <tr><td><code>runtime-forensics</code></td><td>メモリリーク、アイドル CPU スピン、描画グリッチ等の実行時症状を計装で診断<a class="cite" href="#src-1">[S1]</a>。</td></tr>
+              <tr><td><code>trace-forensics</code></td><td>取得済みプロファイル成果物（cpuprofile / trace / spindump / heap snapshot）の解析<a class="cite" href="#src-1">[S1]</a>。</td></tr>
+
+              <tr><td rowspan="3" class="col-key">B. 修正・高速化</td><td><code>bug-fix</code></td><td>不具合の再現→根本原因特定→最小修正→実動作証拠の取得<a class="cite" href="#src-6">[S6]</a>。</td></tr>
+              <tr><td><code>perf-issue</code></td><td>計測された遅延をトレースし、ベースライン比で改善を実証<a class="cite" href="#src-1">[S1]</a>。</td></tr>
+              <tr><td><code>hillclimb</code></td><td>単一指標を目標値へ向け、仮説→前後計測→採用時のみ 1 コミットを科学的に反復<a class="cite" href="#src-1">[S1]</a>。</td></tr>
+
+              <tr><td rowspan="4" class="col-key">C. 開発・設計・UI</td><td><code>feature</code></td><td>データ構造から設計する新機能・挙動変更の実装と検証<a class="cite" href="#src-6">[S6]</a>。</td></tr>
+              <tr><td><code>refactoring</code></td><td>外部挙動を維持した構造・形状の改善<a class="cite" href="#src-1">[S1]</a>。</td></tr>
+              <tr><td><code>prototype</code></td><td>設計判断や実証的な分岐を安価に決めるための使い捨てプロトタイプ作成<a class="cite" href="#src-1">[S1]</a>。</td></tr>
+              <tr><td><code>visual-parity</code></td><td>2 つの実装間でピクセル単位の UI 同等性を検証・一致させる<a class="cite" href="#src-1">[S1]</a>。</td></tr>
+
+              <tr><td rowspan="2" class="col-key">D. スキル開発・評価</td><td><code>authoring-a-skill</code></td><td><code>SKILL.md</code> の新規作成・編集と検証・レビュー<a class="cite" href="#src-1">[S1]</a><a class="cite" href="#src-10">[S10]</a>。</td></tr>
+              <tr><td><code>eval</code></td><td>スキルやプロンプト変更がエージェント挙動へ与える影響をブラインド検証<a class="cite" href="#src-1">[S1]</a>。</td></tr>
+
+              <tr><td rowspan="3" class="col-key">E. PR・出荷</td><td><code>opening-a-pr</code></td><td>検証済み小単位コミットから Conventional Commits タイトル＋簡潔本文の PR を作成（他プレイブック末尾で自動起動）<a class="cite" href="#src-1">[S1]</a>。</td></tr>
+              <tr><td><code>babysit</code></td><td>PR やスタックのコンフリクト解消・レビュースレッド対応・CI 通過を推進（Cursor 標準の autopilot ではなくこちらへルーティング）<a class="cite" href="#src-1">[S1]</a>。</td></tr>
+              <tr><td><code>shipping</code></td><td>グリーンな PR スタックを独立検証し、連続した検証済み列を下から順にマージ<a class="cite" href="#src-1">[S1]</a>。</td></tr>
+
+              <tr><td rowspan="4" class="col-key">F. 長時間・自律キュー</td><td><code>autonomous-run</code></td><td><code>/loop</code> と組み合わせ、完了条件まで停止せず長時間タスクを駆動<a class="cite" href="#src-9">[S9]</a>。</td></tr>
+              <tr><td><code>autopilot-full</code></td><td>独立 PR キューを 1 PR＝1 オーナー＋独立検証 swarm 判定で自動マージまで完走<a class="cite" href="#src-9">[S9]</a>。</td></tr>
+              <tr><td><code>autopilot-stack</code></td><td>マージ抜きの <code>autopilot-full</code>。朝に人間が最終確認・マージできる検証済み PR 群を構築<a class="cite" href="#src-9">[S9]</a>。</td></tr>
+              <tr><td><code>multi-phase-plan</code></td><td>複数フェーズや積み上げ PR に跨がる大規模作業の計画・実行<a class="cite" href="#src-1">[S1]</a>。</td></tr>
+
+              <tr><td rowspan="3" class="col-key">G. セッション制御・掃除</td><td><code>session-pickup</code></td><td>先行エージェントが途中まで進めた作業を引き継ぎ再開<a class="cite" href="#src-1">[S1]</a>。</td></tr>
+              <tr><td><code>pause-safely</code></td><td>途中作業を安全な WIP チェックポイントへコミットし、再開メモを残して中断<a class="cite" href="#src-9">[S9]</a>。</td></tr>
+              <tr><td><code>worktree-cleanup</code></td><td>マージ済み・放棄済みの worktree や古い iOS シミュレータを安全確認付きで削除しディスク回収<a class="cite" href="#src-1">[S1]</a>。</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="font-size:13px;color:var(--text-muted);margin-top:8px;">
+          ※22本どれにも当てはまらない大規模・横断的・無人実行タスクは、自動的に <code>/figure-it-out</code> スキルへルーティングされ、その場専用の監査可能なプレイブックが設計される<a class="cite" href="#src-3">[S3]</a><a class="cite" href="#src-9">[S9]</a>。
+        </p>
+      </details>
+
+      <h3 class="sub-title">4-2. 36 の機能・運用スキル（Skills：能力の部品箱）</h3>
+      <p>
+        大半はプレイブック実行中に自動起動するが、質問やプロンプト推敲、状況把握、コード監査などは単体で直接呼び出すと日常開発の効率が大きく上がる<a class="cite" href="#src-1">[S1]</a><a class="cite" href="#src-10">[S10]</a>。
+      </p>
+
+      <details class="accordion">
+        <summary>全 36 機能スキル完全カタログ（6 カテゴリ整理）</summary>
+        <div class="scroll-wrap">
+          <table class="spec-table">
+            <thead>
+              <tr>
+                <th>カテゴリ</th>
+                <th>コマンド</th>
+                <th>機能・使いどころ</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td rowspan="5" class="col-key">1. 入口・案内・<br>プロンプト整備 (5)</td><td><code>/poteto-mode</code></td><td>非自明なあらゆる開発タスクの既定エントリポイント<a class="cite" href="#src-1">[S1]</a>。</td></tr>
+              <tr><td><code>/poteto-help</code></td><td>どのスキル・プレイブックを使うべきか回答し、実行用プロンプトと出典リンクを返す（トークン消費を避けるため自動実行はしない）<a class="cite" href="#src-4">[S4]</a>。</td></tr>
+              <tr><td><code>/in-your-own-words</code></td><td>着手前に目的と課題をエージェント自身の言葉で復唱させ、誤読を早期発見する<a class="cite" href="#src-1">[S1]</a>。</td></tr>
+              <tr><td><code>/sharpen</code></td><td>送信前にプロンプトを「肥大化させず深くする」リライト（専門家の観点・一次素材・外部検証を補い、実行はせず書き換え案だけ返す）<a class="cite" href="#src-1">[S1]</a>。</td></tr>
+              <tr><td><code>/reframe</code></td><td>作りたいものの名前が分からないときにファイルと言葉から 8〜12 個の専門語・隣接分野の概念と実在プロジェクトを提示し、課題記述を再定義する<a class="cite" href="#src-1">[S1]</a>。</td></tr>
+
+              <tr><td rowspan="6" class="col-key">2. 理解・履歴・<br>キャッチアップ (6)</td><td><code>/how</code></td><td>サブシステムの動作メカニズムを構造的にウォークスルー解説<a class="cite" href="#src-1">[S1]</a>。</td></tr>
+              <tr><td><code>/why</code></td><td>コードではなくコミット履歴・PR 議論等の一次記録から「なぜこう作られたか」を根拠付きで調査（推測と記録外を区別）<a class="cite" href="#src-1">[S1]</a>。</td></tr>
+              <tr><td><code>/teach</code></td><td><code>/how</code> ＋ <code>/why</code> を組み合わせ、図解を段階的に積み上げて本当に理解できる平明な解説を生成<a class="cite" href="#src-1">[S1]</a>。</td></tr>
+              <tr><td><code>/recall</code></td><td>自分のチャット履歴と共有記録から最近の文脈を再構築し、最新状況ブリーフを作成<a class="cite" href="#src-1">[S1]</a>。</td></tr>
+              <tr><td><code>/ketchup</code></td><td>読み取り専用で前回メッセージ以降の変更を平易な言葉・図で報告し、人間待ちの判断項目（推奨案・根拠・リスク）を一覧化<a class="cite" href="#src-1">[S1]</a><a class="cite" href="#src-9">[S9]</a>。</td></tr>
+              <tr><td><code>/ketchup-video</code></td><td><code>/ketchup</code> の内容を字幕付きスライド動画として出力し、下部テキストに人間待ちの判断項目を並べる<a class="cite" href="#src-1">[S1]</a>。</td></tr>
+
+              <tr><td rowspan="5" class="col-key">3. 設計・影響・<br>並列検証 (5)</td><td><code>/architect</code></td><td>関数境界を跨ぐ実装の前に、呼び出し側の使い勝手・型・モジュール形状を確定<a class="cite" href="#src-1">[S1]</a>。</td></tr>
+              <tr><td><code>/blast-radius</code></td><td>小さく見える変更が他に何を壊し得るかを調査し、安全性の根拠を主張ではなくコード実行で証明<a class="cite" href="#src-1">[S1]</a>。</td></tr>
+              <tr><td><code>/arena</code></td><td>同一タスクを N モデル並列実行 → クロス審判でベース選定 → 敗者の長所を移植統合<a class="cite" href="#src-10">[S10]</a>。</td></tr>
+              <tr><td><code>/swarm</code></td><td>複数スライス・複数レースを N ワーカーで並列処理し 1 つの集約レポートを生成<a class="cite" href="#src-1">[S1]</a>。</td></tr>
+              <tr><td><code>/interrogate</code></td><td>複数モデルが差分を敵対的に破壊テストし、再現実行で証明されたバグのみ残す<a class="cite" href="#src-10">[S10]</a>。</td></tr>
+
+              <tr><td rowspan="4" class="col-key">4. 実装・品質・<br>カスタム手順 (4)</td><td><code>/tdd</code></td><td>安価なローカルテスト経路があるバグ修正で、失敗テスト先書き→修正のサイクルを回す<a class="cite" href="#src-1">[S1]</a>。</td></tr>
+              <tr><td><code>/typescript-best-practices</code></td><td><code>Type System Discipline</code> 原則を TypeScript 構文レベルへ具体化して適用<a class="cite" href="#src-1">[S1]</a>。</td></tr>
+              <tr><td><code>/no-comments</code></td><td>レビュー前に不要コメントを除去。読み取り専用サブエージェント <code>comment-sicko</code> を起動し、制約主張はコード・型へのエンコードを提案<a class="cite" href="#src-1">[S1]</a>。</td></tr>
+              <tr><td><code>/figure-it-out</code></td><td>既存プレイブック外の複雑なタスクに対し、厳格で監査可能な専用プレイブックを動的設計<a class="cite" href="#src-1">[S1]</a>。</td></tr>
+
+              <tr><td rowspan="7" class="col-key">5. 検証・形式検証・<br>計測・監査 (7)</td><td><code>/create-verification-skill</code></td><td>実アプリの挙動を証明する機能マップ付きプロジェクト固有検証スキル（<code>verify-*</code>）を任意言語・基盤向けに生成<a class="cite" href="#src-1">[S1]</a>。</td></tr>
+              <tr><td><code>/maintain-verification-skill</code></td><td>アプリ実装と乖離した検証スキルの機能マップをソース照合＋実機1パスで更新<a class="cite" href="#src-1">[S1]</a>。</td></tr>
+              <tr><td><code>/create-formal-verification-skill</code></td><td>競合・リトライ・状態機械・パーサ・unsafe コードの不変条件を TLA+ / Lean 4 等で検証するプロジェクト固有スキルを生成<a class="cite" href="#src-1">[S1]</a>。</td></tr>
+              <tr><td><code>/maintain-formal-verification-skill</code></td><td>コード変更に追従して形式検証モデル・ハーネスを更新再実行し、失敗が「検証側の乖離」か「コードのバグ」かを切り分け<a class="cite" href="#src-1">[S1]</a>。</td></tr>
+              <tr><td><code>/statechart</code></td><td>TLA+ モデルや Lean 4 証明を検査して Mermaid 状態図へ描画し、規則違反・未証明ギャップと最短到達経路を表示<a class="cite" href="#src-1">[S1]</a>。</td></tr>
+              <tr><td><code>/benchmark-checklist</code></td><td>速度向上や性能劣化の測定値を 7 つの観点（律速要因・チューニング・エラー・反復回数・E2E妥当性等）で精査<a class="cite" href="#src-1">[S1]</a><a class="cite" href="#src-12">[S12]</a>。</td></tr>
+              <tr><td><code>/show-me-your-work</code></td><td>意思決定ログを <code>decisions.tsv</code> へ記録し、別モデルファミリ審判が注目点（Attention）を抜き出して監査レポートを作成<a class="cite" href="#src-9">[S9]</a>。</td></tr>
+
+              <tr><td rowspan="9" class="col-key">6. 定着・個人化・<br>執筆・その他 (9)</td><td><code>/setup-pstack</code></td><td>利用可能モデルを検出し、ロール別モデルと推論予算の常時適用ルールを書き出す<a class="cite" href="#src-8">[S8]</a>。</td></tr>
+              <tr><td><code>/automate-me</code></td><td>直近の自分のトランスクリプトを解析し、自分の流儀に沿った <code>&lt;your-name&gt;-mode</code>（裏側は pstack へルーティング）を自動草案<a class="cite" href="#src-1">[S1]</a>。</td></tr>
+              <tr><td><code>/reflect</code></td><td>長時間タスク完了後に得られた知見・レシピをスキル定義の編集として取り込む<a class="cite" href="#src-1">[S1]</a>。</td></tr>
+              <tr><td><code>/correct</code></td><td>履歴から 2 回以上繰り返されたミス種別を抽出し、構造→型/Lint/CI→テスト→文書の順で再発不可能にする<a class="cite" href="#src-11">[S11]</a>。</td></tr>
+              <tr><td><code>/no-prose</code></td><td>エージェント向け Markdown の肥大化を強制化＋ブラインド・アブレーションで削減<a class="cite" href="#src-11">[S11]</a>。</td></tr>
+              <tr><td><code>/unslop</code></td><td>文章や返答から AI 特有の冗長表現・定型句（em-dash 多用等）を除去<a class="cite" href="#src-1">[S1]</a>。</td></tr>
+              <tr><td><code>/bro</code></td><td>直前の専門的な応答を専門用語なしの平易な人間語へ短く言い換える<a class="cite" href="#src-1">[S1]</a><a class="cite" href="#src-10">[S10]</a>。</td></tr>
+              <tr><td><code>/technical-writing</code></td><td>Diátaxis ＋ Google 開発者スタイル ＋ STE ＋ Global English の多層標準で Docs / RFC / README / PR 説明を執筆<a class="cite" href="#src-1">[S1]</a>。</td></tr>
+              <tr><td><code>/make-bot-ui</code></td><td>Webhook 経由で Grok Bot を起動するページ・ダッシュボード（sender-key 引き渡し・Tailscale 含む）を構築<a class="cite" href="#src-1">[S1]</a>。</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+
+      <h3 class="sub-title">4-3. 24 の原則（Principles：判断基準と 1 行ステアリング語彙）</h3>
+      <p>
+        24 原則は <code>principle-*</code> として独立ファイル化され、<code>poteto-mode</code> 内に全一覧インデックスが埋め込まれている<a class="cite" href="#src-1">[S1]</a><a class="cite" href="#src-3">[S3]</a>。原則はコマンドとして呼ぶのではなく、作業中のエージェントが望ましくない方向へ逸れたとき<strong>「原則名を 1 行伝えるだけで精密に軌道修正する共通語彙」</strong>として機能する<a class="cite" href="#src-12">[S12]</a>。エージェントは返答時に「どの原則がどの具体的判断を変えたか」を明記する義務があり、判断の裏付けがない原則名の羅列はルール違反と見なされる<a class="cite" href="#src-3">[S3]</a><a class="cite" href="#src-12">[S12]</a>。
+      </p>
+
+      <div class="inspector-box">
+        <div class="inspector-head">
+          <span><strong>原則名による 1 行ステアリングの実例（公式 Guide 08章より）</strong></span>
+          <span class="mono-badge">docs/guide/08-principles.md</span>
+        </div>
+        <pre class="inspector-pre"><code># 既存アダプタ3つの上にさらに新アダプタを継ぎ足そうとしたとき：
+use subtract before you add. delete the obsolete adapters first, then design what's left.
+
+# ビルドが通っただけで完了を主張してきたとき：
+apply prove it works. run the real import flow and show me the written records.
+
+# 並列試行2本が同じブランチへ書き込もうとしたとき：
+separate before serializing shared state. give each attempt its own worktree, no locks.</code></pre>
+      </div>
+
+      <details class="accordion">
+        <summary>全 24 原則完全一覧（5 グループ整理）</summary>
+        <div class="scroll-wrap">
+          <table class="spec-table">
+            <thead>
+              <tr>
+                <th>グループ</th>
+                <th>原則名</th>
+                <th>適用タイミングとルール</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td rowspan="10" class="col-key">Core (10)<br><small>何を作るか・<br>いつ見直すか</small></td><td><code>laziness-protocol</code></td><td>削除と、課題を解く最小限の変更を優先する<a class="cite" href="#src-1">[S1]</a>。</td></tr>
+              <tr><td><code>foundational-thinking</code></td><td>ロジック記述前に中核の型・データ構造・並行共有状態を正しく決める<a class="cite" href="#src-1">[S1]</a>。</td></tr>
+              <tr><td><code>redesign-from-first-principles</code></td><td>新要件を継ぎ足すのではなく「初日から前提だった」として再設計する<a class="cite" href="#src-1">[S1]</a>。</td></tr>
+              <tr><td><code>attack-the-premise</code></td><td>同一前提の修正が 2 回以上同じゲートで落ちたら、前提自体を書き出して直接検証する<a class="cite" href="#src-1">[S1]</a>。</td></tr>
+              <tr><td><code>subtract-before-you-add</code></td><td>死んだコード・冗長バリデータ・スタブ参照を先に削り、単純化した基盤の上に足す<a class="cite" href="#src-1">[S1]</a>。</td></tr>
+              <tr><td><code>minimize-reader-load</code></td><td>疑問から答えまでの層数と暗黙状態を数え、1箇所呼出ラッパーを潰し可変スコープを縮める<a class="cite" href="#src-1">[S1]</a>。</td></tr>
+              <tr><td><code>outcome-oriented-execution</code></td><td>計画的リライトでは使い捨て互換コードで中間状態を保つより目標アーキテクチャへ収束させる<a class="cite" href="#src-1">[S1]</a>。</td></tr>
+              <tr><td><code>experience-first</code></td><td>実装の都合よりユーザー体験を優先し、粗い多数機能より磨かれた少数機能を出荷する<a class="cite" href="#src-1">[S1]</a>。</td></tr>
+              <tr><td><code>exhaust-the-design-space</code></td><td>前例のない設計では確定前に 2〜3 個の競合プロトタイプを作って並べて比較する<a class="cite" href="#src-1">[S1]</a>。</td></tr>
+              <tr><td><code>build-the-lever</code></td><td>手作業で繰り返さず、実行または証明を行う道具（codemod・スクリプト・スキル）を作る<a class="cite" href="#src-1">[S1]</a>。</td></tr>
+
+              <tr><td rowspan="6" class="col-key">Architecture (6)<br><small>状態・境界・<br>互換性の配置</small></td><td><code>model-the-domain</code></td><td>散在した条件分岐ではなく、状態機械・型・レジストリ等の構造にドメイン規則を表現する<a class="cite" href="#src-1">[S1]</a><a class="cite" href="#src-3">[S3]</a>。</td></tr>
+              <tr><td><code>boundary-discipline</code></td><td>検証はシステム境界（CLI / 設定 / 通信 / 外部API）に集中し、内部型を信頼して純粋関数を保つ<a class="cite" href="#src-1">[S1]</a>。</td></tr>
+              <tr><td><code>type-system-discipline</code></td><td>不正状態を型で表現不能にし、意味的プリミティブをブランド化、網羅チェックとスキーマ派生を徹底<a class="cite" href="#src-1">[S1]</a>。</td></tr>
+              <tr><td><code>make-operations-idempotent</code></td><td>途中失敗や再実行が起きても同一の最終状態へ収束するよう冪等に設計する<a class="cite" href="#src-1">[S1]</a>。</td></tr>
+              <tr><td><code>migrate-callers-then-delete-legacy-apis</code></td><td>互換層を残さず、呼び出し側移行と旧 API 削除を同一ウェーブで完了させる<a class="cite" href="#src-1">[S1]</a>。</td></tr>
+              <tr><td><code>separate-before-serializing-shared-state</code></td><td>ロック等で直列化する前に共有自体を排除する。構造的直列化は真に単一書込が不変条件のときのみ<a class="cite" href="#src-1">[S1]</a>。</td></tr>
+
+              <tr><td rowspan="5" class="col-key">Verification (5)<br><small>何を証拠と<br>認めるか</small></td><td><code>prove-it-works</code></td><td>代理指標や自己申告ではなく実成果物（実行・実値・差分確認）で動作を証明する<a class="cite" href="#src-1">[S1]</a>。</td></tr>
+              <tr><td><code>fix-root-causes</code></td><td>症状の場当たりガードではなく、システムが最初に破綻した根本箇所を直す<a class="cite" href="#src-1">[S1]</a>。</td></tr>
+              <tr><td><code>sequence-verifiable-units</code></td><td>作業と PR/コミットを「各単位が検証可能状態で終わる小さな順列」に刻む<a class="cite" href="#src-1">[S1]</a>。</td></tr>
+              <tr><td><code>test-behavior-not-implementation</code></td><td>内部構造ではなく利用者が観測可能な振る舞いを検証し、リファクタ耐性のあるテストを書く<a class="cite" href="#src-1">[S1]</a>。</td></tr>
+              <tr><td><code>explain-the-number</code></td><td>計測数値を報告・判断する前に律速要因を特定し、別物を測っていないか検証する<a class="cite" href="#src-1">[S1]</a>。</td></tr>
+
+              <tr><td rowspan="2" class="col-key">Delegation (2)<br><small>並列・委譲</small></td><td><code>guard-the-context-window</code></td><td>大量処理はサブエージェントへ逃がし、メインスレッドには生データではなく要約だけを置く<a class="cite" href="#src-1">[S1]</a>。</td></tr>
+              <tr><td><code>never-block-on-the-human</code></td><td>可逆な作業は止めずに進め結果を提示する。人間確認は不可逆操作に限定する<a class="cite" href="#src-1">[S1]</a>。</td></tr>
+
+              <tr><td class="col-key">Meta (1)<br><small>仕組み改善</small></td><td><code>encode-lessons-in-structure</code></td><td>同じ指示を 2 回書いたと感じたら、文章追加ではなく Lint・メタデータ・実行時チェック・スクリプト化する<a class="cite" href="#src-1">[S1]</a><a class="cite" href="#src-3">[S3]</a>。</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+
+      <h3 class="sub-title is-orange">4-4. 夜間自律運用・並列プロジェクト・イベント駆動自動化（<code>benny</code>）</h3>
+      <p>
+        「深く潜る」設計の最終的な見返りが、寝ている間にタスクや PR キューを安全に進める <strong>Overnight Run</strong> と、人間が起動すらしない <strong>イベント駆動オートメーション</strong> である<a class="cite" href="#src-9">[S9]</a>。ただし公式ガイドは、自律ループを回す前に以下 <strong>4 つの信頼条件</strong> をすべて満たすことを強く求めている<a class="cite" href="#src-9">[S9]</a>。
+      </p>
+      <div class="card-grid-2">
+        <div class="spec-card">
+          <span class="card-tag">PREREQUISITE</span>
+          <h4>自律ループ解禁前の 4 条件</h4>
+          <ul>
+            <li>人間が一度は手動または監視下で同じ作業を行い、「良い結果」の基準を知っている。</li>
+            <li>検証スキル・プロファイラ・ログなど、人間自身が使う信号へエージェントがアクセスできる。</li>
+            <li>各ステージが自分の作業を証明し、基準未達ならラインを止められる。</li>
+            <li>過去トランスクリプトを数件読み、頻出ミスをツール・スキル・チェックへ変換済みである<a class="cite" href="#src-9">[S9]</a>。</li>
+          </ul>
+        </div>
+        <div class="spec-card">
+          <span class="card-tag is-orange">SCALE UP</span>
+          <h4>単一タスクから PR キュー・<code>benny</code> へ</h4>
+          <ul>
+            <li><strong>朝の監査</strong>：<code>/show-me-your-work</code> が <code>decisions.tsv</code> を記録し、別モデルファミリ審判が注目箇所（Attention）を先頭表示。素早い確認は <code>/ketchup</code><a class="cite" href="#src-9">[S9]</a>。</li>
+            <li><strong>キュー運用</strong>：<code>autopilot-full</code>（1 PR＝1 オーナー＋独立検証 swarm のクリーン判定でのみ自動マージ）と、マージせず並べておく <code>autopilot-stack</code><a class="cite" href="#src-9">[S9]</a>。</li>
+            <li><strong><code><span class="term" tabindex="0" data-term="Benny">benny</span></code> パック</strong>：Slack のバグ報告を「トリアージ → 実 UI 証拠付き再現・ドラフト修正」の 2 段の Cursor Automations で自動処理。各段がラインを止められ、スクショ・動画の証拠を次段へ渡す<a class="cite" href="#src-9">[S9]</a><a class="cite" href="#src-12">[S12]</a>。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="inspector-box">
+        <div class="inspector-head">
+          <span><strong>オーバーナイト契約プロンプトの標準形（時間指定は NG、完了述語を与える）</strong></span>
+          <span class="mono-badge">docs/guide/07-overnight.md</span>
+        </div>
+        <pre class="inspector-pre"><code>/poteto-mode im going to bed. migrate every caller to the new parser in a fresh worktree off &lt;base&gt;.
+done means zero old callers, all parser fixtures pass, old api deleted.
+keep a decision log. don't ask me before committing.
+/loop until done. if you're truly stuck after a few hours, stop and write up why.</code></pre>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 5: 導入・使い方・ハーネス比較・落とし穴 ==================== -->
+    <section id="sec-5" class="bp-section">
+      <div class="sec-head">
+        <span class="sec-pin">SEC 05</span>
+        <h2 class="sec-title">セットアップ・実践的な使い方・マルチハーネス対応</h2>
+      </div>
+
+      <h3 class="sub-title">5-1. インストールと初期設定（2ステップで開始）</h3>
+      <div class="card-grid-2">
+        <div class="inspector-box" style="margin:0;">
+          <div class="inspector-head">
+            <span><strong>Cursor での導入</strong></span>
+            <span class="mono-badge">CURSOR</span>
+          </div>
+          <pre class="inspector-pre"><code># 1. プラグイン導入（推奨: cursor-team-kit も併用）
+/add-plugin pstack
+/add-plugin cursor-team-kit
+
+# 2. 予算（large/medium/small）とモデル設定
+/setup-pstack
+# → ~/.cursor/rules/pstack-models.mdc を書き出し
+# → 新しいチャットセッションを開いて反映
+
+# 3. 実行（常時維持は Option+Enter / Alt+Enter）
+/poteto-mode &lt;目的と検証可能な完了条件&gt;</code></pre>
+        </div>
+        <div class="inspector-box" style="margin:0;">
+          <div class="inspector-head">
+            <span><strong>Claude Code での導入</strong></span>
+            <span class="mono-badge">CLAUDE CODE</span>
+          </div>
+          <pre class="inspector-pre"><code># 1. マーケットプレイス登録とインストール
+/plugin marketplace add cursor/plugins
+/plugin install pstack@cursor-plugins
+
+# ※自動更新は既定OFF。/plugin → marketplaces タブで有効化
+#   手動更新: claude plugin update pstack@cursor-plugins
+
+# 2. モデル設定（pstack: 接頭辞が付く）
+/pstack:setup-pstack
+# → ~/.claude/rules/pstack-models.md を書き出し
+
+# 3. 実行
+/pstack:poteto-mode &lt;目的と検証可能な完了条件&gt;</code></pre>
+        </div>
+      </div>
+
+      <p style="margin-top:14px;">
+        <code>/setup-pstack</code> の完了後には、プロジェクト固有の実動作検証スキル（<code>/create-verification-skill</code>）および形式検証スキル（<code>/create-formal-verification-skill</code>）を生成するかも 1 回だけ提案される<a class="cite" href="#src-8">[S8]</a>。また、<code>poteto-mode</code> の流儀をそのまま使わず自分の仕事スタイルへ寄せたい場合は、<code>/automate-me</code> を実行すると直近のチャット履歴から <code>&lt;your-name&gt;-mode</code> を生成し、裏側で <code>pstack</code> の仕組みへルーティングできる<a class="cite" href="#src-1">[S1]</a>。
+      </p>
+
+      <h3 class="sub-title">5-2. Cursor 環境 vs Claude Code 環境（公式ハーネスアダプタ仕様）</h3>
+      <p>
+        Claude Code 向けにはリポジトリルートに自動生成コピー（<code>harness/pstack/</code>、<code>node scripts/generate-pstack-harness-trees.mjs</code> で生成し CI で同期検査）と変換表（<code>docs/harness/claude-code.md</code>）が公式提供されている<a class="cite" href="#src-1">[S1]</a><a class="cite" href="#src-7">[S7]</a>。
+      </p>
+      <div class="scroll-wrap">
+        <table class="spec-table">
+          <thead>
+            <tr>
+              <th>項目</th>
+              <th>Cursor（ネイティブ）</th>
+              <th>Claude Code（公式ハーネスアダプタ）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="col-key">コマンド・エージェント名</td>
+              <td><code>/poteto-mode</code>, <code>poteto-agent</code>, <code>comment-sicko</code></td>
+              <td><code>/pstack:poteto-mode</code>, <code>pstack:poteto-agent</code>, <code>pstack:comment-sicko</code><a class="cite" href="#src-7">[S7]</a></td>
+            </tr>
+            <tr>
+              <td class="col-key">ツール対応</td>
+              <td><code>Task</code> / <code>AskQuestion</code> / todolist / <code>Grep</code>,<code>Glob</code></td>
+              <td><code>Agent</code> / <code>AskUserQuestion</code> / <code>TodoWrite</code> / 必要時 <code>Bash</code>+<code>rg</code><a class="cite" href="#src-7">[S7]</a></td>
+            </tr>
+            <tr>
+              <td class="col-key">モデル設定ファイル</td>
+              <td><code>~/.cursor/rules/pstack-models.mdc</code></td>
+              <td><code>~/.claude/rules/pstack-models.md</code>（frontmatter なし・毎セッション自動読込）<a class="cite" href="#src-7">[S7]</a></td>
+            </tr>
+            <tr>
+              <td class="col-key">モデル指定と多様性</td>
+              <td><code>claude-opus-5-5-xhigh-fast</code> や <code>gemini-4-neon-xhigh</code> 等を混成可能</td>
+              <td><code>model: "opus", effort: "xhigh"</code> へ変換（<code>-fast</code> 除去）。非 Claude スラッグは <code>model</code> 省略（セッションモデルで動作）<a class="cite" href="#src-7">[S7]</a></td>
+            </tr>
+            <tr>
+              <td class="col-key">並列隔離と再開</td>
+              <td><code>environment: "cloud"</code> / worktree、<code>resume</code></td>
+              <td><code>isolation: "worktree"</code>。<code>resume</code> は新規エージェント起動＋前回結果貼り付けで代替<a class="cite" href="#src-7">[S7]</a></td>
+            </tr>
+            <tr>
+              <td class="col-key">Cursor 専用機能の扱い</td>
+              <td>Automations（<code>benny</code>）、Bugbot、Cloud Agents、<code>/loop</code>、Projects がフル動作</td>
+              <td>該当ステップ到達時は停止せず <code>Skipped in Claude Code: &lt;step&gt;. &lt;reason&gt;.</code> を 1 行出して次へ進む<a class="cite" href="#src-7">[S7]</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="sub-title">5-3. 実務でそのまま使えるプロンプトレシピ集</h3>
+      <div class="inspector-box">
+        <div class="inspector-head">
+          <span><strong>シーン別コピペ・レシピ（目的＋完了条件を自分の言葉で書くのがコツ）</strong></span>
+          <span class="mono-badge">docs/guide/10-recipes-and-pitfalls.md</span>
+        </div>
+        <pre class="inspector-pre"><code># 1. 未知のコードを理解してから履歴を追う（仕組み → 経緯の順）
+use /how first to understand how this initialization works. then use /why to figure out why it broke recently.
+
+# 2. バグ修正（実サーフェス再現 → 安価なら TDD → 証拠出力）
+/poteto-mode repro the duplicate write first. if there's a cheap test path, /tdd it. then fix and rerun.
+
+# 3. 設計を複数プロトタイプで実物比較する
+/poteto-mode prototype a few options for the settings layout. put them behind a switcher and send me screenshots of each.
+
+# 4. ブランチ全体を敵対的レビュー（読み取り専用・実害バグのみ）
+/interrogate the whole branch, but skeptically. don't change anything yet. no nitpicks unless it's an actual bug or regression in behavior.
+
+# 5. 通常テストで届かない不変条件を形式検証スキル化
+/create-formal-verification-skill the retry queue. a message must never be delivered twice.
+
+# 6. 繰り返し発生するエージェントのミスをリポジトリ構造から根絶
+/correct agents keep adding new config flags without registering them in the schema
+
+# 7. 長時間走らせたチャットへの素早い合流（判断待ち項目だけ一覧化）
+/ketchup</code></pre>
+      </div>
+
+      <details class="accordion">
+        <summary>公式ガイドが警告する「よくある 14 の落とし穴」と導入時のトレードオフ</summary>
+        <div class="card-grid-2">
+          <div class="spec-card">
+            <span class="card-tag is-orange">PITFALLS 1-7</span>
+            <ul>
+              <li><strong>プロンプトでスキル名を列挙する</strong>：プレイブックが最適化している順序を壊す。目的と制約を書き、スキル名はデフォルト上書き時だけ指定する。</li>
+              <li><strong>曖昧な完了条件・時間指定</strong>：<code>"make it better"</code> や「4時間作業して」は <code>/loop</code> が合否判定できない。Pass/Fail 判定できる述語を与える。</li>
+              <li><strong>自分の原因仮説を先に話す</strong>：エージェントがそちらへ引きずられる。先に <code>/in-your-own-words</code> で再述させる。</li>
+              <li><strong>最初の 1 案を採用する</strong>：初回案に固着する。プロトタイプや <code>/architect</code> で比較する。</li>
+              <li><strong>抽象計画を磨きすぎる</strong>：コードのない計画への敵対レビューは架空リスクを生む。プロトタイプで未確定点を潰してからレビューする。</li>
+              <li><strong>同一 worktree で並列実行する</strong>：上書き事故が起きる。クラウドか「試行ごとに専用 worktree」を指定する。</li>
+              <li><strong>信頼獲得前に <code>/loop</code> を回す</strong>：検証スキルなしでループすると未検証コードを高速量産する。</li>
+            </ul>
+          </div>
+          <div class="spec-card">
+            <span class="card-tag is-orange">PITFALLS 8-14 &amp; TRADEOFFS</span>
+            <ul>
+              <li><strong>未精査の数値を信じる</strong>：キャッシュ命中や経路スキップで偽の高速化が出る。<code>/benchmark-checklist</code> を通す。</li>
+              <li><strong>チャットで同じ注意を繰り返す</strong>：1 回きりの応急処置になる。<code>/correct</code> で構造を直す。</li>
+              <li><strong><code>/arena</code> を網羅チェックに使う</strong>：網羅・並列スライスは <code>/swarm</code>、同一課題の競争統合が <code>/arena</code>。</li>
+              <li><strong>レビュー指摘を全件鵜呑みにする</strong>：<code>/interrogate</code> の再現済み指摘のみ採用する。</li>
+              <li><strong><code>auto</code> をモデルスラッグ扱いする</strong>：<code>auto</code> / <code>inherit-parent</code> は <code>model</code> 省略（親モデル継承）を意味する。</li>
+              <li><strong>グリーンビルドを完了扱いする</strong>：コンパイル通過は動作証明ではない。実コマンド出力を求める。</li>
+              <li><strong><code>SKILL.md</code> を手書き放置する</strong>：<code>authoring-a-skill</code> プレイブックを通す<a class="cite" href="#src-10">[S10]</a>。</li>
+            </ul>
+          </div>
+        </div>
+        <div class="callout is-warn" style="margin-bottom:0;">
+          <span class="callout-label">導入時の実務トレードオフ</span>
+          <p>
+            <strong>① トークン消費とレイテンシ</strong>：既定予算が <code>large (xhigh)</code> ＋サブエージェント委譲＋3 席レビューパネルのため、単純なタイポ修正や小変更に毎回フル投入するとコスト・時間とも過剰になりやすい。公式の <code>/poteto-help</code> 自体が「pstack 実行は実トークンを消費する」と明記しており、用途に応じて <code>/setup-pstack</code> で <code>medium</code> / <code>small</code> 予算や <code>inherit-parent</code> を選ぶ運用が現実的である<a class="cite" href="#src-4">[S4]</a><a class="cite" href="#src-8">[S8]</a>。
+            <strong>② モデル世代更新の速さ</strong>：v0.15.51 時点で既に <code># defaults: 3</code> までデフォルト移行履歴が重なっているため、プラグイン更新後に旧モデルピンが残らないよう時折 <code>/setup-pstack</code> を再実行する習慣が必要である<a class="cite" href="#src-1">[S1]</a><a class="cite" href="#src-8">[S8]</a>。
+          </p>
+        </div>
+      </details>
+    </section>
+
+    <!-- ==================== SECTION 6: 実務アクションチェックリスト & 出典 ==================== -->
+    <section id="sec-6" class="bp-section">
+      <div class="sec-head">
+        <span class="sec-pin is-orange">SEC 06</span>
+        <h2 class="sec-title">実務導入アクションチェックリスト ＆ 一次出典</h2>
+      </div>
+
+      <p>
+        <code>pstack</code> は一度に全 60 スキルを覚える必要はなく、以下の 4 フェーズで段階的に開発フローへ組み込むのが公式ガイドに沿った最短ルートである<a class="cite" href="#src-4">[S4]</a><a class="cite" href="#src-9">[S9]</a>。
+      </p>
+
+      <div class="checklist-grid">
+        <div class="check-card">
+          <h4>Phase 1：導入とモデル予算の最適化</h4>
+          <ul class="check-list">
+            <li>Cursor なら <code>/add-plugin pstack</code> と <code>cursor-team-kit</code> を導入（Claude Code なら <code>cursor/plugins</code> 追加後に自動更新 ON）。</li>
+            <li><code>/setup-pstack</code> を実行し、普段のコスト感に合う予算（<code>large</code> / <code>medium</code> / <code>small</code>）を設定して新規セッションを開く。</li>
+            <li>迷ったときの安全弁として <code>/poteto-help</code> の存在を把握しておく。</li>
+          </ul>
+        </div>
+        <div class="check-card">
+          <h4>Phase 2：日常タスクでの習慣化</h4>
+          <ul class="check-list">
+            <li>非自明なバグ修正・機能追加の入口を <code>/poteto-mode</code>（ターン維持なら <code>Alt+Enter</code> / <code>Option+Enter</code>）に統一する。</li>
+            <li>プロンプトにスキル名を列挙せず、「目的」と「合否が分かる完了条件」だけを簡潔に書く。</li>
+            <li>挙動が逸れたら長文で説教せず、<code>prove it works</code> や <code>subtract before you add</code> 等の原則名 1 行で軌道修正する。</li>
+          </ul>
+        </div>
+        <div class="check-card">
+          <h4>Phase 3：検証基盤と構造的フィードバック</h4>
+          <ul class="check-list">
+            <li>主要リポジトリに <code>/create-verification-skill</code> で実アプリ検証スキル（<code>verify-*</code>）を整備する。</li>
+            <li>重要な設計分岐や PR には <code>/arena</code>（設計比較）や <code>/interrogate</code>（実証レビュー）を差し込む。</li>
+            <li>エージェントへ同じ指摘を 2 回したら、チャット注意ではなく <code>/correct</code> と <code>/no-prose</code> でリポジトリ構造を改修する。</li>
+          </ul>
+        </div>
+        <div class="check-card">
+          <h4>Phase 4：夜間自律化と個人カスタマイズ</h4>
+          <ul class="check-list">
+            <li>「4 つの信頼条件」を満たした作業に限り、独立 worktree ＋完了述語＋<code>/show-me-your-work</code>＋<code>/loop</code> で夜間実行を試す。</li>
+            <li>朝は <code>/ketchup</code> と <code>decisions.tsv</code> の Attention セクションから意思決定だけを監査する。</li>
+            <li>運用が馴染んだら <code>/automate-me</code> で自分の履歴から独自 <code>-mode</code> を作成し、必要なら <code>benny</code> の導入を検討する。</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3 class="sub-title">一次出典一覧（調査基準日：2026-12-29）</h3>
+      <p style="font-size:13.5px;color:var(--text-sub);margin-bottom:8px;">
+        本解説の仕様・数値・動作手順は、すべて <code>cursor/plugins</code> 公式リポジトリ（<code>pstack v0.15.51</code>）の一次ファイルを直接取得・照合して作成している。
+      </p>
+      <ul class="source-list">
+        <li id="src-1"><span class="src-id">[S1]</span><span><strong>pstack README.md</strong> / Lauren Tan (@poteto) / 2026-12-04 確認 / <a href="https://github.com/cursor/plugins/blob/main/pstack/README.md" target="_blank" rel="noopener noreferrer">github.com/cursor/plugins/.../pstack/README.md</a></span></li>
+        <li id="src-2"><span class="src-id">[S2]</span><span><strong>pstack plugin.json (v0.15.51)</strong> / Lauren Tan / 2026-12-04 更新 / <a href="https://github.com/cursor/plugins/blob/main/pstack/.cursor-plugin/plugin.json" target="_blank" rel="noopener noreferrer">github.com/cursor/plugins/.../.cursor-plugin/plugin.json</a></span></li>
+        <li id="src-3"><span class="src-id">[S3]</span><span><strong>poteto-mode SKILL.md</strong> / cursor/plugins / 2026-12-04 確認 / <a href="https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/SKILL.md" target="_blank" rel="noopener noreferrer">github.com/cursor/plugins/.../poteto-mode/SKILL.md</a></span></li>
+        <li id="src-4"><span class="src-id">[S4]</span><span><strong>The pstack guide &amp; poteto-agent.md</strong> / cursor/plugins / 2026-12-04 確認 / <a href="https://github.com/cursor/plugins/blob/main/pstack/docs/guide/README.md" target="_blank" rel="noopener noreferrer">github.com/cursor/plugins/.../docs/guide/README.md</a></span></li>
+        <li id="src-5"><span class="src-id">[S5]</span><span><strong>worker.md（ワーカー共通規約）</strong> / cursor/plugins / 2026-12-04 確認 / <a href="https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/worker.md" target="_blank" rel="noopener noreferrer">github.com/cursor/plugins/.../poteto-mode/worker.md</a></span></li>
+        <li id="src-6"><span class="src-id">[S6]</span><span><strong>Bug fix &amp; Feature Playbooks</strong> / cursor/plugins / 2026-12-04 確認 / <a href="https://github.com/cursor/plugins/tree/main/pstack/skills/poteto-mode/playbooks" target="_blank" rel="noopener noreferrer">github.com/cursor/plugins/.../poteto-mode/playbooks</a></span></li>
+        <li id="src-7"><span class="src-id">[S7]</span><span><strong>pstack in Claude Code（ハーネスアダプタ）</strong> / cursor/plugins / 2026-12-04 確認 / <a href="https://github.com/cursor/plugins/blob/main/pstack/docs/harness/claude-code.md" target="_blank" rel="noopener noreferrer">github.com/cursor/plugins/.../docs/harness/claude-code.md</a></span></li>
+        <li id="src-8"><span class="src-id">[S8]</span><span><strong>setup-pstack SKILL.md</strong> / cursor/plugins / 2026-12-04 確認 / <a href="https://github.com/cursor/plugins/blob/main/pstack/skills/setup-pstack/SKILL.md" target="_blank" rel="noopener noreferrer">github.com/cursor/plugins/.../setup-pstack/SKILL.md</a></span></li>
+        <li id="src-9"><span class="src-id">[S9]</span><span><strong>Run work while you sleep（07-overnight.md）</strong> / cursor/plugins / 2026-12-04 確認 / <a href="https://github.com/cursor/plugins/blob/main/pstack/docs/guide/07-overnight.md" target="_blank" rel="noopener noreferrer">github.com/cursor/plugins/.../docs/guide/07-overnight.md</a></span></li>
+        <li id="src-10"><span class="src-id">[S10]</span><span><strong>Arena, Interrogate, Recipes &amp; Pitfalls（10-recipes-and-pitfalls.md）</strong> / cursor/plugins / 2026-12-04 確認 / <a href="https://github.com/cursor/plugins/blob/main/pstack/docs/guide/10-recipes-and-pitfalls.md" target="_blank" rel="noopener noreferrer">github.com/cursor/plugins/.../docs/guide/10-recipes-and-pitfalls.md</a></span></li>
+        <li id="src-11"><span class="src-id">[S11]</span><span><strong>no-prose &amp; correct SKILL.md</strong> / cursor/plugins / 2026-12-04 確認 / <a href="https://github.com/cursor/plugins/blob/main/pstack/skills/no-prose/SKILL.md" target="_blank" rel="noopener noreferrer">github.com/cursor/plugins/.../skills/no-prose/SKILL.md</a></span></li>
+        <li id="src-12"><span class="src-id">[S12]</span><span><strong>Steer with principle names（08-principles.md）&amp; benny automation pack</strong> / cursor/plugins / 2026-12-04 確認 / <a href="https://github.com/cursor/plugins/blob/main/pstack/docs/guide/08-principles.md" target="_blank" rel="noopener noreferrer">github.com/cursor/plugins/.../docs/guide/08-principles.md</a></span></li>
+      </ul>
+    </section>
+
+  </div>
+
+  <!-- Floating Tooltip Popover -->
+  <div id="tooltipPopover" class="tooltip-popover no-print" role="tooltip" aria-hidden="true">
+    <div class="tooltip-popover-head">
+      <span id="popTitle" class="tooltip-popover-title"></span>
+      <span id="popOrig" class="tooltip-popover-orig"></span>
+    </div>
+    <p id="popBody" class="tooltip-popover-body"></p>
+  </div>
+
+  <script>
+    /* ==================== 1. Term Tooltip Engine ==================== */
+    (() => {
+      const TERM_DICT = {
+        "Slop": {
+          orig: "AI Slop",
+          desc: "制約のない AI が量産する、冗長・未検証・過度な抽象化を含む低品質コードや AI 特有の冗長な散文。"
+        },
+        "Playbook": {
+          orig: "Playbook (22 bundled)",
+          desc: "タスク種別ごとの標準作業手順書。実行開始時に TODO リストへ逐語コピーされ、作業の順序を固定する。"
+        },
+        "Principle": {
+          orig: "Principle (24 leaf skills)",
+          desc: "作業途中の判断基準をまとめた 24 個の短編スキル。原則名を 1 行呼ぶだけでエージェントを軌道修正できる共通語彙。"
+        },
+        "poteto-agent": {
+          orig: "Subagent Wrapper",
+          desc: "/poteto-mode 実行中に親チャットから起動される委譲専用サブエージェント。poteto-mode/SKILL.md 全文と原則索引を読んでから作業する。"
+        },
+        "worker.md": {
+          orig: "Operator Rules Propagation",
+          desc: "すべてのネストされたワーカーに冒頭 1 行目で読み込ませる共通規約。PR 40 行上限、Draft 禁止、可逆判断の自律化などを強制する。"
+        },
+        "Cross-Judge": {
+          orig: "Cross-Vendor Judge",
+          desc: "/arena や監査において、親エージェントと異なるベンダーのモデルに採点・検証させる仕組み。同族バイアスを検知する。"
+        },
+        "Blinded Ablation": {
+          orig: "Blinded Ablation Eval",
+          desc: "/no-prose で採用されている評価手法。ドキュメント有無の差分を匿名化し、自動テストと別ベンダー審判で採点して効果のない文章を削る。"
+        },
+        "Formal Verification": {
+          orig: "TLA+ / Lean 4 Verification",
+          desc: "通常テストでは届かない並行処理・リトライ・状態遷移の不変条件を、モデル検査や定理証明ツールで網羅検証する手法。"
+        },
+        "Worktree": {
+          orig: "git worktree",
+          desc: "同一リポジトリから複数の独立した作業ディレクトリを切る Git 機能。並列エージェント同士のファイル上書き事故を防ぐ。"
+        },
+        "Benny": {
+          orig: "benny Automation Pack",
+          desc: "pstack に休止状態で同梱される Cursor Automations 用パック。Slack イシュー報告のトリアージから実 UI 証拠付き再現・ドラフト修正までを自動化する。"
+        },
+        "Review Separation": {
+          orig: "Owner vs Delegate Separation",
+          desc: "設計・計画・レビュー・検証を行う親オーナーと、実際にコードを書く委譲サブエージェントを分離する設計原則。"
+        }
+      };
+
+      const tooltipToggle = document.getElementById("tooltipToggle");
+      const tooltipToggleState = document.getElementById("tooltipToggleState");
+      const popover = document.getElementById("tooltipPopover");
+      const popTitle = document.getElementById("popTitle");
+      const popOrig = document.getElementById("popOrig");
+      const popBody = document.getElementById("popBody");
+
+      if (!tooltipToggle || !popover) return;
+
+      let tooltipsEnabled = true;
+      let activeTermEl = null;
+
+      function hideTooltip() {
+        popover.classList.remove("is-visible");
+        popover.setAttribute("aria-hidden", "true");
+        activeTermEl = null;
+      }
+
+      function positionTooltip(targetEl) {
+        const rect = targetEl.getBoundingClientRect();
+        const popRect = popover.getBoundingClientRect();
+        const margin = 12;
+
+        let left = rect.left + rect.width / 2 - popRect.width / 2;
+        if (left < margin) left = margin;
+        if (left + popRect.width > window.innerWidth - margin) {
+          left = window.innerWidth - popRect.width - margin;
+        }
+
+        let top = rect.top - popRect.height - 10;
+        if (top < margin) {
+          top = rect.bottom + 10;
+        }
+        if (top + popRect.height > window.innerHeight - margin) {
+          top = Math.max(margin, window.innerHeight - popRect.height - margin);
+        }
+
+        popover.style.left = Math.round(left) + "px";
+        popover.style.top = Math.round(top) + "px";
+      }
+
+      function showTooltip(targetEl) {
+        if (!tooltipsEnabled) return;
+        const key = targetEl.getAttribute("data-term");
+        const entry = TERM_DICT[key];
+        if (!entry) return;
+
+        activeTermEl = targetEl;
+        popTitle.textContent = key;
+        popOrig.textContent = entry.orig || "";
+        popBody.textContent = entry.desc || "";
+
+        popover.classList.add("is-visible");
+        popover.setAttribute("aria-hidden", "false");
+        positionTooltip(targetEl);
+      }
+
+      tooltipToggle.addEventListener("click", () => {
+        tooltipsEnabled = !tooltipsEnabled;
+        document.body.classList.toggle("tooltips-off", !tooltipsEnabled);
+        tooltipToggle.setAttribute("aria-pressed", tooltipsEnabled ? "true" : "false");
+        if (tooltipToggleState) {
+          tooltipToggleState.textContent = tooltipsEnabled ? "ON" : "OFF";
+        }
+        if (!tooltipsEnabled) hideTooltip();
+      });
+
+      document.querySelectorAll(".term[data-term]").forEach((el) => {
+        el.addEventListener("mouseenter", () => showTooltip(el));
+        el.addEventListener("mouseleave", () => {
+          if (activeTermEl === el) hideTooltip();
+        });
+        el.addEventListener("focus", () => showTooltip(el));
+        el.addEventListener("blur", () => {
+          if (activeTermEl === el) hideTooltip();
+        });
+        el.addEventListener("click", (e) => {
+          if (!tooltipsEnabled) return;
+          e.stopPropagation();
+          if (activeTermEl === el && popover.classList.contains("is-visible")) {
+            hideTooltip();
+          } else {
+            showTooltip(el);
+          }
+        });
+      });
+
+      document.addEventListener("click", (e) => {
+        if (activeTermEl && !e.target.closest(".term")) hideTooltip();
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") hideTooltip();
+      });
+
+      window.addEventListener("scroll", () => {
+        if (activeTermEl && popover.classList.contains("is-visible")) {
+          positionTooltip(activeTermEl);
+        }
+      }, { passive: true });
+
+      window.addEventListener("resize", () => {
+        if (activeTermEl && popover.classList.contains("is-visible")) {
+          positionTooltip(activeTermEl);
+        }
+      });
+    })();
+
+    /* ==================== 2. 6-Step Lifecycle Animator ==================== */
+    (() => {
+      const STEPS = [
+        {
+          title: "STEP 01：入力解析と目標・最小変更の再述",
+          body: "親チャットが /poteto-mode の依頼を受け取ると、まずユーザーのゴールと「それを満たす最小限の変更」を自分の言葉で再述して進行を開始する。同時に poteto-mode/SKILL.md に埋め込まれた 24 原則のインデックスと Non-negotiables（絶対規約）を読み込む。",
+          log: "[OWNER] /poteto-mode activated\n> Goal restated: Fix idle scroll drift (750ms)\n> Minimal change scope: isolate timer source, no UI rewrite\n> Loaded: 24 principles index + Non-negotiables"
+        },
+        {
+          title: "STEP 02：プレイブック自動選定と TODO 逐語展開",
+          body: "依頼の性質を 22 本のプレイブックと照合し、最も適した 1 冊（該当なし・横断的大規模タスクなら /figure-it-out）を選定する。選んだプレイブックのステップを一字一句そのまま TODO リストツールへコピーし、途中の手順省略を構造的に防ぐ。",
+          log: "[ROUTER] Matched playbook: playbooks/bug-fix.md\n> TodoWrite (verbatim):\n  1. Reproduce on matching surface via control-ui\n  2. Binary-search cause with runtime evidence\n  3. Plan fix (/architect if crossing boundary)\n  4. Verify on same surface -> 5. Commit -> 6. Open PR"
+        },
+        {
+          title: "STEP 03：データ構造の先決とスループット確認",
+          body: "ロジックを書く前にデータの形状（型・状態機械・境界）を確定する。関数境界を跨ぐなら /architect を呼び出し、実験で白黒つく分岐はユーザーへ質問せず playbooks/prototype.md で検証する。feature プレイブックでは 4 項目のスループット・チェックポイントも TODO へ書き出す。",
+          log: "[ARCHITECT] Boundary & data shape settled\n> Principle read: principle-foundational-thinking/SKILL.md\n> Throughput checkpoint: single owner, disjoint test path\n> Fork check: reproducible locally -> skip asking human"
+        },
+        {
+          title: "STEP 04：フレッシュサブエージェント委譲 ＆ worker.md 伝播",
+          body: "実装や大量調査は親チャット自身で抱え込まず、ロール別モデル（~/.cursor/rules/pstack-models.mdc）に従ってフレッシュな poteto-agent を独立 worktree で起動する。キックオフ 1 行目に必ず `Read <path>/worker.md before anything else.` を挿入し、オペレーター規約とレビュー分離を担保する。",
+          log: "[SPAWN] subagent_type: poteto-agent (fresh)\n> Model: claude-opus-5-5-xhigh-fast (budget: large)\n> Kickoff L1: Read <path>/worker.md before anything else.\n> Isolation: dedicated git worktree (no shared writes)"
+        },
+        {
+          title: "STEP 05：実サーフェス検証 ＆ クロスベンダー敵対レビュー",
+          body: "ビルド通過やモックテストだけで完了を認めず、control-ui / control-cli や実コマンドで再現→修正後の生出力を取得する（Prove It Works）。設計に異論がある変更や重要 PR では /interrogate を起動し、3 モデル（Fable / Opus / Gemini）が独立 worktree で再現実行できたバグ指摘だけを残す。",
+          log: "[VERIFY] principle-prove-it-works applied\n> Before: scrollTop drifted +14px at t=750ms\n> After:  scrollTop delta 0px over 10s idle run\n[INTERROGATE] 3 runners -> 0 verified bugs (2 dropped: unrun)"
+        },
+        {
+          title: "STEP 06：検証単位コミット・PR 出力・教訓の構造化",
+          body: "/deslop と /no-comments（comment-sicko）で差分を研ぎ澄ませ、失敗テスト先・修正後の順など検証可能な小単位コミットへ整理する。opening-a-pr で 40 行以内の Ready PR を作成し、最終報告には「判断を変えた原則名と根拠」を明記する。同種ミスが 2 回起きたら /correct で型・Lint・CI へ埋め込む。",
+          log: "[SHIP] opening-a-pr -> Ready for Review (32 lines)\n> Commits: 1) test(scroll): failing idle drift repro\n           2) fix(scroll): clear timer on unmount\n> Principles cited: prove-it-works, fix-root-causes\n> Meta: no repeated error class detected"
+        }
+      ];
+
+      const nodes = Array.from(document.querySelectorAll(".sim-node"));
+      const flows = [
+        document.getElementById("flow-0-1"),
+        document.getElementById("flow-1-2"),
+        document.getElementById("flow-2-3"),
+        document.getElementById("flow-3-4"),
+        document.getElementById("flow-4-5")
+      ];
+      const titleEl = document.getElementById("simTitle");
+      const bodyEl = document.getElementById("simBody");
+      const logEl = document.getElementById("simLog");
+      const statusEl = document.getElementById("simStatus");
+      const prevBtn = document.getElementById("simPrev");
+      const nextBtn = document.getElementById("simNext");
+      const playBtn = document.getElementById("simPlay");
+
+      if (!nodes.length || !titleEl) return;
+
+      let current = 0;
+      let timer = null;
+
+      function render(idx) {
+        current = (idx + STEPS.length) % STEPS.length;
+        nodes.forEach((n, i) => {
+          n.classList.toggle("is-active", i === current);
+          n.classList.toggle("is-done", i < current);
+        });
+        flows.forEach((f, i) => {
+          if (!f) return;
+          const isActive = i === current - 1;
+          const isDone = i < current - 1;
+          f.classList.toggle("is-active", isActive);
+          f.classList.toggle("is-done", isDone);
+          f.setAttribute("marker-end", isActive ? "url(#f-arr-act)" : "url(#f-arr)");
+        });
+        const s = STEPS[current];
+        titleEl.textContent = s.title;
+        bodyEl.textContent = s.body;
+        logEl.textContent = s.log;
+        statusEl.textContent = "STEP " + (current + 1) + " / " + STEPS.length;
+      }
+
+      function stopAuto() {
+        if (timer) {
+          clearInterval(timer);
+          timer = null;
+        }
+        playBtn.textContent = "▶ 自動再生";
+      }
+
+      function toggleAuto() {
+        if (timer) {
+          stopAuto();
+        } else {
+          playBtn.textContent = "■ 停止";
+          timer = setInterval(() => render(current + 1), 3200);
+        }
+      }
+
+      prevBtn.addEventListener("click", () => { stopAuto(); render(current - 1); });
+      nextBtn.addEventListener("click", () => { stopAuto(); render(current + 1); });
+      playBtn.addEventListener("click", toggleAuto);
+
+      nodes.forEach((n) => {
+        const stepIdx = Number(n.getAttribute("data-step"));
+        n.addEventListener("click", () => { stopAuto(); render(stepIdx); });
+        n.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            stopAuto();
+            render(stepIdx);
+          }
+        });
+      });
+
+      render(0);
+    })();
+  </script>
+</body>
+</html>

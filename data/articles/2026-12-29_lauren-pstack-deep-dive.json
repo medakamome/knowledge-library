@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "2026-12-29_lauren-pstack-deep-dive",
+  "title": "Lauren Tan（@poteto）の pstack 徹底解説：設計思想・内部メカニズム・全機能・実践ガイド",
+  "summary": "Lauren Tan（@poteto）が cursor/plugins で公開した MIT ライセンスの AI コーディングエージェント用プラグイン pstack（v0.15.51）を一次ソースから徹底解説。「速く進みたければ、まず深く潜れ」の思想のもと、22 プレイブック・36 スキル・24 原則の 3 層構造、poteto-agent と worker.md によるレビュー分離、クロスベンダー審判、/correct・/no-prose による構造化、Cursor / Claude Code 両対応の実践手順までを網羅する。",
+  "category": "AIエージェント設計",
+  "tags": [
+    "pstack",
+    "AIエージェント",
+    "Cursor",
+    "Claude Code",
+    "ワークフロー",
+    "自動検証"
+  ],
+  "createdAt": "2026-12-29",
+  "updatedAt": "2026-12-29",
+  "registeredAt": "2026-12-29T11:05:30.410Z",
+  "path": "articles/2026-12-29_lauren-pstack-deep-dive/index.html",
+  "sourceUrl": null,
+  "sourceAuthor": null,
+  "theme": "blueprint",
+  "origin": "learnforge",
+  "sourceRef": "2026-12-29_lauren-pstack-deep-dive",
+  "contentHash": "5ca4cbe4fe2dd92a79dbe60b470559d8c51f4ccfcece12f9f93dc7b6089e96ef",
+  "assets": []
+}
