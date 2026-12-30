@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "id": "2026-12-30_behavioral-economics-core",
+  "title": "人はなぜ「損するとわかっている選択」をしてしまうのか ― 行動経済学の核心をたどる",
+  "summary": "カーネマン＆トヴェルスキーのプロスペクト理論（損失回避）を中心に、システム1/2、アジアの疾病問題、アンカリング・保有効果・サンクコストの代表実験、さらにナッジと最新のi-frame/s-frame論争までを体感UI付きで解説する。",
+  "category": "一般教養",
+  "tags": [
+    "行動経済学",
+    "プロスペクト理論",
+    "認知バイアス",
+    "ナッジ",
+    "意思決定"
+  ],
+  "createdAt": "2026-12-30",
+  "updatedAt": "2026-12-30",
+  "registeredAt": "2026-12-30T05:25:56.485Z",
+  "path": "articles/2026-12-30_behavioral-economics-core/index.html",
+  "sourceUrl": null,
+  "sourceAuthor": null,
+  "theme": "explorable",
+  "origin": "learnforge",
+  "sourceRef": "2026-12-30_behavioral-economics-core",
+  "contentHash": "da51b1cd3a982b48edf27d35c5b2b30f563b2171135a5cc41c371304e6224f6b",
+  "assets": []
+}

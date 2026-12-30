@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
-  "totalCount": 9,
+  "totalCount": 10,
   "categories": [
     {
       "name": "AIエージェント設計",
       "count": 3
     },
     {
-      "name": "AI活用ワークフロー",
-      "count": 2
+      "name": "一般教養",
+      "count": 3
     },
     {
-      "name": "一般教養",
+      "name": "AI活用ワークフロー",
       "count": 2
     },
     {
@@ -38,6 +38,10 @@
     },
     {
       "name": "アーキテクチャ",
+      "count": 2
+    },
+    {
+      "name": "行動経済学",
       "count": 2
     },
     {
@@ -89,6 +93,10 @@
       "count": 1
     },
     {
+      "name": "ナッジ",
+      "count": 1
+    },
+    {
       "name": "ナッシュ均衡",
       "count": 1
     },
@@ -101,6 +109,10 @@
       "count": 1
     },
     {
+      "name": "プロスペクト理論",
+      "count": 1
+    },
+    {
       "name": "プロンプト",
       "count": 1
     },
@@ -109,11 +121,11 @@
       "count": 1
     },
     {
-      "name": "現代思想",
+      "name": "意思決定",
       "count": 1
     },
     {
-      "name": "行動経済学",
+      "name": "現代思想",
       "count": 1
     },
     {
@@ -153,6 +165,10 @@
       "count": 1
     },
     {
+      "name": "認知バイアス",
+      "count": 1
+    },
+    {
       "name": "比較哲学",
       "count": 1
     },
@@ -170,6 +186,27 @@
     }
   ],
   "articles": [
+    {
+      "id": "2026-12-30_behavioral-economics-core",
+      "title": "人はなぜ「損するとわかっている選択」をしてしまうのか ― 行動経済学の核心をたどる",
+      "summary": "カーネマン＆トヴェルスキーのプロスペクト理論（損失回避）を中心に、システム1/2、アジアの疾病問題、アンカリング・保有効果・サンクコストの代表実験、さらにナッジと最新のi-frame/s-frame論争までを体感UI付きで解説する。",
+      "category": "一般教養",
+      "tags": [
+        "行動経済学",
+        "プロスペクト理論",
+        "認知バイアス",
+        "ナッジ",
+        "意思決定"
+      ],
+      "createdAt": "2026-12-30",
+      "updatedAt": "2026-12-30",
+      "registeredAt": "2026-12-30T05:25:56.485Z",
+      "path": "articles/2026-12-30_behavioral-economics-core/index.html",
+      "sourceUrl": null,
+      "sourceAuthor": null,
+      "theme": "explorable",
+      "origin": "learnforge"
+    },
     {
       "id": "2026-12-29_game-theory-society-and-systems",
       "title": "ゲーム理論で読み解く社会とシステム：囚人のジレンマからメカニズムデザインまで",

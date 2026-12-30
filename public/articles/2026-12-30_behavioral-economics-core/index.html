@@ -1,0 +1,1894 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="explorable">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>人はなぜ「損するとわかっている選択」をしてしまうのか ― 行動経済学の核心をたどる</title>
+
+  <meta name="description" content="カーネマン＆トヴェルスキーのプロスペクト理論（損失回避）を中心に、システム1/2、アジアの疾病問題、アンカリング・保有効果・サンクコストの代表実験、さらにナッジと最新のi-frame/s-frame論争までを体感UI付きで解説する。">
+  <meta name="keywords" content="行動経済学, プロスペクト理論, 認知バイアス, ナッジ, 意思決定">
+  <meta name="learnforge:theme" content="explorable">
+  <meta name="learnforge:profile" content="humanities-social">
+  <meta name="learnforge:density" content="standard">
+  <meta name="learnforge:category" content="一般教養">
+  <meta name="learnforge:source-type" content="topic-research">
+  <meta name="learnforge:date" content="2026-12-30">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "inLanguage": "ja",
+    "headline": "人はなぜ「損するとわかっている選択」をしてしまうのか ― 行動経済学の核心をたどる",
+    "description": "カーネマン＆トヴェルスキーのプロスペクト理論（損失回避）を中心に、システム1/2、アジアの疾病問題、アンカリング・保有効果・サンクコストの代表実験、さらにナッジと最新のi-frame/s-frame論争までを体感UI付きで解説する。",
+    "datePublished": "2026-12-30",
+    "articleSection": "一般教養",
+    "keywords": [
+      "行動経済学",
+      "プロスペクト理論",
+      "認知バイアス",
+      "ナッジ",
+      "意思決定"
+    ],
+    "isBasedOn": [
+      {
+        "@type": "CreativeWork",
+        "name": "The Nobel Prize in Economic Sciences (Herbert Simon 1978, Daniel Kahneman 2002, Richard Thaler 2017)",
+        "url": "https://www.nobelprize.org/"
+      },
+      {
+        "@type": "CreativeWork",
+        "name": "Daniel Kahneman & Amos Tversky, Prospect Theory: An Analysis of Decision under Risk (Econometrica, 1979)"
+      },
+      {
+        "@type": "CreativeWork",
+        "name": "Amos Tversky & Daniel Kahneman, The Framing of Decisions and the Psychology of Choice (Science, 1981)"
+      },
+      {
+        "@type": "CreativeWork",
+        "name": "Nick Chater & George Loewenstein, The i-frame and the s-frame (Behavioral and Brain Sciences, 2022/2023)"
+      },
+      {
+        "@type": "CreativeWork",
+        "name": "Wikipedia, Behavioral economics",
+        "url": "https://en.wikipedia.org/wiki/Behavioral_economics"
+      }
+    ],
+    "additionalProperty": [
+      {
+        "@type": "PropertyValue",
+        "name": "learnforge:theme",
+        "value": "explorable"
+      },
+      {
+        "@type": "PropertyValue",
+        "name": "learnforge:profile",
+        "value": "humanities-social"
+      },
+      {
+        "@type": "PropertyValue",
+        "name": "learnforge:density",
+        "value": "standard"
+      },
+      {
+        "@type": "PropertyValue",
+        "name": "learnforge:sourceType",
+        "value": "topic-research"
+      }
+    ]
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root[data-theme="explorable"] {
+      --bg-page: #FFFFFF;
+      --bg-card: #F7F7F8;
+      --bg-subtle: #F4F4F5;
+      --text-main: #18181B;
+      --text-sub: #52525B;
+      --text-muted: #71717A;
+      --border-light: #E4E4E7;
+      --border-strong: #D4D4D8;
+      --accent-primary: #4F46E5;
+      --accent-primary-soft: #EEF2FF;
+      --accent-secondary: #10B981;
+      --accent-secondary-soft: #ECFDF5;
+      --accent-warn: #F59E0B;
+      --accent-warn-soft: #FFFBEB;
+      --accent-loss: #DC2626;
+      --accent-loss-soft: #FEF2F2;
+      --font-heading: "Noto Sans JP", "BIZ UDPGothic", "Hiragino Kaku Gothic ProN", "Yu Gothic Medium", "Meiryo", system-ui, sans-serif;
+      --font-sans: "Noto Sans JP", "BIZ UDPGothic", "Hiragino Kaku Gothic ProN", "Yu Gothic Medium", "Meiryo", system-ui, sans-serif;
+      --font-mono: "JetBrains Mono", "Cascadia Mono", Consolas, "BIZ UDGothic", ui-monospace, monospace;
+      --radius-sm: 6px;
+      --radius-md: 12px;
+      --shadow-card: 0 1px 3px rgba(24, 24, 27, 0.06);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-page);
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.85;
+      text-autospace: normal;
+      line-break: strict;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page-shell {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 32px 24px 80px;
+    }
+
+    h1, h2, h3, h4, .lead, .subtitle {
+      font-feature-settings: "palt" 1;
+      word-break: auto-phrase;
+      overflow-wrap: break-word;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: var(--font-heading);
+      color: var(--text-main);
+      margin-top: 0;
+    }
+
+    .keep-phrase {
+      display: inline-block;
+    }
+
+    p {
+      margin: 0 0 1.15em;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    a {
+      color: var(--accent-primary);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    a:hover {
+      opacity: 0.8;
+    }
+
+    code, pre, .mono-badge {
+      font-family: var(--font-mono);
+    }
+
+    /* Header */
+    .article-header {
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border-light);
+      margin-bottom: 36px;
+    }
+
+    .meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .meta-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      border: 1px solid var(--border-light);
+      background: var(--bg-card);
+      color: var(--text-sub);
+    }
+
+    .badge-accent {
+      background: var(--accent-primary-soft);
+      border-color: rgba(79, 70, 229, 0.22);
+      color: var(--accent-primary);
+    }
+
+    .badge-mono {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .article-title {
+      font-size: clamp(1.7rem, 3.5vw, 2.35rem);
+      font-weight: 700;
+      line-height: 1.38;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+    }
+
+    .subtitle {
+      font-size: 1.03rem;
+      color: var(--text-sub);
+      line-height: 1.75;
+      margin-bottom: 24px;
+    }
+
+    /* TL;DR */
+    .tldr-box {
+      background: var(--accent-primary-soft);
+      border: 1px solid rgba(79, 70, 229, 0.2);
+      border-left: 4px solid var(--accent-primary);
+      border-radius: var(--radius-md);
+      padding: 20px 24px;
+      margin-bottom: 28px;
+    }
+
+    .tldr-label {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--accent-primary);
+      margin-bottom: 10px;
+    }
+
+    .tldr-list {
+      margin: 0;
+      padding-left: 20px;
+    }
+
+    .tldr-list li {
+      margin-bottom: 8px;
+      color: var(--text-main);
+    }
+
+    .tldr-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Nobel Milestones */
+    .nobel-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .nobel-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 15px 16px;
+    }
+
+    .nobel-year {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent-primary);
+      background: var(--accent-primary-soft);
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .nobel-name {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 4px;
+    }
+
+    .nobel-desc {
+      font-size: 13px;
+      color: var(--text-sub);
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    /* Sections */
+    .section {
+      margin-bottom: 52px;
+    }
+
+    .section-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--accent-primary);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .section-title {
+      font-size: clamp(1.3rem, 2.4vw, 1.62rem);
+      font-weight: 700;
+      line-height: 1.4;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-light);
+      margin-bottom: 20px;
+    }
+
+    .subsection-title {
+      font-size: 1.12rem;
+      font-weight: 700;
+      margin: 24px 0 12px;
+      color: var(--text-main);
+    }
+
+    /* System 1 vs System 2 Cards */
+    .dual-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin: 20px 0 24px;
+    }
+
+    .dual-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 20px 22px;
+    }
+
+    .dual-card-s1 {
+      border-top: 4px solid var(--accent-warn);
+    }
+
+    .dual-card-s2 {
+      border-top: 4px solid var(--accent-primary);
+    }
+
+    .dual-tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .dual-card-s1 .dual-tag {
+      background: var(--accent-warn-soft);
+      color: #B45309;
+    }
+
+    .dual-card-s2 .dual-tag {
+      background: var(--accent-primary-soft);
+      color: var(--accent-primary);
+    }
+
+    .dual-card h3 {
+      font-size: 1.1rem;
+      margin-bottom: 8px;
+    }
+
+    .dual-list {
+      margin: 10px 0 0;
+      padding-left: 18px;
+      font-size: 14.5px;
+      color: var(--text-sub);
+    }
+
+    .dual-list li {
+      margin-bottom: 6px;
+    }
+
+    /* Interactive Prospect Theory Simulator */
+    .interactive-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 22px 24px;
+      margin: 24px 0;
+      box-shadow: var(--shadow-card);
+    }
+
+    .interactive-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .interactive-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      margin: 0;
+      color: var(--text-main);
+    }
+
+    .interactive-badge {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent-primary);
+      background: var(--accent-primary-soft);
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+
+    .slider-bar {
+      background: #FFFFFF;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      padding: 14px 18px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .slider-label {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .slider-value {
+      font-family: var(--font-mono);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--accent-primary);
+      min-width: 72px;
+    }
+
+    input[type="range"].pt-slider {
+      flex: 1 1 220px;
+      accent-color: var(--accent-primary);
+      cursor: pointer;
+      height: 6px;
+    }
+
+    .scroll-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .figure-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      background: #FFFFFF;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+    }
+
+    .readout-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .readout-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+    }
+
+    .readout-card.gain {
+      border-left: 4px solid var(--accent-secondary);
+    }
+
+    .readout-card.loss {
+      border-left: 4px solid var(--accent-loss);
+    }
+
+    .readout-card.ratio {
+      border-left: 4px solid var(--accent-primary);
+    }
+
+    .readout-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .readout-num {
+      font-family: var(--font-mono);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .readout-card.gain .readout-num {
+      color: #059669;
+    }
+
+    .readout-card.loss .readout-num {
+      color: var(--accent-loss);
+    }
+
+    .readout-card.ratio .readout-num {
+      color: var(--accent-primary);
+    }
+
+    .readout-note {
+      font-size: 12.5px;
+      color: var(--text-sub);
+      margin-top: 3px;
+    }
+
+    .figure-note {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 12px;
+      line-height: 1.65;
+    }
+
+    /* Framing Quiz (Asian Disease Problem) */
+    .quiz-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 14px;
+    }
+
+    .quiz-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 18px;
+    }
+
+    .quiz-step-label {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-bottom: 8px;
+    }
+
+    .quiz-step-gain {
+      background: var(--accent-secondary-soft);
+      color: #047857;
+    }
+
+    .quiz-step-loss {
+      background: var(--accent-loss-soft);
+      color: var(--accent-loss);
+    }
+
+    .quiz-prompt {
+      font-size: 14px;
+      color: var(--text-sub);
+      margin-bottom: 12px;
+      line-height: 1.65;
+    }
+
+    .choice-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .choice-btn {
+      appearance: none;
+      width: 100%;
+      text-align: left;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg-page);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.6;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .choice-btn:hover {
+      border-color: var(--accent-primary);
+      background: var(--accent-primary-soft);
+    }
+
+    .choice-btn[aria-pressed="true"] {
+      border-color: var(--accent-primary);
+      background: var(--accent-primary-soft);
+      font-weight: 600;
+      box-shadow: inset 3px 0 0 var(--accent-primary);
+    }
+
+    .choice-btn:focus-visible {
+      outline: 2px solid var(--accent-primary);
+      outline-offset: 2px;
+    }
+
+    .quiz-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .action-btn {
+      appearance: none;
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--accent-primary);
+      background: var(--accent-primary);
+      color: #FFFFFF;
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+    }
+
+    .action-btn:hover {
+      opacity: 0.9;
+    }
+
+    .action-btn.secondary {
+      background: #FFFFFF;
+      color: var(--text-sub);
+      border-color: var(--border-strong);
+    }
+
+    .action-btn.secondary:hover {
+      background: var(--bg-subtle);
+      opacity: 1;
+    }
+
+    .quiz-result {
+      margin-top: 16px;
+      background: #FFFFFF;
+      border: 1px solid rgba(79, 70, 229, 0.3);
+      border-left: 4px solid var(--accent-primary);
+      border-radius: var(--radius-sm);
+      padding: 16px 18px;
+      font-size: 14.5px;
+      line-height: 1.75;
+    }
+
+    .quiz-result[hidden] {
+      display: none;
+    }
+
+    .quiz-result-head {
+      font-weight: 700;
+      color: var(--accent-primary);
+      margin-bottom: 6px;
+    }
+
+    /* 3 Classic Experiments Grid */
+    .exp-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin: 20px 0 28px;
+    }
+
+    .exp-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .exp-meta {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--accent-primary);
+    }
+
+    .exp-card h3 {
+      font-size: 1.06rem;
+      margin: 0;
+    }
+
+    .exp-stat {
+      background: #FFFFFF;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .exp-body {
+      font-size: 14px;
+      color: var(--text-sub);
+      line-height: 1.7;
+      margin: 0;
+    }
+
+    /* Comparison Table */
+    table.comp-table {
+      width: 100%;
+      min-width: 620px;
+      border-collapse: collapse;
+      background: #FFFFFF;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      font-size: 14.2px;
+    }
+
+    table.comp-table th,
+    table.comp-table td {
+      padding: 13px 16px;
+      text-align: left;
+      vertical-align: top;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    table.comp-table thead th {
+      background: var(--bg-card);
+      font-weight: 700;
+      color: var(--text-main);
+      border-bottom: 2px solid var(--border-strong);
+    }
+
+    table.comp-table tbody th {
+      background: #FAFAFA;
+      font-weight: 700;
+      color: var(--text-main);
+      width: 24%;
+    }
+
+    table.comp-table tbody tr:last-child th,
+    table.comp-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Details Accordion */
+    details.accordion {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 15px 20px;
+      margin: 14px 0;
+    }
+
+    details.accordion summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--text-main);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    details.accordion summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.accordion summary::after {
+      content: "+";
+      font-family: var(--font-mono);
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--accent-primary);
+      flex-shrink: 0;
+    }
+
+    details.accordion[open] summary {
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    details.accordion[open] summary::after {
+      content: "−";
+    }
+
+    .accordion-body {
+      font-size: 14.8px;
+      color: var(--text-sub);
+      line-height: 1.8;
+    }
+
+    /* Closing Questions */
+    .questions-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 24px 26px;
+      margin-bottom: 36px;
+    }
+
+    .questions-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .q-item {
+      background: #FFFFFF;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      padding: 15px 17px;
+    }
+
+    .q-num {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent-primary);
+      margin-bottom: 4px;
+    }
+
+    .q-title {
+      font-weight: 700;
+      font-size: 14.8px;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+
+    .q-desc {
+      font-size: 13.5px;
+      color: var(--text-sub);
+      line-height: 1.65;
+    }
+
+    /* Sources Footer */
+    .sources-section {
+      border-top: 1px solid var(--border-strong);
+      padding-top: 24px;
+      font-size: 13.5px;
+      color: var(--text-sub);
+    }
+
+    .sources-list {
+      margin: 12px 0 0;
+      padding-left: 0;
+      list-style: none;
+    }
+
+    .sources-list li {
+      margin-bottom: 8px;
+      padding-left: 36px;
+      text-indent: -36px;
+      line-height: 1.65;
+    }
+
+    .source-id {
+      display: inline-block;
+      width: 36px;
+      text-indent: 0;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent-primary);
+    }
+
+    .cite {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      vertical-align: super;
+      margin-left: 2px;
+    }
+
+    /* Tooltip UI */
+    .tooltip-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: #FFFFFF;
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.16s ease, border-color 0.16s ease;
+    }
+
+    .tooltip-toggle-btn:hover {
+      background: var(--bg-subtle);
+    }
+
+    .tooltip-toggle-btn:focus-visible {
+      outline: 2px solid var(--accent-primary);
+      outline-offset: 2px;
+    }
+
+    .tooltip-toggle-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 34px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--accent-secondary);
+      color: #FFFFFF;
+    }
+
+    .tooltip-toggle-btn[aria-pressed="false"] .tooltip-toggle-pill {
+      background: var(--text-muted);
+    }
+
+    .term {
+      border-bottom: 1.5px dashed var(--accent-primary);
+      cursor: help;
+      padding-bottom: 1px;
+      border-radius: 2px;
+    }
+
+    .term::after {
+      content: "?";
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 14px;
+      height: 14px;
+      margin-left: 3px;
+      border-radius: 50%;
+      background: var(--accent-primary-soft);
+      color: var(--accent-primary);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      vertical-align: super;
+      line-height: 1;
+    }
+
+    .term:focus-visible {
+      outline: 2px solid var(--accent-primary);
+      outline-offset: 2px;
+    }
+
+    body.tooltips-off .term {
+      border-bottom: none;
+      cursor: auto;
+      padding-bottom: 0;
+    }
+
+    body.tooltips-off .term::after {
+      display: none;
+    }
+
+    .tooltip-popover {
+      position: fixed;
+      z-index: 9999;
+      max-width: min(340px, calc(100vw - 24px));
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: #FFFFFF;
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 12px 30px rgba(24, 24, 27, 0.14);
+      color: var(--text-main);
+      font-size: 13.5px;
+      line-height: 1.65;
+      pointer-events: none;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(4px);
+      transition: opacity 0.14s ease, transform 0.14s ease, visibility 0.14s ease;
+    }
+
+    .tooltip-popover.is-visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .tooltip-popover-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+
+    .tooltip-popover-title {
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .tooltip-popover-orig {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .tooltip-popover-body {
+      margin: 0;
+      color: var(--text-sub);
+    }
+
+    /* Responsive */
+    @media (max-width: 800px) {
+      .nobel-grid,
+      .dual-grid,
+      .readout-grid,
+      .quiz-grid,
+      .exp-grid,
+      .questions-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-shell {
+        padding: 20px 16px 56px;
+      }
+
+      .tldr-box,
+      .interactive-box,
+      .questions-box {
+        padding: 18px 16px;
+      }
+    }
+
+    @media print {
+      body {
+        background: #FFFFFF !important;
+        color: #000000 !important;
+      }
+
+      .no-print,
+      .tooltip-toggle-btn,
+      .tooltip-popover,
+      .slider-bar,
+      .quiz-actions {
+        display: none !important;
+      }
+
+      .quiz-result[hidden] {
+        display: block !important;
+      }
+
+      details.accordion {
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <!-- Header -->
+    <header class="article-header">
+      <div class="meta-bar">
+        <div class="meta-badges">
+          <span class="badge badge-accent">一般教養・行動経済学</span>
+          <span class="badge">Explorable 体感ガイド</span>
+          <span class="badge badge-mono">調査基準日 2026-12-30</span>
+        </div>
+        <button
+          type="button"
+          id="tooltipToggle"
+          class="tooltip-toggle-btn no-print"
+          aria-pressed="true"
+          aria-label="専門用語ツールチップの表示を切り替え"
+        >
+          <span>用語ツールチップ</span>
+          <span id="tooltipToggleState" class="tooltip-toggle-pill">ON</span>
+        </button>
+      </div>
+
+      <h1 class="article-title">
+        <span class="keep-phrase">人はなぜ</span><wbr><span class="keep-phrase">「損するとわかっている選択」を</span><wbr><span class="keep-phrase">してしまうのか</span><wbr><span class="keep-phrase"> ― 行動経済学の</span><wbr><span class="keep-phrase">核心をたどる</span>
+      </h1>
+      <p class="subtitle">
+        <span class="keep-phrase">頭では損得を</span><wbr><span class="keep-phrase">わかっているはずなのに、</span><wbr><span class="keep-phrase">つい非合理な判断を</span><wbr><span class="keep-phrase">選んでしまう。</span><wbr><span class="keep-phrase">プロスペクト理論の</span><wbr><span class="keep-phrase">S字カーブと</span><wbr><span class="keep-phrase">有名な選択実験を</span><wbr><span class="keep-phrase">実際に触りながら、</span><wbr><span class="keep-phrase">人間の意思決定のクセを</span><wbr><span class="keep-phrase">解き明かす。</span>
+      </p>
+
+      <div class="tldr-box">
+        <div class="tldr-label">TL;DR ― 30秒で掴む核心</div>
+        <ul class="tldr-list">
+          <li><strong>人間は「予測可能なかたち」で非合理になる</strong>：行動経済学は、伝統的経済学が描く完璧な計算機（ホモ・エコノミクス）ではなく、認知の制約ゆえに直感に頼る生身の人間（<span class="term" tabindex="0" data-term="限定合理性">限定合理性</span>）を分析する<span class="cite">[S1]</span>。</li>
+          <li><strong>同じ1万円でも「損」の痛みは約2倍</strong>：<span class="term" tabindex="0" data-term="プロスペクト理論">プロスペクト理論</span>（1979年）は、人が「いまの状態」を基準に損得を感じ、利得の喜びより損失の痛みを約2倍強く感じる（<span class="term" tabindex="0" data-term="損失回避">損失回避</span>）ことを明らかにした<span class="cite">[S2]</span>。</li>
+          <li><strong>万能薬ではない現在地</strong>：心理を応用した<span class="term" tabindex="0" data-term="ナッジ">ナッジ</span>が政策やUXに広がる一方、近年は一部実験の再現性検証や「個人の心理だけでなく制度設計こそ変えるべきだ」という議論も進んでいる<span class="cite">[S6][S7]</span>。</li>
+        </ul>
+      </div>
+
+      <div class="nobel-grid" aria-label="ノーベル経済学賞で見る行動経済学の歩み">
+        <div class="nobel-card">
+          <div class="nobel-year">1978 ノーベル賞</div>
+          <div class="nobel-name">ハーバート・サイモン</div>
+          <p class="nobel-desc">人間の認知・時間の限界を踏まえた「限定合理性」と「満足化（ほどほどで決める）」を提唱<span class="cite">[S1]</span>。</p>
+        </div>
+        <div class="nobel-card">
+          <div class="nobel-year">2002 ノーベル賞</div>
+          <div class="nobel-name">ダニエル・カーネマン</div>
+          <p class="nobel-desc">エイモス・トヴェルスキーとの共同研究（プロスペクト理論など）で心理学を経済学へ統合<span class="cite">[S1][S2]</span>。</p>
+        </div>
+        <div class="nobel-card">
+          <div class="nobel-year">2017 ノーベル賞</div>
+          <div class="nobel-name">リチャード・セイラー</div>
+          <p class="nobel-desc">保有効果やセルフコントロールの欠如を体系化し、「ナッジ」で現実の制度設計へ応用<span class="cite">[S1][S6]</span>。</p>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- Section 1 -->
+      <section class="section" id="sec-systems">
+        <div class="section-eyebrow">Section 01 / Bounded Rationality &amp; Two Systems</div>
+        <h2 class="section-title">なぜ人は「完璧に計算」できないのか ― 限定合理性と2つの思考</h2>
+
+        <p>
+          伝統的な経済学は、人間を「あらゆる情報を集め、将来の利益を正確に計算して最善手を選ぶ存在（ホモ・エコノミクス）」と仮定して美しい数式を組み立ててきた。しかし現実の私たちは、値下がりした株を売れずに持ち続けたり、面白くない映画を「チケット代がもったいない」と最後まで観たりしてしまう。
+        </p>
+        <p>
+          このギャップに早くから注目したハーバート・サイモンは、人間には時間・情報・計算能力に限りがあるため、最適解を探し尽くすのではなく「十分に満足できる解（満足化）」で手を打つと論じた（限定合理性）<span class="cite">[S1]</span>。さらにダニエル・カーネマンは『ファスト＆スロー』（2011年）で、人間の頭の中で働く2つの思考モードをわかりやすく整理した<span class="cite">[S1]</span>。
+        </p>
+
+        <div class="dual-grid">
+          <article class="dual-card dual-card-s1">
+            <span class="dual-tag">速い思考（自動運転）</span>
+            <h3><span class="term" tabindex="0" data-term="システム1">システム1</span>：直感・省エネ・感情</h3>
+            <p style="font-size: 14.5px; color: var(--text-sub);">
+              意識的な努力なしに一瞬で動く思考モード。飛んできたボールを避ける、相手の表情から怒りを察する、見慣れた単語を読むといった日常の大半を処理する<span class="cite">[S1]</span>。
+            </p>
+            <ul class="dual-list">
+              <li><strong>強み</strong>：圧倒的に速く、脳のエネルギーを消費しない。</li>
+              <li><strong>弱み</strong>：印象や言い回しに引っ張られやすく、確率や統計の計算を誤りやすい。</li>
+            </ul>
+          </article>
+
+          <article class="dual-card dual-card-s2">
+            <span class="dual-tag">遅い思考（手動運転）</span>
+            <h3><span class="term" tabindex="0" data-term="システム2">システム2</span>：熟考・論理・検証</h3>
+            <p style="font-size: 14.5px; color: var(--text-sub);">
+              意識して注意を向けないと動かない思考モード。「17 × 24」を暗算する、複雑な契約書を読み解く、衝動を抑えて比較検討するときに起動する<span class="cite">[S1]</span>。
+            </p>
+            <ul class="dual-list">
+              <li><strong>強み</strong>：論理的な検証や、システム1の早とちりを修正できる。</li>
+              <li><strong>弱み</strong>：怠け者で疲れやすく、忙しいときほどシステム1の答えをそのまま承認してしまう。</li>
+            </ul>
+          </article>
+        </div>
+
+        <p>
+          行動経済学が見つけた最大の面白さは、私たちが「でたらめに間違える」のではなく、<strong>システム1の省エネな近道（ヒューリスティクス）によって、誰もが似た方向に同じ間違いをする</strong>点にある<span class="cite">[S1][S3]</span>。
+        </p>
+      </section>
+
+      <!-- Section 2 -->
+      <section class="section" id="sec-prospect">
+        <div class="section-eyebrow">Section 02 / Prospect Theory &amp; Loss Aversion</div>
+        <h2 class="section-title">同じ1万円でも「損」の方が2倍つらい ― プロスペクト理論のS字カーブ</h2>
+
+        <p>
+          1979年、心理学者のダニエル・カーネマンとエイモス・トヴェルスキーが発表した「プロスペクト理論」は、行動経済学の土台を築いた論文である<span class="cite">[S2]</span>。二人は人間の損得感覚に3つの特徴があることを見抜いた。
+        </p>
+        <p>
+          第一に、人は「全財産がいくらか」という絶対額ではなく、<strong>「いまの状態（参照点）」から増えたか減ったか</strong>で価値を測る。第二に、金額が大きくなるほど1円あたりの嬉しさ・つらさの増え方は鈍る（感応度逓減）。そして第三に、<strong>同じ金額なら損失の痛みは利得の喜びのおよそ2倍強い（損失回避）</strong><span class="cite">[S2]</span>。下のスライダーを動かして、S字カーブの非対称性を確かめてみよう。
+        </p>
+
+        <!-- Interactive Prospect Theory Value Function -->
+        <div class="interactive-box" aria-label="プロスペクト理論・損失回避シミュレーター">
+          <div class="interactive-header">
+            <h3 class="interactive-title">図1：プロスペクト理論のS字型価値関数（スライダー連動）</h3>
+            <span class="interactive-badge">動かして体感</span>
+          </div>
+
+          <div class="slider-bar no-print">
+            <label for="ptAmountSlider" class="slider-label">変動する金額（参照点からの差）：</label>
+            <input type="range" id="ptAmountSlider" class="pt-slider" min="1" max="10" step="1" value="5" aria-label="変動する金額を1万円から10万円の範囲で調整">
+            <span id="ptAmountDisplay" class="slider-value">±5万円</span>
+          </div>
+
+          <div class="scroll-wrap">
+            <svg class="figure-svg" viewBox="0 0 760 390" style="min-width: 600px;" role="img" aria-label="プロスペクト理論のS字型価値関数グラフ。利得領域は上に凸で緩やか、損失領域は下に凸で約2倍急に落ち込む構造を示す">
+              <!-- Quadrant Backgrounds -->
+              <rect x="380" y="24" width="350" height="156" fill="#ECFDF5" opacity="0.45"/>
+              <rect x="30" y="180" width="350" height="182" fill="#FEF2F2" opacity="0.5"/>
+
+              <!-- Grid Lines -->
+              <line x1="30" y1="90" x2="730" y2="90" stroke="#E4E4E7" stroke-width="1" stroke-dasharray="4 4"/>
+              <line x1="30" y1="270" x2="730" y2="270" stroke="#E4E4E7" stroke-width="1" stroke-dasharray="4 4"/>
+              <line x1="205" y1="24" x2="205" y2="362" stroke="#E4E4E7" stroke-width="1" stroke-dasharray="4 4"/>
+              <line x1="555" y1="24" x2="555" y2="362" stroke="#E4E4E7" stroke-width="1" stroke-dasharray="4 4"/>
+
+              <!-- Axes -->
+              <line x1="30" y1="180" x2="730" y2="180" stroke="#52525B" stroke-width="1.8"/>
+              <line x1="380" y1="24" x2="380" y2="362" stroke="#52525B" stroke-width="1.8"/>
+
+              <!-- Axis Labels -->
+              <text x="724" y="170" text-anchor="end" font-size="13" font-weight="700" fill="#047857">利得（＋）→</text>
+              <text x="36" y="170" text-anchor="start" font-size="13" font-weight="700" fill="#DC2626">← 損失（−）</text>
+              <text x="392" y="42" font-size="12.5" font-weight="700" fill="#047857">心理的な喜び（＋）</text>
+              <text x="392" y="352" font-size="12.5" font-weight="700" fill="#DC2626">心理的な痛み（−）</text>
+
+              <!-- Reference Point Label -->
+              <circle cx="380" cy="180" r="5" fill="#18181B"/>
+              <text x="370" y="168" text-anchor="end" font-size="12" font-weight="700" fill="#18181B">参照点（現状 0円）</text>
+
+              <!-- Annotations (Placed safely in corners away from curve) -->
+              <rect x="36" y="42" width="328" height="58" rx="8" fill="#FFFFFF" stroke="#E4E4E7" stroke-width="1"/>
+              <text x="50" y="64" font-size="12.5" font-weight="700" fill="#4F46E5">S字カーブの重要な帰結</text>
+              <text x="50" y="84" font-size="12" fill="#52525B">得の場面では安全策、損の場面では賭けに出やすい</text>
+
+              <rect x="444" y="268" width="272" height="58" rx="8" fill="#FFFFFF" stroke="#FECACA" stroke-width="1.2"/>
+              <text x="458" y="290" font-size="12.5" font-weight="700" fill="#DC2626">損失領域は傾きが約2倍急</text>
+              <text x="458" y="310" font-size="12" fill="#52525B">「確定した損」を避けるためリスクを取りがち</text>
+
+              <!-- S-Curve Paths (Gain: concave, Loss: steeper convex) -->
+              <path id="ptGainCurve" d="" fill="none" stroke="#10B981" stroke-width="3.5" stroke-linecap="round"/>
+              <path id="ptLossCurve" d="" fill="none" stroke="#DC2626" stroke-width="3.5" stroke-linecap="round"/>
+
+              <!-- Dynamic Guide Lines & Points -->
+              <line id="ptGainGuideV" x1="540" y1="180" x2="540" y2="120" stroke="#10B981" stroke-width="1.5" stroke-dasharray="4 3"/>
+              <line id="ptGainGuideH" x1="380" y1="120" x2="540" y2="120" stroke="#10B981" stroke-width="1.5" stroke-dasharray="4 3"/>
+              <circle id="ptGainDot" cx="540" cy="120" r="7" fill="#10B981" stroke="#FFFFFF" stroke-width="2"/>
+              <text id="ptGainText" x="552" y="114" font-size="12.5" font-weight="700" fill="#047857">+5万円</text>
+
+              <line id="ptLossGuideV" x1="220" y1="180" x2="220" y2="300" stroke="#DC2626" stroke-width="1.5" stroke-dasharray="4 3"/>
+              <line id="ptLossGuideH" x1="220" y1="300" x2="380" y2="300" stroke="#DC2626" stroke-width="1.5" stroke-dasharray="4 3"/>
+              <circle id="ptLossDot" cx="220" cy="300" r="7" fill="#DC2626" stroke="#FFFFFF" stroke-width="2"/>
+              <text id="ptLossText" x="208" y="324" text-anchor="end" font-size="12.5" font-weight="700" fill="#DC2626">-5万円</text>
+            </svg>
+          </div>
+
+          <div class="readout-grid">
+            <div class="readout-card gain">
+              <div class="readout-label">利得の心理的価値（模式値）</div>
+              <div id="ptGainScore" class="readout-num">+4.12</div>
+              <div id="ptGainSub" class="readout-note">+5万円を得たときの嬉しさ</div>
+            </div>
+            <div class="readout-card loss">
+              <div class="readout-label">損失の心理的価値（模式値）</div>
+              <div id="ptLossScore" class="readout-num">-9.27</div>
+              <div id="ptLossSub" class="readout-note">-5万円を失ったときの痛み</div>
+            </div>
+            <div class="readout-card ratio">
+              <div class="readout-label">損得の非対称性</div>
+              <div class="readout-num">約 2.25倍</div>
+              <div class="readout-note">同額でも「損」の方がはるかに重く響く</div>
+            </div>
+          </div>
+
+          <p class="figure-note">
+            ※背景補足：グラフ上の数値は、プロスペクト理論の代表的パラメータ（利得 <code>v(x) = x^0.88</code>、損失 <code>v(-x) = -2.25 × x^0.88</code>）を用いた視覚化用の模式モデルであり、実際の感じ方には個人差・文脈差がある<span class="cite">[S2]</span>。
+          </p>
+        </div>
+      </section>
+
+      <!-- Section 3 -->
+      <section class="section" id="sec-framing">
+        <div class="section-eyebrow">Section 03 / Framing Effect Experiment</div>
+        <h2 class="section-title">言葉の枠組みで判断が裏返る ― 「アジアの疾病問題」を体験する</h2>
+
+        <p>
+          プロスペクト理論の「利得では安全策、損失ではギャンブル」という性質を最も鮮やかに示したのが、トヴェルスキー＆カーネマン（1981年）の「アジアの疾病問題」である<span class="cite">[S2]</span>。600人の命がかかった感染症対策について、下の2つの質問に直感で答えてみてほしい。
+        </p>
+
+        <!-- Interactive Framing Quiz -->
+        <div class="interactive-box" aria-label="アジアの疾病問題フレーミング体感クイズ">
+          <div class="interactive-header">
+            <h3 class="interactive-title">体感ミニ実験：あなたならどちらの対策を選ぶ？</h3>
+            <span class="interactive-badge">2問クリックで種明かし</span>
+          </div>
+
+          <div class="quiz-grid">
+            <!-- Question 1: Gain Frame -->
+            <div class="quiz-card">
+              <span class="quiz-step-label quiz-step-gain">状況1（表現パターンA）</span>
+              <p class="quiz-prompt">
+                未知の感染症が流行し、放置すれば<strong>600人</strong>が亡くなると予測されている。2つの対策のうち、どちらを選ぶか？
+              </p>
+              <div class="choice-group" role="group" aria-label="状況1の選択肢">
+                <button type="button" class="choice-btn" data-q="1" data-val="sure" aria-pressed="false">
+                  <strong>計画A：</strong>200人が確実に助かる。
+                </button>
+                <button type="button" class="choice-btn" data-q="1" data-val="gamble" aria-pressed="false">
+                  <strong>計画B：</strong>1/3の確率で600人全員が助かり、2/3の確率で誰も助からない。
+                </button>
+              </div>
+            </div>
+
+            <!-- Question 2: Loss Frame -->
+            <div class="quiz-card">
+              <span class="quiz-step-label quiz-step-loss">状況2（表現パターンB）</span>
+              <p class="quiz-prompt">
+                同じく<strong>600人</strong>が亡くなると予測される感染症に対し、次の2つの対策ならどちらを選ぶか？
+              </p>
+              <div class="choice-group" role="group" aria-label="状況2の選択肢">
+                <button type="button" class="choice-btn" data-q="2" data-val="sure" aria-pressed="false">
+                  <strong>計画C：</strong>400人が確実に死亡する。
+                </button>
+                <button type="button" class="choice-btn" data-q="2" data-val="gamble" aria-pressed="false">
+                  <strong>計画D：</strong>1/3の確率で誰も死なず、2/3の確率で600人全員が死亡する。
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="quiz-actions no-print">
+            <button type="button" id="quizRevealBtn" class="action-btn">種明かしと解説を見る</button>
+            <button type="button" id="quizResetBtn" class="action-btn secondary">選択をリセット</button>
+          </div>
+
+          <div id="quizResult" class="quiz-result" hidden>
+            <div id="quizResultHead" class="quiz-result-head">種明かし：状況1と状況2は数学的にまったく同じ問題</div>
+            <p id="quizPersonalMsg" style="margin-bottom: 10px;"></p>
+            <p>
+              600人のうち「200人が助かる（計画A）」ことと、「400人が死亡する（計画C）」ことは完全に同じ結果である。計画Bと計画Dも期待値・確率分布ともに同一だ。それでも1981年の実験では、<strong>「助かる（利得フレーム）」と書かれると多数派が安全な計画Aを選び、「死亡する（損失フレーム）」と書かれると多数派が賭けの計画Dへ反転した</strong><span class="cite">[S2]</span>。
+            </p>
+            <p>
+              このように、中身が同じでも言い回し（枠組み）によって選択が裏返る現象を<span class="term" tabindex="0" data-term="フレーミング効果">フレーミング効果</span>と呼ぶ。「生存率90%の手術」と「死亡率10%の手術」で患者の印象が大きく変わるのも、まったく同じ仕組みによる。
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 4 -->
+      <section class="section" id="sec-experiments">
+        <div class="section-eyebrow">Section 04 / Three Classic Experiments</div>
+        <h2 class="section-title">日常に潜む3つの代表実験 ― アンカリング・保有効果・サンクコスト</h2>
+
+        <p>
+          損失回避やシステム1の直感は、私たちの買い物・交渉・プロジェクト管理のあらゆる場面に顔を出す。行動経済学の歴史でとくに有名な3つの実験を並べてみる。
+        </p>
+
+        <div class="exp-grid">
+          <article class="exp-card">
+            <div class="exp-meta">1974 / Tversky &amp; Kahneman</div>
+            <h3><span class="term" tabindex="0" data-term="アンカリング効果">アンカリング効果</span><br>「幸運の車輪」実験</h3>
+            <div class="exp-stat">10を見た群：中央値 約25%<br>65を見た群：中央値 約45%</div>
+            <p class="exp-body">
+              細工されたルーレットで<strong>10</strong>か<strong>65</strong>を出させた直後、「国連加盟国に占めるアフリカ諸国の割合」を推測させた。無関係な数字と知っていながら、最初の数字（アンカー）からの調整が不十分になり回答が大きく引っ張られた<span class="cite">[S3]</span>。定価「1万円 → 半額5,000円」の価格表示が効く理由でもある。
+            </p>
+          </article>
+
+          <article class="exp-card">
+            <div class="exp-meta">1990 / Kahneman, Knetsch &amp; Thaler</div>
+            <h3><span class="term" tabindex="0" data-term="保有効果">保有効果</span><br>「マグカップ」実験</h3>
+            <div class="exp-stat">所有者の売値（WTA）は<br>非所有者の買値（WTP）の約2倍</div>
+            <p class="exp-body">
+              ランダムに大学のマグカップを配られた人（所有者）と、配られなかった人（買い手）で希望取引価格を比べた。従来の経済学なら売値と買値はほぼ一致するはずだが、所有者は「手放す痛み（損失回避）」から約2倍の価格を要求した<span class="cite">[S5]</span>。無料お試し期間で解約しにくくなる心理と地続きだ。
+            </p>
+          </article>
+
+          <article class="exp-card">
+            <div class="exp-meta">1985 / Arkes &amp; Blumer</div>
+            <h3><span class="term" tabindex="0" data-term="サンクコスト">サンクコスト</span>効果<br>「劇場券＆スキー旅行」実験</h3>
+            <div class="exp-stat">定価で買った客の方が<br>割引客より多く観劇に通った</div>
+            <p class="exp-body">
+              すでに支払って回収不能な費用（埋没費用）は将来の判断に関係ないはずだが、定価でシーズン券を買った人ほど多く来場し、同日に重複予約したスキー旅行の設問でも「楽しいが安い旅行」より「楽しくないが高い旅行」を選びがちだった<span class="cite">[S4]</span>。「無駄にしたくない」という感情が撤退を遅らせる。
+            </p>
+          </article>
+        </div>
+
+        <h3 class="subsection-title">伝統的経済学 vs 行動経済学</h3>
+        <div class="scroll-wrap">
+          <table class="comp-table">
+            <thead>
+              <tr>
+                <th>比較の観点</th>
+                <th>伝統的経済学（ホモ・エコノミクス）</th>
+                <th>行動経済学（限定合理性）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th>損得の評価基準</th>
+                <td>最終的な資産総額や期待効用の最大化</td>
+                <td>現状（参照点）からの増減。損は得の約2倍重く感じる<span class="cite">[S2]</span></td>
+              </tr>
+              <tr>
+                <th>計算力と自制心</th>
+                <td>あらゆる情報を瞬時に計算し、計画通りに実行できる</td>
+                <td>システム1の直感に頼りやすく、先延ばしや衝動が起きる<span class="cite">[S1]</span></td>
+              </tr>
+              <tr>
+                <th>言い回し・初期設定</th>
+                <td>数学的に同じ内容なら、表現が変わっても選択は変わらない</td>
+                <td>フレーミングやデフォルト設定で選択が大きく反転する<span class="cite">[S2][S6]</span></td>
+              </tr>
+              <tr>
+                <th>過去のコスト</th>
+                <td>回収不能なコストは無視し、これからの損得だけで決める</td>
+                <td>サンクコストに引きずられ、損失を取り戻そうと深追いしやすい<span class="cite">[S4]</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Section 5 -->
+      <section class="section" id="sec-frontier">
+        <div class="section-eyebrow">Section 05 / Policy Application &amp; Current Debates</div>
+        <h2 class="section-title">社会への応用と、行動経済学の現在地</h2>
+
+        <p>
+          行動経済学は実験室の中だけにとどまらず、各国の公共政策やWebサービスの設計へ広く取り入れられてきた。一方で、2010年代後半以降は「本当にそこまで万能なのか」という健全な検証と自己批判も進んでいる。
+        </p>
+
+        <details class="accordion">
+          <summary>社会への応用：「ナッジ（選択アーキテクチャ）」はどう機能するか</summary>
+          <div class="accordion-body">
+            <p>
+              リチャード・セイラーとキャス・サンスティーンは2008年の著書『実践 行動経済学（<em>Nudge</em>）』で、禁止や罰則といった強制を使わず、選択肢の並べ方や初期設定（選択アーキテクチャ）を工夫して望ましい行動をそっと後押しする手法を「ナッジ」と名付けた<span class="cite">[S6]</span>。
+            </p>
+            <p>
+              代表例は、退職金積立制度を「希望者が申し込む（オプトイン）」から「原則全員加入・嫌なら脱退できる（オプトアウト）」へ変える設計だ。自由な選択権を残したまま、人間の「デフォルトのままにしておきやすい」というシステム1の傾向を味方につける発想である<span class="cite">[S6]</span>。
+            </p>
+          </div>
+        </details>
+
+        <details class="accordion">
+          <summary>限界と最新論争：再現性危機と「i-frame vs s-frame」問題</summary>
+          <div class="accordion-body">
+            <p>
+              行動経済学が脚光を浴びたあと、科学的な検証も厳しくなった。第一に、2010年代後半からの<strong>再現性危機</strong>により、無意識の言葉かけで行動が大きく変わる「プライミング効果」など一部の古典実験が追試で再現しにくいことが指摘された<span class="cite">[S7]</span>（※一方で、損失回避・フレーミング効果・デフォルト効果など中核的な知見の多くは繰り返し確認されている）。
+            </p>
+            <p>
+              第二に、2022〜2023年にニック・チェイターとジョージ・ローウェンスタインが提起した<strong><span class="term" tabindex="0" data-term="i-frame / s-frame">i-frame / s-frame</span>論争</strong>がある<span class="cite">[S7]</span>。二人は、個人の行動を微調整するナッジ（i-frame）は実際の効果が小さく、気候変動や肥満のような大きな課題で税制・規制・インフラ改革（s-frame）を先送りする言い訳に利用されかねないと警鐘を鳴らした。これに対しセイラーやサンスティーンらは「個人介入と制度改革は対立するものではなく相互補完的だ」と反論しており、現在も活発な議論が続いている<span class="cite">[S7]</span>。
+            </p>
+          </div>
+        </details>
+      </section>
+
+      <!-- Closing Questions -->
+      <section class="section" id="sec-questions">
+        <div class="questions-box">
+          <div class="section-eyebrow" style="margin-bottom: 4px;">Closing / Questions for Decision-Making</div>
+          <h2 class="section-title" style="border-bottom: none; padding-bottom: 0; margin-bottom: 8px;">自分の判断を見直すための4つの問い</h2>
+          <p style="font-size: 14.5px; color: var(--text-sub); margin-bottom: 0;">
+            バイアスを完全に消し去ることはできないが、重要な決断の前に次の4つを問いかけるだけで、システム2を起動するきっかけになる。
+          </p>
+
+          <div class="questions-grid">
+            <div class="q-item">
+              <div class="q-num">Q1 / FRAMING</div>
+              <div class="q-title">逆の言い回しにしても、同じ選択をするか？</div>
+              <div class="q-desc">「90%成功」を「10%失敗」に言い換えてみる。印象が大きく揺らぐなら、フレーミングに引っ張られているサインだ。</div>
+            </div>
+            <div class="q-item">
+              <div class="q-num">Q2 / SUNK COST</div>
+              <div class="q-title">いまゼロから選ぶとしても、これを選ぶか？</div>
+              <div class="q-desc">これまでに投じた時間やお金をいったん忘れ、「今日初めてこの選択肢を見たら買うか・続けるか」と自問する。</div>
+            </div>
+            <div class="q-item">
+              <div class="q-num">Q3 / ANCHOR</div>
+              <div class="q-title">最初に見た数字（定価や比較対象）に縛られていないか？</div>
+              <div class="q-desc">割引率や他人の提示額ではなく、自分にとっての基準価格や予算上限から逆算して妥当性を確かめる。</div>
+            </div>
+            <div class="q-item">
+              <div class="q-num">Q4 / STRUCTURE</div>
+              <div class="q-title">気合で変えるべきか、環境（デフォルト）を変えるべきか？</div>
+              <div class="q-desc">自分の意志力に頼るより、自動積立や通知オフなど「良い行動が初期設定になる仕組み」を先に整える方が続きやすい。</div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Sources Footer -->
+    <footer class="sources-section" id="sec-sources">
+      <h2 class="subsection-title" style="margin-top: 0;">出典一覧（調査基準日：2026-12-30）</h2>
+      <ul class="sources-list">
+        <li><span class="source-id">[S1]</span>The Nobel Prize, Economic Sciences Laureates（Herbert Simon 1978, Daniel Kahneman 2002, Richard Thaler 2017）および Daniel Kahneman, <em>Thinking, Fast and Slow</em>（2011） — <a href="https://www.nobelprize.org/" target="_blank" rel="noopener noreferrer">nobelprize.org</a></li>
+        <li><span class="source-id">[S2]</span>Daniel Kahneman &amp; Amos Tversky, "Prospect Theory: An Analysis of Decision under Risk"（<em>Econometrica</em>, 1979）および "The Framing of Decisions and the Psychology of Choice"（<em>Science</em>, 1981）</li>
+        <li><span class="source-id">[S3]</span>Amos Tversky &amp; Daniel Kahneman, "Judgment under Uncertainty: Heuristics and Biases"（<em>Science</em>, 1974）</li>
+        <li><span class="source-id">[S4]</span>Hal R. Arkes &amp; Catherine Blumer, "The Psychology of Sunk Cost"（<em>Organizational Behavior and Human Decision Processes</em>, 1985）</li>
+        <li><span class="source-id">[S5]</span>Daniel Kahneman, Jack L. Knetsch &amp; Richard H. Thaler, "Experimental Tests of the Endowment Effect and the Coase Theorem"（<em>Journal of Political Economy</em>, 1990）</li>
+        <li><span class="source-id">[S6]</span>Richard H. Thaler &amp; Cass R. Sunstein, <em>Nudge: Improving Decisions About Health, Wealth, and Happiness</em>（Yale University Press, 2008）</li>
+        <li><span class="source-id">[S7]</span>Nick Chater &amp; George Loewenstein, "The i-frame and the s-frame: How focusing on individual-level solutions has led behavioral public policy astray"（<em>Behavioral and Brain Sciences</em>, 2022/2023）および Behavioral Scientist 論争解説</li>
+        <li><span class="source-id">[S8]</span>Wikipedia, "Behavioral economics" / "Prospect theory" — <a href="https://en.wikipedia.org/wiki/Behavioral_economics" target="_blank" rel="noopener noreferrer">en.wikipedia.org</a></li>
+      </ul>
+    </footer>
+  </div>
+
+  <!-- Tooltip Popover -->
+  <div
+    id="tooltipPopover"
+    class="tooltip-popover no-print"
+    role="tooltip"
+    aria-hidden="true"
+  >
+    <div class="tooltip-popover-head">
+      <span id="popTitle" class="tooltip-popover-title"></span>
+      <span id="popOrig" class="tooltip-popover-orig"></span>
+    </div>
+    <p id="popBody" class="tooltip-popover-body"></p>
+  </div>
+
+  <script>
+    (() => {
+      /* 1. Term Tooltip & Toggle */
+      const TERM_DICT = {
+        "限定合理性": {
+          orig: "Bounded Rationality",
+          desc: "情報・時間・認知能力の制約から、人間は数学的な最適解ではなく「十分満足できる解（満足化）」を選ぶという概念（ハーバート・サイモン）。"
+        },
+        "システム1": {
+          orig: "System 1",
+          desc: "速く・自動的・直感的で労力がかからない思考モード。日常判断の大半を担うが、認知バイアスの温床にもなる。"
+        },
+        "システム2": {
+          orig: "System 2",
+          desc: "遅く・意識的・論理的でエネルギーを消費する思考モード。複雑な計算やシステム1のチェックを担う。"
+        },
+        "プロスペクト理論": {
+          orig: "Prospect Theory",
+          desc: "不確実な状況での人の選択を「参照点」「S字型の価値関数」「損失回避」で説明する行動経済学の中核理論（1979年）。"
+        },
+        "損失回避": {
+          orig: "Loss Aversion",
+          desc: "同じ金額であっても、得をする喜びより損をする痛みの方を約2倍強く感じる心理傾向。"
+        },
+        "フレーミング効果": {
+          orig: "Framing Effect",
+          desc: "数学的に同一の内容でも、「助かる」か「死ぬ」かといった表現の枠組みによって選好が逆転する現象。"
+        },
+        "アンカリング効果": {
+          orig: "Anchoring Effect",
+          desc: "最初に提示された数値（たとえ無関係でも）が基準点となり、その後の推測が引きずられる現象。"
+        },
+        "保有効果": {
+          orig: "Endowment Effect",
+          desc: "一度自分の所有物になると、手放すことを損失と感じて客観的価値以上に高く評価してしまう現象。"
+        },
+        "サンクコスト": {
+          orig: "Sunk Cost（埋没費用）",
+          desc: "すでに支払ってしまい、これから何を選んでも回収できない時間・労力・お金。"
+        },
+        "ナッジ": {
+          orig: "Nudge",
+          desc: "強制や禁止を用いず、デフォルト設定や選択肢の配置（選択アーキテクチャ）によって望ましい行動をそっと後押しする手法。"
+        },
+        "i-frame / s-frame": {
+          orig: "Individual-frame / System-frame",
+          desc: "個人の心理・行動を微調整する介入（i-frame）と、税制・規制・インフラなど社会制度を変える介入（s-frame）を対比した枠組み。"
+        }
+      };
+
+      const tooltipToggle = document.getElementById("tooltipToggle");
+      const tooltipToggleState = document.getElementById("tooltipToggleState");
+      const popover = document.getElementById("tooltipPopover");
+      const popTitle = document.getElementById("popTitle");
+      const popOrig = document.getElementById("popOrig");
+      const popBody = document.getElementById("popBody");
+
+      let tooltipsEnabled = true;
+      let activeTermEl = null;
+      let openedByFocusAt = 0;
+
+      function hideTooltip() {
+        if (!popover) return;
+        popover.classList.remove("is-visible");
+        popover.setAttribute("aria-hidden", "true");
+        activeTermEl = null;
+      }
+
+      function positionTooltip(targetEl) {
+        const rect = targetEl.getBoundingClientRect();
+        const popRect = popover.getBoundingClientRect();
+        const margin = 12;
+
+        let left = rect.left + rect.width / 2 - popRect.width / 2;
+        if (left < margin) left = margin;
+        if (left + popRect.width > window.innerWidth - margin) {
+          left = window.innerWidth - popRect.width - margin;
+        }
+
+        let top = rect.top - popRect.height - 10;
+        if (top < margin) {
+          top = rect.bottom + 10;
+        }
+        if (top + popRect.height > window.innerHeight - margin) {
+          top = Math.max(margin, window.innerHeight - popRect.height - margin);
+        }
+
+        popover.style.left = Math.round(left) + "px";
+        popover.style.top = Math.round(top) + "px";
+      }
+
+      function showTooltip(targetEl) {
+        if (!tooltipsEnabled || !popover) return;
+        const key = targetEl.getAttribute("data-term");
+        const entry = TERM_DICT[key];
+        if (!entry) return;
+
+        activeTermEl = targetEl;
+        popTitle.textContent = key;
+        popOrig.textContent = entry.orig || "";
+        popBody.textContent = entry.desc || "";
+
+        popover.classList.add("is-visible");
+        popover.setAttribute("aria-hidden", "false");
+        positionTooltip(targetEl);
+      }
+
+      if (tooltipToggle) {
+        tooltipToggle.addEventListener("click", () => {
+          tooltipsEnabled = !tooltipsEnabled;
+          document.body.classList.toggle("tooltips-off", !tooltipsEnabled);
+          tooltipToggle.setAttribute("aria-pressed", tooltipsEnabled ? "true" : "false");
+          if (tooltipToggleState) {
+            tooltipToggleState.textContent = tooltipsEnabled ? "ON" : "OFF";
+          }
+          if (!tooltipsEnabled) hideTooltip();
+        });
+      }
+
+      document.querySelectorAll(".term[data-term]").forEach((el) => {
+        el.addEventListener("mouseenter", () => showTooltip(el));
+        el.addEventListener("mouseleave", () => {
+          if (activeTermEl === el) hideTooltip();
+        });
+        el.addEventListener("focus", () => {
+          openedByFocusAt = Date.now();
+          showTooltip(el);
+        });
+        el.addEventListener("blur", () => {
+          if (activeTermEl === el) hideTooltip();
+        });
+        el.addEventListener("click", (e) => {
+          if (!tooltipsEnabled) return;
+          e.stopPropagation();
+          if (activeTermEl === el && popover.classList.contains("is-visible")) {
+            if (Date.now() - openedByFocusAt < 300) return;
+            hideTooltip();
+          } else {
+            showTooltip(el);
+          }
+        });
+      });
+
+      document.addEventListener("click", (e) => {
+        if (activeTermEl && !e.target.closest(".term")) {
+          hideTooltip();
+        }
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") hideTooltip();
+      });
+
+      window.addEventListener("scroll", () => {
+        if (activeTermEl && popover && popover.classList.contains("is-visible")) {
+          positionTooltip(activeTermEl);
+        }
+      }, { passive: true });
+
+      window.addEventListener("resize", () => {
+        if (activeTermEl && popover && popover.classList.contains("is-visible")) {
+          positionTooltip(activeTermEl);
+        }
+      });
+
+      /* 2. Prospect Theory Value Function Simulator */
+      const originX = 380;
+      const originY = 180;
+      const xScale = 31;    // 10万円 -> 310px
+      const yGainMax = 68;  // v(10) = 10^0.88 = 7.586 -> ~68px up
+      const yLossMax = 153; // -2.25 * 7.586 = -17.07 -> ~153px down (leaves 28px bottom clearance)
+      const maxVal = Math.pow(10, 0.88);
+
+      function valueGain(x) {
+        return Math.pow(x, 0.88);
+      }
+
+      function valueLoss(x) {
+        return -2.25 * Math.pow(x, 0.88);
+      }
+
+      function buildCurves() {
+        const gainPts = [];
+        const lossPts = [];
+        for (let i = 0; i <= 40; i++) {
+          const x = (i / 40) * 10;
+          const gx = originX + x * xScale;
+          const gy = originY - (valueGain(x) / maxVal) * yGainMax;
+          gainPts.push(`${i === 0 ? "M" : "L"} ${gx.toFixed(1)} ${gy.toFixed(1)}`);
+
+          const lx = originX - x * xScale;
+          const ly = originY + (Math.abs(valueLoss(x)) / (2.25 * maxVal)) * yLossMax;
+          lossPts.push(`${i === 0 ? "M" : "L"} ${lx.toFixed(1)} ${ly.toFixed(1)}`);
+        }
+        const gainCurve = document.getElementById("ptGainCurve");
+        const lossCurve = document.getElementById("ptLossCurve");
+        if (gainCurve) gainCurve.setAttribute("d", gainPts.join(" "));
+        if (lossCurve) lossCurve.setAttribute("d", lossPts.join(" "));
+      }
+
+      const ptSlider = document.getElementById("ptAmountSlider");
+      const ptAmountDisplay = document.getElementById("ptAmountDisplay");
+      const ptGainDot = document.getElementById("ptGainDot");
+      const ptGainGuideV = document.getElementById("ptGainGuideV");
+      const ptGainGuideH = document.getElementById("ptGainGuideH");
+      const ptGainText = document.getElementById("ptGainText");
+      const ptLossDot = document.getElementById("ptLossDot");
+      const ptLossGuideV = document.getElementById("ptLossGuideV");
+      const ptLossGuideH = document.getElementById("ptLossGuideH");
+      const ptLossText = document.getElementById("ptLossText");
+      const ptGainScore = document.getElementById("ptGainScore");
+      const ptLossScore = document.getElementById("ptLossScore");
+      const ptGainSub = document.getElementById("ptGainSub");
+      const ptLossSub = document.getElementById("ptLossSub");
+
+      function updateProspectSimulator(amount) {
+        const gVal = valueGain(amount);
+        const lVal = valueLoss(amount);
+
+        const gx = originX + amount * xScale;
+        const gy = originY - (gVal / maxVal) * yGainMax;
+        const lx = originX - amount * xScale;
+        const ly = originY + (Math.abs(lVal) / (2.25 * maxVal)) * yLossMax;
+
+        if (ptAmountDisplay) ptAmountDisplay.textContent = `±${amount}万円`;
+
+        if (ptGainDot) {
+          ptGainDot.setAttribute("cx", gx.toFixed(1));
+          ptGainDot.setAttribute("cy", gy.toFixed(1));
+        }
+        if (ptGainGuideV) {
+          ptGainGuideV.setAttribute("x1", gx.toFixed(1));
+          ptGainGuideV.setAttribute("x2", gx.toFixed(1));
+          ptGainGuideV.setAttribute("y2", gy.toFixed(1));
+        }
+        if (ptGainGuideH) {
+          ptGainGuideH.setAttribute("y1", gy.toFixed(1));
+          ptGainGuideH.setAttribute("x2", gx.toFixed(1));
+          ptGainGuideH.setAttribute("y2", gy.toFixed(1));
+        }
+        if (ptGainText) {
+          let textX, textY, anchor;
+          if (amount <= 3) {
+            textX = gx + 12;
+            textY = amount === 1 ? 198 : gy + 18;
+            anchor = "start";
+          } else {
+            textX = gx - 10;
+            textY = gy - 14;
+            anchor = "end";
+          }
+          ptGainText.setAttribute("x", textX.toFixed(1));
+          ptGainText.setAttribute("y", textY.toFixed(1));
+          ptGainText.setAttribute("text-anchor", anchor);
+          ptGainText.textContent = `+${amount}万円 (+${gVal.toFixed(1)})`;
+        }
+
+        if (ptLossDot) {
+          ptLossDot.setAttribute("cx", lx.toFixed(1));
+          ptLossDot.setAttribute("cy", ly.toFixed(1));
+        }
+        if (ptLossGuideV) {
+          ptLossGuideV.setAttribute("x1", lx.toFixed(1));
+          ptLossGuideV.setAttribute("x2", lx.toFixed(1));
+          ptLossGuideV.setAttribute("y2", ly.toFixed(1));
+        }
+        if (ptLossGuideH) {
+          ptLossGuideH.setAttribute("y1", ly.toFixed(1));
+          ptLossGuideH.setAttribute("x1", lx.toFixed(1));
+          ptLossGuideH.setAttribute("y2", ly.toFixed(1));
+        }
+        if (ptLossText) {
+          let lTextX, lTextY, lAnchor;
+          if (amount <= 3) {
+            lTextX = lx - 14;
+            lTextY = amount === 1 ? 198 : ly - 8;
+            lAnchor = "end";
+          } else {
+            lTextX = lx + 16;
+            lTextY = ly + 20;
+            lAnchor = "start";
+          }
+          ptLossText.setAttribute("x", lTextX.toFixed(1));
+          ptLossText.setAttribute("y", lTextY.toFixed(1));
+          ptLossText.setAttribute("text-anchor", lAnchor);
+          ptLossText.textContent = `-${amount}万円 (${lVal.toFixed(1)})`;
+        }
+
+        if (ptGainScore) ptGainScore.textContent = `+${gVal.toFixed(2)}`;
+        if (ptLossScore) ptLossScore.textContent = `${lVal.toFixed(2)}`;
+        if (ptGainSub) ptGainSub.textContent = `+${amount}万円を得たときの嬉しさ`;
+        if (ptLossSub) ptLossSub.textContent = `-${amount}万円を失ったときの痛み`;
+      }
+
+      buildCurves();
+      if (ptSlider) {
+        updateProspectSimulator(Number(ptSlider.value));
+        ptSlider.addEventListener("input", () => {
+          updateProspectSimulator(Number(ptSlider.value));
+        });
+      }
+
+      /* 3. Asian Disease Problem Framing Quiz */
+      const quizState = { 1: null, 2: null };
+      const choiceButtons = Array.from(document.querySelectorAll(".choice-btn[data-q]"));
+      const quizRevealBtn = document.getElementById("quizRevealBtn");
+      const quizResetBtn = document.getElementById("quizResetBtn");
+      const quizResult = document.getElementById("quizResult");
+      const quizPersonalMsg = document.getElementById("quizPersonalMsg");
+
+      function renderQuizResult() {
+        if (!quizResult || !quizPersonalMsg) return;
+        const a1 = quizState[1];
+        const a2 = quizState[2];
+
+        if (a1 === "sure" && a2 === "gamble") {
+          quizPersonalMsg.innerHTML =
+            "<strong>あなたの選択（計画A ＋ 計画D）：典型的なフレーミング反転です！</strong> 1981年の原実験の多数派とまったく同じパターンで、「助かる」表現では安全策、「死亡する」表現ではギャンブルを選んでいます。";
+        } else if (a1 && a2 && a1 === a2) {
+          const label = a1 === "sure" ? "計画A ＋ 計画C（どちらも安全策）" : "計画B ＋ 計画D（どちらも確率勝負）";
+          quizPersonalMsg.innerHTML =
+            `<strong>あなたの選択（${label}）：一貫した選択です！</strong> 表現の言い換えに惑わされず、同じ期待値・リスク構造に対してブレずに判断できています。`;
+        } else if (a1 === "gamble" && a2 === "sure") {
+          quizPersonalMsg.innerHTML =
+            "<strong>あなたの選択（計画B ＋ 計画C）：珍しい逆反転パターンです。</strong> 同じ確率分布の2問で異なるリスク選好を選んでおり、表現の違いが直感に影響した例といえます。";
+        } else {
+          quizPersonalMsg.innerHTML =
+            "<strong>実験の結論：</strong> まだ両方を選んでいない状態でも解説を確認できます。ぜひ上の2問を直感で選んでから見比べてみてください。";
+        }
+
+        quizResult.hidden = false;
+      }
+
+      choiceButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const q = btn.getAttribute("data-q");
+          const val = btn.getAttribute("data-val");
+          quizState[q] = val;
+
+          choiceButtons
+            .filter((b) => b.getAttribute("data-q") === q)
+            .forEach((b) => b.setAttribute("aria-pressed", b === btn ? "true" : "false"));
+
+          if (quizState[1] && quizState[2]) {
+            renderQuizResult();
+          }
+        });
+      });
+
+      if (quizRevealBtn) {
+        quizRevealBtn.addEventListener("click", () => renderQuizResult());
+      }
+
+      if (quizResetBtn) {
+        quizResetBtn.addEventListener("click", () => {
+          quizState[1] = null;
+          quizState[2] = null;
+          choiceButtons.forEach((b) => b.setAttribute("aria-pressed", "false"));
+          if (quizResult) quizResult.hidden = true;
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
