@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
   "id": "2026-12-30_pmbok-guide-deep-dive",
-  "title": "PMBOK徹底解説：第1版から第8版への進化・構造・実務テーラリング",
-  "summary": "PMBOKの第1版から最新第8版（2025/2026年）までの構造進化と全体像を徹底解説。6つの原則・7つのパフォーマンス領域・5重点分野と40プロセスの仕組み、2026年7月改訂のPMP試験（ECO 2026）、ISO 21502・PRINCE2・Scrumとの比較、現場で重くせず活かすテーラリング実践手順まで網羅する。",
+  "title": "PMBOK®ガイド 第8版 徹底解説：6つの原則・7つのパフォーマンス領域・40プロセスの全体設計",
+  "summary": "PMBOK®ガイド第8版の全体設計を徹底解説。価値実現システムと5つのライフサイクル、6つの原則（Why）、7つのパフォーマンス領域と全40プロセスの完全マトリクス・個別解説（What/How）、5つの重点分野の循環、テーラリング4ステップ、PMO・AI・調達までを1ファイルに網羅する。",
   "category": "プロジェクト管理",
   "tags": [
     "PMBOK",
     "PMBOK第8版",
     "プロジェクトマネジメント",
-    "PMP",
+    "40プロセス",
     "テーラリング"
   ],
   "createdAt": "2026-12-30",
@@ -20,6 +20,6 @@
   "theme": "blueprint",
   "origin": "learnforge",
   "sourceRef": "2026-12-30_pmbok-guide-deep-dive",
-  "contentHash": "5a7385819f73e887b4137b402c86d62a8aad1b1ede46f1482fb1e79f013d26bf",
+  "contentHash": "ae1fe7c0690339451b21873cc240060a406c5f41893f96632b54bac6bc534e2c",
   "assets": []
 }
