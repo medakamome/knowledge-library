@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "2026-12-30_grok-build-extreme-shift-left",
+  "title": "Grok Build並列エージェント開発の実測記録：PRなし・極端なShift Left・機械的強制による7日間4,654コミット",
+  "summary": "@poteto（Lauren Tan）がGrok Buildの並列クラウドエージェント67,223体を使い、PRなし・直列マージキュー・極端なShift Left（形式証明・フォールト注入・決定論的シミュレーション・ABBAベンチ・3OSゲート）で7日間に4,654コミット・クリーン率99.98%を達成した開発アーキテクチャと薄いスキル運用を徹底解説する。",
+  "category": "AIエージェント設計",
+  "tags": [
+    "Grok Build",
+    "AIエージェント",
+    "Shift Left",
+    "マージキュー",
+    "自動検証",
+    "Software Factory"
+  ],
+  "createdAt": "2026-12-30",
+  "updatedAt": "2026-12-30",
+  "registeredAt": "2026-12-30T06:30:40.864Z",
+  "path": "articles/2026-12-30_grok-build-extreme-shift-left/index.html",
+  "sourceUrl": "https://x.com/poteto/status/2137749795133354178?2A=0hXRKFb8ckWnXv3xA5E",
+  "sourceAuthor": "lauren（Lauren Tan、`@poteto`、SpaceX Super Intelligence / `@SpaceXSI` 所属バッジ付き） / X（旧Twitter）",
+  "theme": "blueprint",
+  "origin": "learnforge",
+  "sourceRef": "2026-12-30_grok-build-extreme-shift-left",
+  "contentHash": "ccba425115d3168ec08b4cb9ab0016e40c884e48551738fcaeef3602d0be3b05",
+  "assets": []
+}

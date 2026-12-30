@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "totalCount": 10,
+  "totalCount": 11,
   "categories": [
     {
       "name": "AIエージェント設計",
-      "count": 3
+      "count": 4
     },
     {
       "name": "一般教養",
@@ -26,14 +26,22 @@
   "tags": [
     {
       "name": "AIエージェント",
-      "count": 4
+      "count": 5
     },
     {
       "name": "ワークフロー",
       "count": 3
     },
     {
+      "name": "自動検証",
+      "count": 3
+    },
+    {
       "name": "Claude Code",
+      "count": 2
+    },
+    {
+      "name": "Software Factory",
       "count": 2
     },
     {
@@ -42,10 +50,6 @@
     },
     {
       "name": "行動経済学",
-      "count": 2
-    },
-    {
-      "name": "自動検証",
       "count": 2
     },
     {
@@ -73,6 +77,10 @@
       "count": 1
     },
     {
+      "name": "Grok Build",
+      "count": 1
+    },
+    {
       "name": "Harness",
       "count": 1
     },
@@ -81,7 +89,7 @@
       "count": 1
     },
     {
-      "name": "Software Factory",
+      "name": "Shift Left",
       "count": 1
     },
     {
@@ -114,6 +122,10 @@
     },
     {
       "name": "プロンプト",
+      "count": 1
+    },
+    {
+      "name": "マージキュー",
       "count": 1
     },
     {
@@ -205,6 +217,28 @@
       "sourceUrl": null,
       "sourceAuthor": null,
       "theme": "explorable",
+      "origin": "learnforge"
+    },
+    {
+      "id": "2026-12-30_grok-build-extreme-shift-left",
+      "title": "Grok Build並列エージェント開発の実測記録：PRなし・極端なShift Left・機械的強制による7日間4,654コミット",
+      "summary": "@poteto（Lauren Tan）がGrok Buildの並列クラウドエージェント67,223体を使い、PRなし・直列マージキュー・極端なShift Left（形式証明・フォールト注入・決定論的シミュレーション・ABBAベンチ・3OSゲート）で7日間に4,654コミット・クリーン率99.98%を達成した開発アーキテクチャと薄いスキル運用を徹底解説する。",
+      "category": "AIエージェント設計",
+      "tags": [
+        "Grok Build",
+        "AIエージェント",
+        "Shift Left",
+        "マージキュー",
+        "自動検証",
+        "Software Factory"
+      ],
+      "createdAt": "2026-12-30",
+      "updatedAt": "2026-12-30",
+      "registeredAt": "2026-12-30T06:30:40.864Z",
+      "path": "articles/2026-12-30_grok-build-extreme-shift-left/index.html",
+      "sourceUrl": "https://x.com/poteto/status/2137749795133354178?2A=0hXRKFb8ckWnXv3xA5E",
+      "sourceAuthor": "lauren（Lauren Tan、`@poteto`、SpaceX Super Intelligence / `@SpaceXSI` 所属バッジ付き） / X（旧Twitter）",
+      "theme": "blueprint",
       "origin": "learnforge"
     },
     {
