@@ -1,0 +1,2447 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="blueprint">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PMBOK徹底解説：第1版から第8版への進化・構造・実務テーラリング</title>
+
+  <meta name="description" content="PMBOKの第1版から最新第8版（2025/2026年）までの進化と全体構造を徹底解説。6つの原則・7つのパフォーマンス領域・5重点分野と40プロセスの仕組み、2026年PMP試験改訂、ISO 21502・PRINCE2・Scrumとの比較、現場で重くせず活かすテーラリング実践手順まで網羅する。">
+  <meta name="keywords" content="PMBOK, PMBOK第8版, プロジェクトマネジメント, PMP, テーラリング">
+  <meta name="learnforge:theme" content="blueprint">
+  <meta name="learnforge:profile" content="practical">
+  <meta name="learnforge:density" content="deep">
+  <meta name="learnforge:category" content="プロジェクト管理">
+  <meta name="learnforge:source-type" content="topic-research">
+  <meta name="learnforge:date" content="2026-12-30">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "inLanguage": "ja",
+    "headline": "PMBOK徹底解説：第1版から第8版への進化・構造・実務テーラリング",
+    "description": "PMBOKの第1版から最新第8版（2025/2026年）までの進化と全体構造を徹底解説。6つの原則・7つのパフォーマンス領域・5重点分野と40プロセスの仕組み、2026年PMP試験改訂、ISO 21502・PRINCE2・Scrumとの比較、現場で重くせず活かすテーラリング実践手順まで網羅する。",
+    "datePublished": "2026-12-30",
+    "articleSection": "プロジェクト管理",
+    "keywords": [
+      "PMBOK",
+      "PMBOK第8版",
+      "プロジェクトマネジメント",
+      "PMP",
+      "テーラリング"
+    ],
+    "isBasedOn": [
+      {
+        "@type": "CreativeWork",
+        "name": "PMBOK® Guide – Eighth Edition（公式標準・第8版および第7版概要） / PMI",
+        "url": "https://www.pmi.org/standards/pmbok"
+      },
+      {
+        "@type": "CreativeWork",
+        "name": "『プロジェクトマネジメント知識体系ガイド（PMBOK®ガイド）第8版＋プロジェクトマネジメント標準』日本語版案内 / PMI日本支部",
+        "url": "https://www.pmi-japan.org/"
+      },
+      {
+        "@type": "CreativeWork",
+        "name": "PMP® Certification & 2026 Exam Content Outline / PMI",
+        "url": "https://www.pmi.org/certifications/project-management-pmp"
+      },
+      {
+        "@type": "CreativeWork",
+        "name": "ISO 21502:2020 — Project, programme and portfolio management — Guidance on project management / ISO",
+        "url": "https://www.iso.org/standard/74947.html"
+      },
+      {
+        "@type": "CreativeWork",
+        "name": "PRINCE2® Project Management Methodology / PeopleCert",
+        "url": "https://www.peoplecert.org/browse-certifications/project-programme-and-portfolio-management/PRINCE2-2"
+      },
+      {
+        "@type": "CreativeWork",
+        "name": "PMBOK Guide Edition History & 40-Process Mapping / Project Management Knowledge",
+        "url": "https://project-management-knowledge.com/"
+      }
+    ],
+    "additionalProperty": [
+      {
+        "@type": "PropertyValue",
+        "name": "learnforge:theme",
+        "value": "blueprint"
+      },
+      {
+        "@type": "PropertyValue",
+        "name": "learnforge:profile",
+        "value": "practical"
+      },
+      {
+        "@type": "PropertyValue",
+        "name": "learnforge:density",
+        "value": "deep"
+      },
+      {
+        "@type": "PropertyValue",
+        "name": "learnforge:sourceType",
+        "value": "topic-research"
+      }
+    ]
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root[data-theme="blueprint"] {
+      --bg-page: #F3F6FA;
+      --bg-grid: rgba(37, 99, 235, 0.07);
+      --bg-card: #FFFFFF;
+      --bg-subtle: #F8FAFC;
+      --bg-inspector: #0F172A;
+      --text-main: #0F172A;
+      --text-sub: #334155;
+      --text-muted: #475569;
+      --text-inspector: #E2E8F0;
+      --border-light: #E2E8F0;
+      --border-strong: #94A3B8;
+      --accent-primary: #2563EB;
+      --accent-primary-soft: #EFF6FF;
+      --accent-secondary: #EA580C;
+      --accent-secondary-soft: #FFF7ED;
+      --accent-success: #059669;
+      --accent-success-soft: #ECFDF5;
+      --font-heading: "Noto Sans JP", "BIZ UDPGothic", "Hiragino Kaku Gothic ProN", "Yu Gothic Medium", "Meiryo", system-ui, sans-serif;
+      --font-sans: "Noto Sans JP", "BIZ UDPGothic", "Hiragino Kaku Gothic ProN", "Yu Gothic Medium", "Meiryo", system-ui, sans-serif;
+      --font-mono: "JetBrains Mono", "Cascadia Mono", Consolas, "BIZ UDGothic", ui-monospace, monospace;
+      --radius-sm: 4px;
+      --radius-md: 8px;
+      --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.05), 0 4px 12px rgba(15, 23, 42, 0.03);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-page);
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-page);
+      background-image:
+        linear-gradient(to right, var(--bg-grid) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--bg-grid) 1px, transparent 1px);
+      background-size: 24px 24px;
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.85;
+      text-autospace: normal;
+      line-break: strict;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page-shell {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 28px 24px 72px;
+    }
+
+    h1, h2, h3, h4, .lead, .subtitle {
+      font-feature-settings: "palt" 1;
+      word-break: auto-phrase;
+      overflow-wrap: break-word;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: var(--font-heading);
+      color: var(--text-main);
+      margin-top: 0;
+    }
+
+    .keep-phrase {
+      display: inline-block;
+    }
+
+    p {
+      margin: 0 0 1.1em;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    a {
+      color: var(--accent-primary);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    code, pre, .mono-badge {
+      font-family: var(--font-mono);
+    }
+
+    /* Header & Utility Bar */
+    .doc-header {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-strong);
+      border-top: 4px solid var(--accent-primary);
+      border-radius: var(--radius-md);
+      padding: 24px 28px 26px;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 24px;
+    }
+
+    .util-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      border-bottom: 1px dashed var(--border-light);
+    }
+
+    .meta-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid var(--border-light);
+      background: var(--bg-subtle);
+      color: var(--text-sub);
+    }
+
+    .badge-primary {
+      background: var(--accent-primary-soft);
+      border-color: #BFDBFE;
+      color: var(--accent-primary);
+    }
+
+    .badge-accent {
+      background: var(--accent-secondary-soft);
+      border-color: #FED7AA;
+      color: var(--accent-secondary);
+    }
+
+    .doc-title {
+      font-size: clamp(1.65rem, 3vw, 2.2rem);
+      line-height: 1.35;
+      letter-spacing: -0.01em;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      font-size: 15.5px;
+      color: var(--text-sub);
+      margin-bottom: 18px;
+      line-height: 1.7;
+    }
+
+    .tldr-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-left: 4px solid var(--accent-secondary);
+      border-radius: var(--radius-sm);
+      padding: 16px 20px;
+    }
+
+    .tldr-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent-secondary);
+      margin-bottom: 8px;
+    }
+
+    .tldr-list {
+      margin: 0;
+      padding-left: 20px;
+      color: var(--text-main);
+    }
+
+    .tldr-list li {
+      margin-bottom: 6px;
+    }
+
+    .tldr-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    /* TOC */
+    .toc-nav {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      margin-bottom: 28px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .toc-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .toc-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .toc-list a {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-light);
+      background: var(--bg-subtle);
+      color: var(--text-sub);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .toc-list a:hover {
+      border-color: var(--accent-primary);
+      color: var(--accent-primary);
+      background: var(--accent-primary-soft);
+    }
+
+    /* Sections */
+    .section-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 26px 28px;
+      margin-bottom: 26px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .sec-head {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      padding-bottom: 12px;
+      margin-bottom: 18px;
+      border-bottom: 1.5px solid var(--border-light);
+    }
+
+    .sec-num {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      color: #FFFFFF;
+      background: var(--accent-primary);
+      padding: 2px 8px;
+      border-radius: var(--radius-sm);
+      flex-shrink: 0;
+    }
+
+    .sec-head h2 {
+      font-size: 1.35rem;
+      line-height: 1.4;
+      margin: 0;
+      min-width: 0;
+      flex: 1;
+      overflow-wrap: anywhere;
+    }
+
+    h3 {
+      font-size: 1.08rem;
+      margin: 22px 0 10px;
+      color: var(--text-main);
+    }
+
+    .cite {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--accent-primary);
+      text-decoration: none;
+      padding: 0 2px;
+    }
+
+    .cite:hover {
+      text-decoration: underline;
+    }
+
+    .note-tag {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: var(--radius-sm);
+      background: var(--accent-secondary-soft);
+      color: var(--accent-secondary);
+      border: 1px solid #FED7AA;
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+
+    .callout {
+      background: var(--accent-primary-soft);
+      border: 1px solid #BFDBFE;
+      border-left: 4px solid var(--accent-primary);
+      border-radius: var(--radius-sm);
+      padding: 14px 18px;
+      margin: 16px 0;
+      font-size: 14.5px;
+      color: var(--text-main);
+    }
+
+    .callout-warn {
+      background: var(--accent-secondary-soft);
+      border-color: #FED7AA;
+      border-left-color: var(--accent-secondary);
+    }
+
+    /* Responsive Wrappers & Tables */
+    .scroll-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin: 16px 0;
+    }
+
+    .diagram-frame {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+
+    .diagram-frame svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .diagram-caption {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 10px;
+      line-height: 1.6;
+    }
+
+    table.spec-table {
+      width: 100%;
+      min-width: 640px;
+      border-collapse: collapse;
+      font-size: 14px;
+      background: var(--bg-card);
+    }
+
+    table.spec-table th,
+    table.spec-table td {
+      border: 1px solid var(--border-light);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+      line-height: 1.6;
+    }
+
+    table.spec-table thead th {
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      font-weight: 700;
+      border-bottom: 2px solid var(--border-strong);
+    }
+
+    table.spec-table tbody tr:nth-child(even) {
+      background: #FAFBFD;
+    }
+
+    .col-highlight {
+      background: #EFF6FF !important;
+    }
+
+    /* Grids & Cards */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin: 16px 0;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin: 16px 0;
+    }
+
+    .mini-card {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 15px 16px;
+    }
+
+    .mini-card-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .pin-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--accent-secondary);
+      color: #FFFFFF;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .mini-card h4 {
+      font-size: 15px;
+      margin: 0;
+      line-height: 1.35;
+    }
+
+    .en-sub {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .mini-card p {
+      font-size: 13.5px;
+      color: var(--text-sub);
+      line-height: 1.65;
+    }
+
+    /* Domain Inspector Tabs */
+    .domain-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 14px 0 16px;
+    }
+
+    .domain-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .domain-tab:hover {
+      border-color: var(--accent-primary);
+      background: var(--accent-primary-soft);
+    }
+
+    .domain-tab[aria-selected="true"] {
+      background: var(--accent-primary);
+      border-color: var(--accent-primary);
+      color: #FFFFFF;
+    }
+
+    .domain-tab .count-pill {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.08);
+    }
+
+    .domain-tab[aria-selected="true"] .count-pill {
+      background: rgba(255, 255, 255, 0.22);
+      color: #FFFFFF;
+    }
+
+    .domain-panel {
+      background: var(--bg-subtle);
+      border: 1.5px solid var(--accent-primary);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+    }
+
+    .domain-panel-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .domain-panel-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .domain-panel-meta {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--accent-primary);
+      font-weight: 700;
+    }
+
+    .proc-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      list-style: none;
+      margin: 12px 0;
+      padding: 0;
+    }
+
+    .proc-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      padding: 8px 11px;
+      font-size: 13.5px;
+      line-height: 1.5;
+    }
+
+    .proc-phase {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 3px;
+      background: var(--accent-primary-soft);
+      color: var(--accent-primary);
+      margin-right: 6px;
+    }
+
+    .domain-notes {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .domain-note-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      padding: 11px 14px;
+      font-size: 13.5px;
+      color: var(--text-sub);
+    }
+
+    .domain-note-box strong {
+      display: block;
+      color: var(--text-main);
+      margin-bottom: 4px;
+      font-size: 13px;
+    }
+
+    /* Stepper Animation & Dark Inspector */
+    .sim-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .sim-btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .sim-btn {
+      padding: 7px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .sim-btn:hover {
+      background: var(--accent-primary-soft);
+      border-color: var(--accent-primary);
+      color: var(--accent-primary);
+    }
+
+    .sim-btn-primary {
+      background: var(--accent-primary);
+      border-color: var(--accent-primary);
+      color: #FFFFFF;
+    }
+
+    .sim-btn-primary:hover {
+      background: #1D4ED8;
+      color: #FFFFFF;
+    }
+
+    .sim-status {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--accent-secondary);
+    }
+
+    @keyframes dashFlow {
+      to {
+        stroke-dashoffset: -28;
+      }
+    }
+
+    .flow-edge {
+      stroke-dasharray: 7 7;
+      transition: stroke 0.2s ease, stroke-width 0.2s ease;
+    }
+
+    .flow-edge.is-active {
+      stroke: #EA580C;
+      stroke-width: 3;
+      animation: dashFlow 0.9s linear infinite;
+    }
+
+    .sim-node {
+      cursor: pointer;
+    }
+
+    .sim-node rect {
+      transition: fill 0.2s ease, stroke 0.2s ease, stroke-width 0.2s ease;
+    }
+
+    .sim-node.is-active rect {
+      fill: #EFF6FF;
+      stroke: #EA580C;
+      stroke-width: 2.5;
+    }
+
+    .inspector-box {
+      margin-top: 14px;
+      background: var(--bg-inspector);
+      color: var(--text-inspector);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      border: 1px solid #334155;
+    }
+
+    .inspector-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #334155;
+    }
+
+    .inspector-title {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+
+    .inspector-tag {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      padding: 2px 8px;
+      border-radius: var(--radius-sm);
+      background: #EA580C;
+      color: #FFFFFF;
+      font-weight: 700;
+    }
+
+    .inspector-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .inspector-col {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid #334155;
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .inspector-col-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: #93C5FD;
+      font-weight: 700;
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    /* Contrast Cards (Critique vs Mitigation) */
+    .contrast-card {
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+
+    .contrast-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .contrast-left {
+      background: #FFF7ED;
+      padding: 14px 18px;
+      border-right: 1px solid var(--border-light);
+    }
+
+    .contrast-right {
+      background: #ECFDF5;
+      padding: 14px 18px;
+    }
+
+    .contrast-label {
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    .contrast-left .contrast-label {
+      color: var(--accent-secondary);
+    }
+
+    .contrast-right .contrast-label {
+      color: var(--accent-success);
+    }
+
+    /* Details Accordion */
+    details.accordion {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 13px 18px;
+      margin: 14px 0;
+    }
+
+    details.accordion summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--text-main);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 14.5px;
+    }
+
+    details.accordion summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.accordion summary::after {
+      content: "+";
+      font-family: var(--font-mono);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--accent-primary);
+      flex-shrink: 0;
+    }
+
+    details.accordion[open] summary {
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    details.accordion[open] summary::after {
+      content: "−";
+    }
+
+    /* Practical Checklist */
+    .check-list {
+      list-style: none;
+      padding: 0;
+      margin: 14px 0;
+    }
+
+    .check-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      padding: 11px 14px;
+      margin-bottom: 8px;
+      font-size: 14.5px;
+    }
+
+    .check-box {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent-primary);
+      background: var(--accent-primary-soft);
+      border: 1px solid #BFDBFE;
+      border-radius: 3px;
+      padding: 1px 6px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* ECO Bar */
+    .eco-bars {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 14px 0;
+    }
+
+    .eco-row {
+      display: grid;
+      grid-template-columns: 165px 1fr 78px;
+      align-items: center;
+      gap: 10px;
+      font-size: 13.5px;
+    }
+
+    .eco-track {
+      height: 18px;
+      background: var(--border-light);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .eco-fill {
+      height: 100%;
+      border-radius: 4px;
+    }
+
+    /* Footer Sources */
+    .doc-footer {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 22px 26px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .source-list {
+      list-style: none;
+      padding: 0;
+      margin: 12px 0 0;
+      font-size: 13.5px;
+      color: var(--text-sub);
+    }
+
+    .source-list li {
+      padding: 7px 0;
+      border-bottom: 1px dashed var(--border-light);
+      line-height: 1.6;
+    }
+
+    .source-list li:last-child {
+      border-bottom: none;
+    }
+
+    /* Tooltip UI (Reference Implementation) */
+    .tooltip-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.16s ease, border-color 0.16s ease;
+    }
+
+    .tooltip-toggle-btn:hover {
+      background: var(--bg-subtle);
+    }
+
+    .tooltip-toggle-btn:focus-visible {
+      outline: 2px solid var(--accent-primary);
+      outline-offset: 2px;
+    }
+
+    .tooltip-toggle-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 34px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--accent-secondary);
+      color: #FFFFFF;
+    }
+
+    .tooltip-toggle-btn[aria-pressed="false"] .tooltip-toggle-pill {
+      background: var(--text-muted);
+    }
+
+    .term {
+      border-bottom: 1.5px dashed var(--accent-primary);
+      cursor: help;
+      padding-bottom: 1px;
+      border-radius: 2px;
+    }
+
+    .term::after {
+      content: "?";
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 14px;
+      height: 14px;
+      margin-left: 3px;
+      border-radius: 50%;
+      background: var(--accent-primary-soft);
+      color: var(--accent-primary);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      vertical-align: super;
+      line-height: 1;
+    }
+
+    .term:focus-visible {
+      outline: 2px solid var(--accent-primary);
+      outline-offset: 2px;
+    }
+
+    body.tooltips-off .term {
+      border-bottom: none;
+      cursor: auto;
+      padding-bottom: 0;
+    }
+
+    body.tooltips-off .term::after {
+      display: none;
+    }
+
+    .tooltip-popover {
+      position: fixed;
+      z-index: 9999;
+      max-width: min(340px, calc(100vw - 24px));
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.16);
+      color: var(--text-main);
+      font-size: 13.5px;
+      line-height: 1.65;
+      pointer-events: none;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(4px);
+      transition: opacity 0.14s ease, transform 0.14s ease, visibility 0.14s ease;
+    }
+
+    .tooltip-popover.is-visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .tooltip-popover-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+
+    .tooltip-popover-title {
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .tooltip-popover-orig {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .tooltip-popover-body {
+      margin: 0;
+      color: var(--text-sub);
+    }
+
+    @media (max-width: 780px) {
+      .grid-2, .grid-3, .proc-list, .domain-notes, .inspector-grid, .contrast-grid {
+        grid-template-columns: 1fr;
+      }
+      .contrast-left {
+        border-right: none;
+        border-bottom: 1px solid var(--border-light);
+      }
+      .eco-row {
+        grid-template-columns: 120px 1fr 68px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-shell {
+        padding: 18px 14px 56px;
+      }
+      .doc-header, .section-card, .doc-footer {
+        padding: 18px 16px;
+      }
+      .sec-head h2 {
+        font-size: 1.15rem;
+        word-break: normal;
+        overflow-wrap: anywhere;
+      }
+      .diagram-frame svg {
+        max-width: none;
+        width: 720px;
+        height: auto;
+      }
+    }
+
+    @media print {
+      body {
+        background: #FFFFFF !important;
+        background-image: none !important;
+        color: #000000 !important;
+      }
+      .no-print, .tooltip-toggle-btn, .tooltip-popover, .sim-controls {
+        display: none !important;
+      }
+      .section-card, .doc-header, details.accordion {
+        box-shadow: none;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <!-- HEADER & TL;DR -->
+    <header class="doc-header">
+      <div class="util-bar">
+        <div class="meta-badges">
+          <span class="badge badge-primary"><span class="mono-badge">DEEP</span> 徹底解説・保存版</span>
+          <span class="badge badge-accent">調査基準日: <span class="mono-badge">2026-12-30</span></span>
+          <span class="badge">出典: <span class="mono-badge">6</span>件（一次標準含む）</span>
+        </div>
+        <button
+          type="button"
+          id="tooltipToggle"
+          class="tooltip-toggle-btn no-print"
+          aria-pressed="true"
+          aria-label="専門用語ツールチップの表示を切り替え"
+        >
+          <span>用語ツールチップ</span>
+          <span id="tooltipToggleState" class="tooltip-toggle-pill">ON</span>
+        </button>
+      </div>
+
+      <h1 class="doc-title">
+        <span class="keep-phrase">PMBOK徹底解説：</span><wbr><span class="keep-phrase">第1版から</span><wbr><span class="keep-phrase">第8版への</span><wbr><span class="keep-phrase">進化・構造・</span><wbr><span class="keep-phrase">実務テーラリング</span>
+      </h1>
+      <p class="subtitle">
+        <span class="keep-phrase">「重厚な手順書」という</span><wbr><span class="keep-phrase">誤解を解き、</span><wbr><span class="keep-phrase">第8版の</span><wbr><span class="keep-phrase">「6原則 × 7パフォーマンス領域 × 40プロセス」を</span><wbr><span class="keep-phrase">現場で使いこなすための</span><wbr><span class="keep-phrase">設計図</span>
+      </p>
+
+      <div class="tldr-box">
+        <div class="tldr-label"><span class="mono-badge">TL;DR</span> 30秒で掴む核心</div>
+        <ul class="tldr-list">
+          <li><strong>PMBOKは手順書ではなく「知識の道具箱」</strong>：米国<span class="term" tabindex="0" data-term="PMI">PMI</span>が編纂する国際的な知識体系ガイドであり、全プロセスを一律適用するのではなく、現場に合わせて取捨選択する<span class="term" tabindex="0" data-term="テーラリング">テーラリング</span>が前提になっている <a href="#sources" class="cite">[S1]</a><a href="#sources" class="cite">[S6]</a>。</li>
+          <li><strong>第7版の振り子を経て、第8版で「理念と実務」が再統合</strong>：2021年の第7版は第6版の49プロセスを廃し「12原則＋8領域」へ大転換したが、現場から抽象度の高さが指摘された。最新の<strong>第8版</strong>（英語版2025年11月／日本語紙版2026年11月発売）は、<strong>6つの原則（Why）・7つの<span class="term" tabindex="0" data-term="パフォーマンス領域">パフォーマンス領域</span>（What）・5つの<span class="term" tabindex="0" data-term="重点分野">重点分野</span>に配置された非規定的な40プロセス（How）</strong>へと再構築された <a href="#sources" class="cite">[S1]</a><a href="#sources" class="cite">[S2]</a><a href="#sources" class="cite">[S6]</a>。</li>
+          <li><strong>2026年の実務標準は「価値・AI・持続可能性・ハイブリッド」</strong>：第8版は付属文書でAI・<span class="term" tabindex="0" data-term="PMO">PMO</span>・調達を拡充し、2026年7月改訂の<span class="term" tabindex="0" data-term="PMP">PMP</span>試験では「ビジネス環境」の出題比率が8%から<strong>26%</strong>へ急増、アジャイル／ハイブリッドが約60%を占める <a href="#sources" class="cite">[S1]</a><a href="#sources" class="cite">[S3]</a>。</li>
+        </ul>
+      </div>
+    </header>
+
+    <!-- TOC -->
+    <nav class="toc-nav no-print" aria-label="目次">
+      <div class="toc-title"><span class="mono-badge">INDEX</span> セクション一覧</div>
+      <ul class="toc-list">
+        <li><a href="#sec1"><span class="mono-badge">01</span> 30年の変遷と第6→7→8版</a></li>
+        <li><a href="#sec2"><span class="mono-badge">02</span> 第8版の3層構造と6原則</a></li>
+        <li><a href="#sec3"><span class="mono-badge">03</span> 7領域と40プロセス探索</a></li>
+        <li><a href="#sec4"><span class="mono-badge">04</span> 5重点分野の循環フロー</a></li>
+        <li><a href="#sec5"><span class="mono-badge">05</span> AI・PMO・PMP2026改訂</a></li>
+        <li><a href="#sec6"><span class="mono-badge">06</span> 他標準比較と批判・誤解</a></li>
+        <li><a href="#sec7"><span class="mono-badge">07</span> 実務テーラリング実践</a></li>
+        <li><a href="#sources"><span class="mono-badge">REF</span> 出典一覧</a></li>
+      </ul>
+    </nav>
+
+    <!-- SECTION 1 -->
+    <section id="sec1" class="section-card">
+      <div class="sec-head">
+        <span class="sec-num">01</span>
+        <h2>PMBOKとは何か ― 30年の変遷と第8版へのパラダイムシフト</h2>
+      </div>
+
+      <p>
+        <span class="term" tabindex="0" data-term="PMBOK">PMBOK</span>（Project Management Body of Knowledge）は、米国に本部を置く非営利団体<span class="term" tabindex="0" data-term="PMI">PMI</span>が編纂するプロジェクトマネジメントの知識体系ガイドである <a href="#sources" class="cite">[S1]</a>。書籍は米国国家規格（ANSI標準）として位置づけられる<strong>『プロジェクトマネジメント標準（The Standard for Project Management）』</strong>と、実務ガイダンスである<strong>『PMBOK®ガイド』</strong>の2部構成をとる <a href="#sources" class="cite">[S1]</a><a href="#sources" class="cite">[S2]</a>。
+      </p>
+      <p>
+        実務で最も重要な前提は、PMBOKが「この順番にこの帳票をすべて作れ」と命じる<strong>手順書（Methodology）ではない</strong>点である。業界や開発手法を問わず広く認められたプラクティスを集約した「知識の辞書」であり、組織や案件の性質に合わせて必要な要素を選び出す<span class="term" tabindex="0" data-term="テーラリング">テーラリング</span>が前提となっている <a href="#sources" class="cite">[S1]</a><a href="#sources" class="cite">[S6]</a>。
+      </p>
+
+      <h3>第1版（1996）から第8版（2025/2026）までの構造進化</h3>
+      <div class="diagram-frame">
+        <div class="scroll-wrap">
+          <svg viewBox="0 0 960 290" width="960" height="290" role="img" aria-label="PMBOK第1版から第8版までの構造変遷タイムライン">
+            <defs>
+              <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB" />
+              </marker>
+            </defs>
+
+            <!-- Timeline Axis -->
+            <line x1="40" y1="54" x2="920" y2="54" stroke="#94A3B8" stroke-width="2" />
+
+            <!-- Phase 1: 1st-5th -->
+            <circle cx="120" cy="54" r="7" fill="#64748B" />
+            <text x="120" y="34" text-anchor="middle" font-size="12" font-weight="700" fill="#475569">1996 – 2013</text>
+            <rect x="24" y="76" width="192" height="190" rx="6" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5" />
+            <rect x="24" y="76" width="192" height="32" rx="6" fill="#F1F5F9" />
+            <text x="120" y="97" text-anchor="middle" font-size="13" font-weight="700" fill="#0F172A">第1版〜第5版</text>
+            <text x="38" y="130" font-size="12" font-weight="700" fill="#334155">プロセス体系の拡張期</text>
+            <text x="38" y="152" font-size="12" fill="#475569">・第1版(1996): 9領域 37工程</text>
+            <text x="38" y="172" font-size="12" fill="#475569">・第3版(2004): 9領域 44工程</text>
+            <text x="38" y="192" font-size="12" fill="#475569">・第5版(2013): 10領域 47工程</text>
+            <text x="38" y="218" font-size="12" fill="#64748B">※第5版でステークホルダー</text>
+            <text x="38" y="236" font-size="12" fill="#64748B">管理が10番目の領域へ独立</text>
+
+            <line x1="216" y1="170" x2="252" y2="170" stroke="#2563EB" stroke-width="2" marker-end="url(#arrowBlue)" />
+
+            <!-- Phase 2: 6th -->
+            <circle cx="354" cy="54" r="7" fill="#2563EB" />
+            <text x="354" y="34" text-anchor="middle" font-size="12" font-weight="700" fill="#2563EB">2017</text>
+            <rect x="258" y="76" width="192" height="190" rx="6" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5" />
+            <rect x="258" y="76" width="192" height="32" rx="6" fill="#EFF6FF" />
+            <text x="354" y="97" text-anchor="middle" font-size="13" font-weight="700" fill="#1E40AF">第6版（プロセス頂点）</text>
+            <text x="272" y="130" font-size="12" font-weight="700" fill="#0F172A">5プロセス群 × 10知識エリア</text>
+            <text x="272" y="152" font-size="12" fill="#334155">・全49プロセス＋詳細ITTO</text>
+            <text x="272" y="172" font-size="12" fill="#334155">・アジャイル実践ガイド併設</text>
+            <text x="272" y="196" font-size="12" fill="#EA580C" font-weight="600">課題：</text>
+            <text x="272" y="216" font-size="12" fill="#475569">重厚・官僚的に運用されやすく</text>
+            <text x="272" y="236" font-size="12" fill="#475569">変化の速い案件と摩擦が増加</text>
+
+            <line x1="450" y1="170" x2="486" y2="170" stroke="#2563EB" stroke-width="2" marker-end="url(#arrowBlue)" />
+
+            <!-- Phase 3: 7th -->
+            <circle cx="588" cy="54" r="7" fill="#2563EB" />
+            <text x="588" y="34" text-anchor="middle" font-size="12" font-weight="700" fill="#2563EB">2021</text>
+            <rect x="492" y="76" width="192" height="190" rx="6" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5" />
+            <rect x="492" y="76" width="192" height="32" rx="6" fill="#EFF6FF" />
+            <text x="588" y="97" text-anchor="middle" font-size="13" font-weight="700" fill="#1E40AF">第7版（原則へ大転換）</text>
+            <text x="506" y="130" font-size="12" font-weight="700" fill="#0F172A">12の原則 ＋ 8領域</text>
+            <text x="506" y="152" font-size="12" fill="#334155">・価値実現システムを導入</text>
+            <text x="506" y="172" font-size="12" fill="#334155">・プロセス群を本体から除外</text>
+            <text x="506" y="196" font-size="12" fill="#EA580C" font-weight="600">課題：</text>
+            <text x="506" y="216" font-size="12" fill="#475569">抽象度が高く「現場で具体的に</text>
+            <text x="506" y="236" font-size="12" fill="#475569">何をするか」が引きにくい</text>
+
+            <line x1="684" y1="170" x2="720" y2="170" stroke="#2563EB" stroke-width="2" marker-end="url(#arrowBlue)" />
+
+            <!-- Phase 4: 8th -->
+            <circle cx="831" cy="54" r="9" fill="#EA580C" />
+            <text x="831" y="34" text-anchor="middle" font-size="12" font-weight="700" fill="#EA580C">2025 / 2026（最新）</text>
+            <rect x="726" y="76" width="210" height="190" rx="6" fill="#FFF7ED" stroke="#EA580C" stroke-width="2" />
+            <rect x="726" y="76" width="210" height="32" rx="6" fill="#EA580C" />
+            <text x="831" y="97" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">第8版（三位一体・再統合）</text>
+            <text x="740" y="130" font-size="12" font-weight="700" fill="#0F172A">6原則 × 7領域 × 40プロセス</text>
+            <text x="740" y="152" font-size="12" fill="#334155">・5重点分野でプロセス再導入</text>
+            <text x="740" y="172" font-size="12" fill="#334155">・持続可能性を原則へ新設</text>
+            <text x="740" y="192" font-size="12" fill="#334155">・AI / PMO / 調達を付属拡充</text>
+            <text x="740" y="218" font-size="12" font-weight="700" fill="#1E40AF">到達点：</text>
+            <text x="740" y="236" font-size="12" fill="#334155">理念(Why)と手順(How)を架橋</text>
+          </svg>
+        </div>
+        <p class="diagram-caption">
+          図1：PMBOKの30年の変遷。第6版で49プロセスに到達した後、第7版で原則ベースへ振り切り、第8版（英語デジタル2025年11月／英語紙版2026年1月／日本語紙版2026年11月）で原則・領域・非規定的プロセスを統合した <a href="#sources" class="cite">[S1]</a><a href="#sources" class="cite">[S2]</a><a href="#sources" class="cite">[S6]</a>。
+        </p>
+      </div>
+
+      <h3>第6版・第7版・第8版の構造比較</h3>
+      <div class="scroll-wrap">
+        <table class="spec-table">
+          <thead>
+            <tr>
+              <th style="width: 17%;">比較軸</th>
+              <th style="width: 26%;">第6版（2017年）</th>
+              <th style="width: 26%;">第7版（2021年）</th>
+              <th class="col-highlight" style="width: 31%;">第8版（2025/2026年・現行）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>基本思想</strong></td>
+              <td>プロセス主導（正しい手順の実行で成果物を完成させる）</td>
+              <td>原則・成果主導（成果物ではなく組織的価値の実現を重視）</td>
+              <td class="col-highlight"><strong>原則・領域・プロセスの三位一体</strong>（Why・What・Howを接続）</td>
+            </tr>
+            <tr>
+              <td><strong>原則（Why）</strong></td>
+              <td>明示的な原則章なし</td>
+              <td>12のプロジェクトマネジメント原則</td>
+              <td class="col-highlight"><strong>6つの原則</strong>へ統合・簡素化（持続可能性を原則へ新設）</td>
+            </tr>
+            <tr>
+              <td><strong>管理対象（What）</strong></td>
+              <td>10の知識エリア（統合〜ステークホルダー）</td>
+              <td>8つのパフォーマンス領域（計画・デリバリー・測定など）</td>
+              <td class="col-highlight"><strong>7つのパフォーマンス領域</strong>（ガバナンス・スコープ・スケジュール・ファイナンス・ステークホルダー・リソース・リスク）</td>
+            </tr>
+            <tr>
+              <td><strong>プロセス（How）</strong></td>
+              <td>5プロセス群 × <strong>49プロセス</strong>＋詳細な<span class="term" tabindex="0" data-term="ITTO">ITTO</span></td>
+              <td>本体から除外（別冊・オンライン資源等へ退避）</td>
+              <td class="col-highlight"><strong>5つの重点分野</strong> × <strong>40プロセス</strong>を非規定的ガイダンスとして再導入</td>
+            </tr>
+            <tr>
+              <td><strong>開発アプローチ</strong></td>
+              <td>予測型が中心（アジャイルは別冊ガイドで補足）</td>
+              <td>予測型・アジャイル・ハイブリッドを同等に扱う</td>
+              <td class="col-highlight">手法非依存を継承し、どのライフサイクルでも反復適用可能な構造へ洗練</td>
+            </tr>
+            <tr>
+              <td><strong>現代トピック</strong></td>
+              <td>アジャイル導入指針の追加</td>
+              <td>価値実現システム、テーラリング、モデル・方法・作成物</td>
+              <td class="col-highlight">付属文書で <strong>PMO（X2）・人工知能（X3）・調達（X4）・進化（X5）</strong> を拡充</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 2 -->
+    <section id="sec2" class="section-card">
+      <div class="sec-head">
+        <span class="sec-num">02</span>
+        <h2>PMBOK第8版の3層アーキテクチャ（Why / What / How）</h2>
+      </div>
+
+      <p>
+        第8版の最大の工夫は、プロジェクトマネジメントの全体像を<strong>「<span class="term" tabindex="0" data-term="価値実現システム">価値実現システム</span>」という土台の上に、Why（6原則）・What（7パフォーマンス領域）・How（5重点分野×40プロセス）の3層で整理した</strong>点にある <a href="#sources" class="cite">[S1]</a><a href="#sources" class="cite">[S2]</a>。第7版で強かった「理念はわかるが、明日からの会議や計画書にどう落とすか見えにくい」という断絶を、非規定的なプロセス層の再接続によって解消している <a href="#sources" class="cite">[S1]</a><a href="#sources" class="cite">[S6]</a>。
+      </p>
+
+      <div class="diagram-frame">
+        <div class="scroll-wrap">
+          <svg viewBox="0 0 960 390" width="960" height="390" role="img" aria-label="PMBOK第8版の3層アーキテクチャ設計図">
+            <!-- Outer Context: Value Delivery System -->
+            <rect x="16" y="14" width="928" height="362" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="2" stroke-dasharray="6 4" />
+            <rect x="30" y="24" width="440" height="28" rx="4" fill="#EFF6FF" />
+            <text x="42" y="43" font-size="13" font-weight="700" fill="#1E40AF">上位土台：価値実現システム（戦略 → ポートフォリオ → プログラム → プロジェクト → 価値）</text>
+
+            <!-- Layer 1: WHY (6 Principles) -->
+            <rect x="36" y="68" width="660" height="84" rx="6" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5" />
+            <rect x="36" y="68" width="126" height="84" rx="6" fill="#2563EB" />
+            <text x="99" y="104" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">WHY（指針）</text>
+            <text x="99" y="126" text-anchor="middle" font-size="12" fill="#DBEAFE">6つの原則</text>
+
+            <rect x="176" y="80" width="162" height="26" rx="4" fill="#FFFFFF" stroke="#93C5FD" />
+            <text x="257" y="98" text-anchor="middle" font-size="12" font-weight="600" fill="#0F172A">1. 全体的な視点</text>
+            <rect x="348" y="80" width="162" height="26" rx="4" fill="#FFFFFF" stroke="#93C5FD" />
+            <text x="429" y="98" text-anchor="middle" font-size="12" font-weight="600" fill="#0F172A">2. 価値に焦点</text>
+            <rect x="520" y="80" width="162" height="26" rx="4" fill="#FFFFFF" stroke="#93C5FD" />
+            <text x="601" y="98" text-anchor="middle" font-size="12" font-weight="600" fill="#0F172A">3. 品質の組み込み</text>
+
+            <rect x="176" y="114" width="162" height="26" rx="4" fill="#FFFFFF" stroke="#93C5FD" />
+            <text x="257" y="132" text-anchor="middle" font-size="12" font-weight="600" fill="#0F172A">4. 責任あるリーダー</text>
+            <rect x="348" y="114" width="162" height="26" rx="4" fill="#FFFFFF" stroke="#EA580C" stroke-width="1.5" />
+            <text x="429" y="132" text-anchor="middle" font-size="12" font-weight="700" fill="#C2410C">5. 持続可能性（新設）</text>
+            <rect x="520" y="114" width="162" height="26" rx="4" fill="#FFFFFF" stroke="#93C5FD" />
+            <text x="601" y="132" text-anchor="middle" font-size="12" font-weight="600" fill="#0F172A">6. エンパワーメント</text>
+
+            <!-- Layer 2: WHAT (7 Performance Domains) -->
+            <rect x="36" y="168" width="660" height="86" rx="6" fill="#F8FAFC" stroke="#64748B" stroke-width="1.5" />
+            <rect x="36" y="168" width="126" height="86" rx="6" fill="#0F172A" />
+            <text x="99" y="205" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">WHAT（対象）</text>
+            <text x="99" y="227" text-anchor="middle" font-size="12" fill="#CBD5E1">7領域（管理軸）</text>
+
+            <rect x="176" y="180" width="120" height="26" rx="4" fill="#FFFFFF" stroke="#94A3B8" />
+            <text x="236" y="198" text-anchor="middle" font-size="12" font-weight="600" fill="#0F172A">ガバナンス (9)</text>
+            <rect x="304" y="180" width="116" height="26" rx="4" fill="#FFFFFF" stroke="#94A3B8" />
+            <text x="362" y="198" text-anchor="middle" font-size="12" font-weight="600" fill="#0F172A">スコープ (6)</text>
+            <rect x="428" y="180" width="124" height="26" rx="4" fill="#FFFFFF" stroke="#94A3B8" />
+            <text x="490" y="198" text-anchor="middle" font-size="12" font-weight="600" fill="#0F172A">スケジュール (3)</text>
+            <rect x="560" y="180" width="122" height="26" rx="4" fill="#FFFFFF" stroke="#94A3B8" />
+            <text x="621" y="198" text-anchor="middle" font-size="12" font-weight="600" fill="#0F172A">ファイナンス (4)</text>
+
+            <rect x="176" y="216" width="166" height="26" rx="4" fill="#FFFFFF" stroke="#94A3B8" />
+            <text x="259" y="234" text-anchor="middle" font-size="12" font-weight="600" fill="#0F172A">ステークホルダー (7)</text>
+            <rect x="352" y="216" width="160" height="26" rx="4" fill="#FFFFFF" stroke="#94A3B8" />
+            <text x="432" y="234" text-anchor="middle" font-size="12" font-weight="600" fill="#0F172A">リソース (5)</text>
+            <rect x="522" y="216" width="160" height="26" rx="4" fill="#FFFFFF" stroke="#94A3B8" />
+            <text x="602" y="234" text-anchor="middle" font-size="12" font-weight="600" fill="#0F172A">リスク (6)</text>
+
+            <!-- Layer 3: HOW (5 Focus Areas & 40 Processes) -->
+            <rect x="36" y="270" width="660" height="86" rx="6" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5" />
+            <rect x="36" y="270" width="126" height="86" rx="6" fill="#EA580C" />
+            <text x="99" y="307" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">HOW（実行）</text>
+            <text x="99" y="329" text-anchor="middle" font-size="12" fill="#FFEDD5">5重点分野・40工程</text>
+
+            <rect x="176" y="284" width="94" height="32" rx="4" fill="#FFFFFF" stroke="#FDBA74" />
+            <text x="223" y="305" text-anchor="middle" font-size="12" font-weight="700" fill="#9A3412">立上げ</text>
+            <rect x="278" y="284" width="94" height="32" rx="4" fill="#FFFFFF" stroke="#FDBA74" />
+            <text x="325" y="305" text-anchor="middle" font-size="12" font-weight="700" fill="#9A3412">計画</text>
+            <rect x="380" y="284" width="94" height="32" rx="4" fill="#FFFFFF" stroke="#FDBA74" />
+            <text x="427" y="305" text-anchor="middle" font-size="12" font-weight="700" fill="#9A3412">実行</text>
+            <rect x="482" y="284" width="102" height="32" rx="4" fill="#FFFFFF" stroke="#FDBA74" />
+            <text x="533" y="305" text-anchor="middle" font-size="12" font-weight="700" fill="#9A3412">監視・制御</text>
+            <rect x="592" y="284" width="90" height="32" rx="4" fill="#FFFFFF" stroke="#FDBA74" />
+            <text x="637" y="305" text-anchor="middle" font-size="12" font-weight="700" fill="#9A3412">終結</text>
+            <text x="428" y="341" text-anchor="middle" font-size="12" fill="#7C2D12">＋ インプット / アウトプット（第4章）・ツールと技法（第5章）を非規定的に参照</text>
+
+            <!-- Right Vertical Pillar: Tailoring & Modern Extensions -->
+            <rect x="716" y="68" width="208" height="288" rx="6" fill="#F8FAFC" stroke="#2563EB" stroke-width="1.5" />
+            <rect x="716" y="68" width="208" height="34" rx="6" fill="#1E293B" />
+            <text x="820" y="90" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">横断機能 ＆ 現代拡張</text>
+
+            <rect x="730" y="116" width="180" height="62" rx="5" fill="#EFF6FF" stroke="#93C5FD" />
+            <text x="820" y="138" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1E40AF">テーラリング（第3章）</text>
+            <text x="820" y="158" text-anchor="middle" font-size="12" fill="#334155">規模・不確実性に応じて</text>
+            <text x="820" y="172" text-anchor="middle" font-size="12" fill="#334155">予測 / アジャイル / 混合を選択</text>
+
+            <rect x="730" y="192" width="180" height="148" rx="5" fill="#FFFFFF" stroke="#CBD5E1" />
+            <text x="820" y="214" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0F172A">拡充トピック（付属文書）</text>
+            <text x="744" y="240" font-size="12" fill="#334155">・X2: PMO（価値支援型）</text>
+            <text x="744" y="264" font-size="12" fill="#334155">・X3: 人工知能（AI活用）</text>
+            <text x="744" y="288" font-size="12" fill="#334155">・X4: 調達（価値チェーン）</text>
+            <text x="744" y="312" font-size="12" fill="#334155">・X5: PMBOKガイドの進化</text>
+          </svg>
+        </div>
+        <p class="diagram-caption">
+          図2：PMBOK第8版の3層設計図。カッコ内の数字は各パフォーマンス領域に属するプロセス数（計40プロセス）。書籍構成は前半「プロジェクトマネジメント標準」、後半「PMBOK®ガイド＋付属文書X1〜X5」からなる <a href="#sources" class="cite">[S1]</a><a href="#sources" class="cite">[S2]</a>。
+        </p>
+      </div>
+
+      <h3>第8版の「6つの原則」（実務判断のよりどころ）</h3>
+      <div class="grid-3">
+        <div class="mini-card">
+          <div class="mini-card-head"><span class="pin-num">1</span><h4>全体的な視点を持つ</h4></div>
+          <span class="en-sub">Adopt a Holistic View</span>
+          <p>プロジェクトを孤立した作業群ではなく、組織戦略・他部門・外部市場と相互作用するひとつのシステムとして捉え、部分最適や複雑性による破綻を防ぐ <a href="#sources" class="cite">[S1]</a><a href="#sources" class="cite">[S2]</a>。</p>
+        </div>
+        <div class="mini-card">
+          <div class="mini-card-head"><span class="pin-num">2</span><h4>価値に焦点を当てる</h4></div>
+          <span class="en-sub">Focus on Value</span>
+          <p>「予定どおり成果物を納品したか」だけでなく、その成果物が組織や顧客に望ましいビジネスアウトカム（価値）をもたらすかを最終的な成功基準に置く <a href="#sources" class="cite">[S1]</a><a href="#sources" class="cite">[S2]</a>。</p>
+        </div>
+        <div class="mini-card">
+          <div class="mini-card-head"><span class="pin-num">3</span><h4>品質をプロセスと成果物に組み込む</h4></div>
+          <span class="en-sub">Embed Quality Into Processes and Deliverables</span>
+          <p>品質を最終テストの検品任せにせず、要件定義・設計・レビュー・自動化など日々の業務プロセス自体に組み込む。第8版では独立領域を置かず原則・横断要素として位置づける <a href="#sources" class="cite">[S1]</a><a href="#sources" class="cite">[S2]</a>。</p>
+        </div>
+        <div class="mini-card">
+          <div class="mini-card-head"><span class="pin-num">4</span><h4>責任あるリーダーであること</h4></div>
+          <span class="en-sub">Be an Accountable Leader</span>
+          <p>第7版の「<span class="term" tabindex="0" data-term="スチュワードシップ">スチュワードシップ</span>」と「リーダーシップ」を統合。公式な職位・権限の有無にかかわらず、倫理観を持って意思決定と結果に説明責任を負う <a href="#sources" class="cite">[S1]</a><a href="#sources" class="cite">[S2]</a>。</p>
+        </div>
+        <div class="mini-card">
+          <div class="mini-card-head"><span class="pin-num">5</span><h4>持続可能性をプロジェクト全域に統合する</h4></div>
+          <span class="en-sub">Integrate Sustainability Within All Project Areas</span>
+          <p>第8版で新たに原則へ格上げされた項目。環境・社会・経済への長期的な影響（ESGや運用後の持続性）を、調達・設計・意思決定の全域に織り込む <a href="#sources" class="cite">[S1]</a><a href="#sources" class="cite">[S2]</a>。</p>
+        </div>
+        <div class="mini-card">
+          <div class="mini-card-head"><span class="pin-num">6</span><h4>エンパワーメントの文化を築く</h4></div>
+          <span class="en-sub">Build an Empowered Culture</span>
+          <p>心理的安全性と信頼に基づき、チームメンバーが自律的に発言・意思決定・継続的改善を行える環境を整備する。変化への適応力の土台となる <a href="#sources" class="cite">[S1]</a><a href="#sources" class="cite">[S2]</a>。</p>
+        </div>
+      </div>
+
+      <details class="accordion">
+        <summary>詳細補足：第7版の「12の原則」は第8版の「6つの原則」へどう整理・統合されたか</summary>
+        <p style="font-size: 14px; color: var(--text-sub);">
+          第7版では12の原則（スチュワードシップ、チーム、ステークホルダー、価値、システム思考、リーダーシップ、テーラリング、品質、複雑性、リスク、適応力と回復力、変革）が列挙されていたが、実務では「項目が多く判断軸として覚えにくい」「領域と重複する」という声があった <a href="#sources" class="cite">[S1]</a><a href="#sources" class="cite">[S2]</a>。第8版では次のように再編されている：
+        </p>
+        <div class="scroll-wrap">
+          <table class="spec-table">
+            <thead>
+              <tr>
+                <th>第8版の6原則</th>
+                <th>第7版の12原則からの主な統合・対応関係</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. 全体的な視点を持つ</strong></td>
+                <td>「システム思考」「複雑性」「変革」の観点を統合（組織・外部環境との相互作用）</td>
+              </tr>
+              <tr>
+                <td><strong>2. 価値に焦点を当てる</strong></td>
+                <td>「価値」を継承し、ステークホルダーの期待・便益実現を軸に据える</td>
+              </tr>
+              <tr>
+                <td><strong>3. 品質をプロセスと成果物に組み込む</strong></td>
+                <td>「品質」を継承し、検品型からプロセス組込型へ明確化</td>
+              </tr>
+              <tr>
+                <td><strong>4. 責任あるリーダーであること</strong></td>
+                <td>「スチュワードシップ」「リーダーシップ」を統合</td>
+              </tr>
+              <tr>
+                <td><strong>5. 持続可能性をプロジェクト全域に統合する</strong></td>
+                <td>第8版で新設・原則化（環境・社会・経済の長期的影響）</td>
+              </tr>
+              <tr>
+                <td><strong>6. エンパワーメントの文化を築く</strong></td>
+                <td>「チーム」「適応力と回復力」の協働・自律の要素を統合</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="font-size: 13.5px; color: var(--text-muted); margin-top: 8px;">
+          ※第7版で原則だった「ステークホルダー」「リスク」は第8版の7つのパフォーマンス領域へ、「テーラリング」は第3章の横断テーマとして明確に分離・配置された <a href="#sources" class="cite">[S2]</a>。
+        </p>
+      </details>
+    </section>
+
+    <!-- SECTION 3 -->
+    <section id="sec3" class="section-card">
+      <div class="sec-head">
+        <span class="sec-num">03</span>
+        <h2>7つのパフォーマンス領域と40プロセス完全ガイド</h2>
+      </div>
+
+      <p>
+        第8版では、プロジェクトで日々向き合う管理対象（What）を<strong>7つの<span class="term" tabindex="0" data-term="パフォーマンス領域">パフォーマンス領域</span></strong>に再編し、その配下に<strong>計40のプロセス</strong>を配置した <a href="#sources" class="cite">[S1]</a><a href="#sources" class="cite">[S2]</a><a href="#sources" class="cite">[S6]</a>。下のタブから各領域を切り替えて、管轄プロセス・第6/7版からの変更点・実務上の勘所を確認できる。
+      </p>
+
+      <div class="domain-tabs" role="tablist" aria-label="7つのパフォーマンス領域">
+        <button type="button" class="domain-tab" role="tab" aria-selected="true" data-domain="governance">ガバナンス <span class="count-pill">9</span></button>
+        <button type="button" class="domain-tab" role="tab" aria-selected="false" data-domain="scope">スコープ <span class="count-pill">6</span></button>
+        <button type="button" class="domain-tab" role="tab" aria-selected="false" data-domain="schedule">スケジュール <span class="count-pill">3</span></button>
+        <button type="button" class="domain-tab" role="tab" aria-selected="false" data-domain="finance">ファイナンス <span class="count-pill">4</span></button>
+        <button type="button" class="domain-tab" role="tab" aria-selected="false" data-domain="stakeholders">ステークホルダー <span class="count-pill">7</span></button>
+        <button type="button" class="domain-tab" role="tab" aria-selected="false" data-domain="resources">リソース <span class="count-pill">5</span></button>
+        <button type="button" class="domain-tab" role="tab" aria-selected="false" data-domain="risk">リスク <span class="count-pill">6</span></button>
+      </div>
+
+      <div id="domainPanel" class="domain-panel" role="tabpanel" aria-live="polite">
+        <!-- JS populates initial & active domain -->
+      </div>
+
+      <details class="accordion">
+        <summary>詳細補足：第6版の「10知識エリア・49プロセス」から何が消え、どこへ統合されたか</summary>
+        <p style="font-size: 14px; color: var(--text-sub);">
+          第6版の10知識エリア（49プロセス）を知っている実務者が第8版の7領域（40プロセス）へ頭を切り替える際は、以下の3つの再編を押さえると全体像がつながる <a href="#sources" class="cite">[S1]</a><a href="#sources" class="cite">[S2]</a><a href="#sources" class="cite">[S6]</a>：
+        </p>
+        <ul style="font-size: 14px; color: var(--text-sub); padding-left: 20px; margin: 8px 0;">
+          <li><strong>統合 → ガバナンスへ拡張</strong>：旧「プロジェクト統合マネジメント」の役割に、意思決定権限・コンプライアンス・組織統制の視点を統合し、最大領域（9プロセス）の「ガバナンス」とした。</li>
+          <li><strong>コスト → ファイナンスへ拡張</strong>：単なる原価消化管理（Cost）から、予算・財務予測・ビジネス便益評価を含む「ファイナンス」へ視野を広げた。</li>
+          <li><strong>コミュニケーションはステークホルダーへ、品質・調達は横断要素／付属文書へ</strong>：旧「コミュニケーション」はステークホルダー領域と密接に統合され、「品質」は第3原則として全領域へ組み込み、「調達」は付属文書X4および関連領域のプロセスへ再配置された。またスケジュール（6→3）やリソース（チーム育成＋チーム管理→チームリード）などで細分化しすぎた工程がスリム化されている。</li>
+        </ul>
+      </details>
+    </section>
+
+    <!-- SECTION 4 -->
+    <section id="sec4" class="section-card">
+      <div class="sec-head">
+        <span class="sec-num">04</span>
+        <h2>5つの重点分野と価値実現の循環（ステップ再生）</h2>
+      </div>
+
+      <p>
+        第8版では、第6版の「5プロセス群」が<strong>5つの<span class="term" tabindex="0" data-term="重点分野">重点分野（Focus Areas）</span></strong>（立上げ・計画・実行・監視コントロール・終結）として再定義された <a href="#sources" class="cite">[S1]</a><a href="#sources" class="cite">[S2]</a>。これらはウォーターフォール型の1回限りの直列工程ではなく、アジャイルのスプリントやフェーズ分割でも繰り返し回る活動のまとまりである <a href="#sources" class="cite">[S1]</a><a href="#sources" class="cite">[S6]</a>。
+      </p>
+      <p style="font-size: 14px; color: var(--text-sub);">
+        <span class="note-tag">実務補足</span> 下のボタンまたは図中の各ノードをクリックして、各重点分野で発動する代表プロセス・主要アウトプット・現場のつまずきポイントを順に確認できる。
+      </p>
+
+      <div class="diagram-frame">
+        <div class="sim-controls no-print">
+          <div class="sim-btn-group">
+            <button type="button" id="simPrev" class="sim-btn">← 戻る</button>
+            <button type="button" id="simAuto" class="sim-btn sim-btn-primary">自動再生</button>
+            <button type="button" id="simNext" class="sim-btn">次へ →</button>
+          </div>
+          <div id="simStatus" class="sim-status">STEP 1 / 5 : 立上げ（Initiating）</div>
+        </div>
+
+        <div class="scroll-wrap">
+          <svg viewBox="0 0 940 230" width="940" height="230" role="img" aria-label="5つの重点分野と監視・コントロール、価値還流のステップ図解">
+            <defs>
+              <marker id="arrGray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748B" />
+              </marker>
+              <marker id="arrOrange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#EA580C" />
+              </marker>
+            </defs>
+
+            <!-- Edges -->
+            <path id="edge-0" class="flow-edge" d="M 182 88 L 236 88" fill="none" stroke="#94A3B8" stroke-width="2" marker-end="url(#arrGray)" />
+            <path id="edge-1" class="flow-edge" d="M 402 88 L 456 88" fill="none" stroke="#94A3B8" stroke-width="2" marker-end="url(#arrGray)" />
+            <path id="edge-2" class="flow-edge" d="M 540 128 L 540 156 L 466 156" fill="none" stroke="#94A3B8" stroke-width="2" marker-end="url(#arrGray)" />
+            <path id="edge-3" class="flow-edge" d="M 322 156 L 322 128" fill="none" stroke="#94A3B8" stroke-width="2" marker-end="url(#arrGray)" />
+            <path id="edge-4" class="flow-edge" d="M 622 88 L 722 88" fill="none" stroke="#94A3B8" stroke-width="2" marker-end="url(#arrGray)" />
+            <path id="edge-5" class="flow-edge" d="M 812 128 L 812 206 L 102 206 L 102 128" fill="none" stroke="#94A3B8" stroke-width="2" marker-end="url(#arrGray)" />
+
+            <text x="458" y="220" text-anchor="middle" font-size="12" fill="#475569">価値実現・教訓（Lessons Learned）の組織資産化 → 次期戦略・次フェーズへ還流</text>
+            <text x="672" y="76" text-anchor="middle" font-size="12" fill="#475569">受入れ判定</text>
+
+            <!-- Node 0: Initiating -->
+            <g class="sim-node" data-step="0" tabindex="0" role="button" aria-label="ステップ1 立上げ">
+              <rect x="22" y="48" width="160" height="80" rx="8" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5" />
+              <text x="102" y="76" text-anchor="middle" font-size="12" font-weight="700" fill="#2563EB">STEP 1</text>
+              <text x="102" y="98" text-anchor="middle" font-size="14" font-weight="700" fill="#0F172A">立上げ</text>
+              <text x="102" y="116" text-anchor="middle" font-size="12" fill="#475569">Initiating</text>
+            </g>
+
+            <!-- Node 1: Planning -->
+            <g class="sim-node" data-step="1" tabindex="0" role="button" aria-label="ステップ2 計画">
+              <rect x="242" y="48" width="160" height="80" rx="8" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5" />
+              <text x="322" y="76" text-anchor="middle" font-size="12" font-weight="700" fill="#2563EB">STEP 2</text>
+              <text x="322" y="98" text-anchor="middle" font-size="14" font-weight="700" fill="#0F172A">計画</text>
+              <text x="322" y="116" text-anchor="middle" font-size="12" fill="#475569">Planning</text>
+            </g>
+
+            <!-- Node 2: Executing -->
+            <g class="sim-node" data-step="2" tabindex="0" role="button" aria-label="ステップ3 実行">
+              <rect x="462" y="48" width="160" height="80" rx="8" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5" />
+              <text x="542" y="76" text-anchor="middle" font-size="12" font-weight="700" fill="#2563EB">STEP 3</text>
+              <text x="542" y="98" text-anchor="middle" font-size="14" font-weight="700" fill="#0F172A">実行</text>
+              <text x="542" y="116" text-anchor="middle" font-size="12" fill="#475569">Executing</text>
+            </g>
+
+            <!-- Node 3: Monitoring & Controlling -->
+            <g class="sim-node" data-step="3" tabindex="0" role="button" aria-label="ステップ4 監視・コントロール">
+              <rect x="292" y="142" width="174" height="52" rx="8" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5" />
+              <text x="379" y="164" text-anchor="middle" font-size="12" font-weight="700" fill="#2563EB">STEP 4（全期間横断）</text>
+              <text x="379" y="184" text-anchor="middle" font-size="13" font-weight="700" fill="#0F172A">監視・コントロール</text>
+            </g>
+
+            <!-- Node 4: Closing -->
+            <g class="sim-node" data-step="4" tabindex="0" role="button" aria-label="ステップ5 終結">
+              <rect x="728" y="48" width="184" height="80" rx="8" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5" />
+              <text x="820" y="76" text-anchor="middle" font-size="12" font-weight="700" fill="#2563EB">STEP 5</text>
+              <text x="820" y="98" text-anchor="middle" font-size="14" font-weight="700" fill="#0F172A">終結・価値還流</text>
+              <text x="820" y="116" text-anchor="middle" font-size="12" fill="#475569">Closing</text>
+            </g>
+          </svg>
+        </div>
+
+        <div id="simInspector" class="inspector-box" aria-live="polite">
+          <!-- JS updates active step details -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5 -->
+    <section id="sec5" class="section-card">
+      <div class="sec-head">
+        <span class="sec-num">05</span>
+        <h2>2026年の現代的拡張（AI・PMO・調達・持続可能性）とPMP試験改訂</h2>
+      </div>
+
+      <h3>付属文書（X2〜X5）による現代実務への拡張</h3>
+      <p>
+        第8版は、2020年代後半のプロジェクト現場が直面する実務課題に対応するため、本文の7領域に加えて付属文書で以下の領域を明示的に拡充した <a href="#sources" class="cite">[S1]</a><a href="#sources" class="cite">[S2]</a>。
+      </p>
+
+      <div class="grid-2">
+        <div class="mini-card">
+          <div class="mini-card-head"><span class="mono-badge badge-primary">X2</span><h4>PMO（Project Management Office）</h4></div>
+          <p>従来の「進捗報告を集める管理部門」から、複数プロジェクト横断で戦略整合・標準化・テーラリング支援・価値最適化を担う現代型<span class="term" tabindex="0" data-term="PMO">PMO</span>の役割を整理している <a href="#sources" class="cite">[S1]</a><a href="#sources" class="cite">[S2]</a>。</p>
+        </div>
+        <div class="mini-card">
+          <div class="mini-card-head"><span class="mono-badge badge-primary">X3</span><h4>人工知能（Artificial Intelligence）</h4></div>
+          <p>スケジュール予測、リスク兆候の早期検知、議事録・成果物ドラフト生成などAIの活用余地を標準の射程に組み込んだ。一方で、最終的な意思決定と説明責任は人間（責任あるリーダー）が負う枠組みを保っている <a href="#sources" class="cite">[S1]</a><a href="#sources" class="cite">[S2]</a>。</p>
+        </div>
+        <div class="mini-card">
+          <div class="mini-card-head"><span class="mono-badge badge-primary">X4</span><h4>調達（Procurement）</h4></div>
+          <p>第6版の独立知識エリアから付属文書および関連領域へ再配置。単なる契約・発注処理ではなく、外部パートナーやサプライチェーンを含めた価値実現チェーンとして捉え直している <a href="#sources" class="cite">[S1]</a><a href="#sources" class="cite">[S2]</a>。</p>
+        </div>
+        <div class="mini-card">
+          <div class="mini-card-head"><span class="mono-badge badge-primary">X5</span><h4>『PMBOK®ガイド』の進化</h4></div>
+          <p>第6版・第7版から第8版への構造変化の意図と接続関係を解説し、既存の実務者や組織標準が過去の資産を捨てずに移行できるよう配慮されている <a href="#sources" class="cite">[S2]</a>。</p>
+        </div>
+      </div>
+
+      <h3>PMP®試験 2026年7月改訂（ECO 2026）が示すPM像の変化</h3>
+      <p>
+        2026年7月9日から適用された新しい<span class="term" tabindex="0" data-term="PMP">PMP</span>試験の<span class="term" tabindex="0" data-term="ECO">ECO</span>（Exam Content Outline）は、第8版の思想を色濃く反映している <a href="#sources" class="cite">[S3]</a>。最大の注目点は<strong>「ビジネス環境」ドメインが8%から26%へ3倍以上に拡大した</strong>ことである。
+      </p>
+
+      <div class="eco-bars" aria-label="PMP試験2026年改訂の出題比率">
+        <div class="eco-row">
+          <strong>プロセス（Process）</strong>
+          <div class="eco-track"><div class="eco-fill" style="width: 41%; background: #2563EB;"></div></div>
+          <span class="mono-badge"><strong>41%</strong> (旧50%)</span>
+        </div>
+        <div class="eco-row">
+          <strong>人（People）</strong>
+          <div class="eco-track"><div class="eco-fill" style="width: 33%; background: #0EA5E9;"></div></div>
+          <span class="mono-badge"><strong>33%</strong> (旧42%)</span>
+        </div>
+        <div class="eco-row">
+          <strong>ビジネス環境</strong>
+          <div class="eco-track"><div class="eco-fill" style="width: 26%; background: #EA580C;"></div></div>
+          <span class="mono-badge"><strong>26%</strong> (旧8%)</span>
+        </div>
+      </div>
+
+      <div class="scroll-wrap">
+        <table class="spec-table">
+          <thead>
+            <tr>
+              <th>項目</th>
+              <th>旧ECO（2021〜2026年7月前）</th>
+              <th class="col-highlight">新ECO（2026年7月9日適用）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>ドメイン配分</strong></td>
+              <td>プロセス 50% / 人 42% / ビジネス環境 8%</td>
+              <td class="col-highlight">プロセス <strong>41%</strong> / 人 <strong>33%</strong> / ビジネス環境 <strong>26%</strong> <a href="#sources" class="cite">[S3]</a></td>
+            </tr>
+            <tr>
+              <td><strong>開発アプローチ比率</strong></td>
+              <td>予測型 約50% / アジャイル・ハイブリッド 約50%</td>
+              <td class="col-highlight">予測型 約<strong>40%</strong> / アジャイル・適応型・ハイブリッド 約<strong>60%</strong> <a href="#sources" class="cite">[S3]</a></td>
+            </tr>
+            <tr>
+              <td><strong>試験形式・重点</strong></td>
+              <td>180問（採点175問）・230分</td>
+              <td class="col-highlight"><strong>180問</strong>（採点170問＋非採点10問）・<strong>240分</strong>（10分休憩×2）。ケーススタディ・図表／成果物評価、AI・持続可能性・価値実現を重視 <a href="#sources" class="cite">[S3]</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 6 -->
+    <section id="sec6" class="section-card">
+      <div class="sec-head">
+        <span class="sec-num">06</span>
+        <h2>他フレームワーク比較と現場の批判・誤解</h2>
+      </div>
+
+      <h3>主要4フレームワークの立ち位置と使い分け</h3>
+      <p>
+        PMBOKは、<span class="term" tabindex="0" data-term="ISO 21502">ISO 21502</span>・<span class="term" tabindex="0" data-term="PRINCE2">PRINCE2</span>・Scrumとしばしば比較されるが、これらは競合ではなく<strong>役割（抽象度と対象範囲）が異なる補完関係</strong>にある <a href="#sources" class="cite">[S4]</a><a href="#sources" class="cite">[S5]</a><a href="#sources" class="cite">[S6]</a>。
+      </p>
+
+      <div class="scroll-wrap">
+        <table class="spec-table">
+          <thead>
+            <tr>
+              <th>枠組み</th>
+              <th>発行元・性格</th>
+              <th>ひとことで表すと</th>
+              <th>得意な場面・強み</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="col-highlight"><strong>PMBOK（第8版）</strong></td>
+              <td>米国PMI<br>知識体系（ガイド）</td>
+              <td><strong>網羅的な辞書・道具箱</strong></td>
+              <td><span class="term" tabindex="0" data-term="WBS">WBS</span>・<span class="term" tabindex="0" data-term="EVM">EVM</span>・リスク分析・見積りなど実務技法の引き出しが最も豊富。予測型〜ハイブリッドまで対応 <a href="#sources" class="cite">[S1]</a><a href="#sources" class="cite">[S6]</a>。</td>
+            </tr>
+            <tr>
+              <td><strong>ISO 21502</strong></td>
+              <td>ISO（2020年）<br>国際標準ガイドライン</td>
+              <td><strong>組織共通の物差し</strong></td>
+              <td>特定手法に依存しない高抽象度の国際標準。企業が社内標準・共通言語のベースラインを策定する際に適合 <a href="#sources" class="cite">[S4]</a>。</td>
+            </tr>
+            <tr>
+              <td><strong>PRINCE2</strong></td>
+              <td>英国発・PeopleCert<br>実践メソッド</td>
+              <td><strong>権限とゲート統制の手順書</strong></td>
+              <td>プロジェクトボード等の役割分担とステージ承認が明確。ビジネスケースの継続妥当性（採算が崩れたら中止）を重視 <a href="#sources" class="cite">[S5]</a>。</td>
+            </tr>
+            <tr>
+              <td><strong>Scrum</strong></td>
+              <td>アジャイル開発<br>チーム運営フレームワーク</td>
+              <td><strong>反復適応のチームルール</strong></td>
+              <td>要件が不確実なソフトウェア開発・新規事業で、短いスプリントと役割分離（PO/SM/開発者）により素早く学習・修正 <a href="#sources" class="cite">[S6]</a>。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout">
+        <strong>実務での組み合わせ例：</strong> 組織の共通枠組みに <strong>ISO 21502</strong> の視点を置き、経営層のステージ承認に <strong>PRINCE2</strong> 的なビジネスケース審査を採り入れ、個別技法（リスク分析・予算見積り・ステークホルダー分析）に <strong>PMBOK</strong> を参照し、ソフトウェア開発の反復実行に <strong>Scrum</strong> を回すハイブリッド運用が一般的である <a href="#sources" class="cite">[S4]</a><a href="#sources" class="cite">[S5]</a><a href="#sources" class="cite">[S6]</a>。
+      </div>
+
+      <h3>PMBOKに対するよくある批判・誤解と実務での回避策</h3>
+      <div class="contrast-card">
+        <div class="contrast-grid">
+          <div class="contrast-left">
+            <span class="contrast-label">批判・誤解 ①：重厚長大でドキュメント至上主義</span>
+            <p style="font-size: 14px; margin: 0;">「PMBOKを導入すると、49プロセス分の計画書や管理表を作るだけで現場が疲弊し、本来の開発が止まる」という批判。</p>
+          </div>
+          <div class="contrast-right">
+            <span class="contrast-label">実務での回避策：テーラリングで大胆に削る</span>
+            <p style="font-size: 14px; margin: 0;">全工程の適用は公式にも求められていない <a href="#sources" class="cite">[S1]</a>。小規模案件では「憲章（1枚）・スコープ合意・リスク一覧・変更ルール」の4点だけに絞り、残りは省略する判断が正しいPMBOK運用となる。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="contrast-card">
+        <div class="contrast-grid">
+          <div class="contrast-left">
+            <span class="contrast-label">批判・誤解 ②：第7版は抽象的すぎて現場で使えない</span>
+            <p style="font-size: 14px; margin: 0;">「12の原則は正論だが、若手PMが計画レビューや炎上対応で何を確認すべきか具体策が引けない」という戸惑い <a href="#sources" class="cite">[S2]</a>。</p>
+          </div>
+          <div class="contrast-right">
+            <span class="contrast-label">第8版での応答：40プロセスを非規定的に再導入</span>
+            <p style="font-size: 14px; margin: 0;">第8版は7領域×5重点分野の40プロセスとインプット／アウトプット・ツールと技法を本体へ戻し、問題発生時に該当領域から具体策を引き出せる構造へ改善した <a href="#sources" class="cite">[S1]</a><a href="#sources" class="cite">[S2]</a>。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="contrast-card">
+        <div class="contrast-grid">
+          <div class="contrast-left">
+            <span class="contrast-label">批判・誤解 ③：アジャイル時代には古い標準</span>
+            <p style="font-size: 14px; margin: 0;">「PMBOK＝ウォーターフォール専用であり、不確実性の高いプロダクト開発やアジャイルチームには合わない」という固定観念。</p>
+          </div>
+          <div class="contrast-right">
+            <span class="contrast-label">実態：アジャイル・ハイブリッドが標準前提</span>
+            <p style="font-size: 14px; margin: 0;">第7版・第8版は手法非依存であり、2026年PMP試験でも約60%がアジャイル／ハイブリッドを扱う <a href="#sources" class="cite">[S3]</a>。アジャイルであっても「ステークホルダー調整」「財務・予算枠」「法務・外部調達リスク」は消えないため、PMBOKの7領域がそのまま活きる。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 7 -->
+    <section id="sec7" class="section-card">
+      <div class="sec-head">
+        <span class="sec-num">07</span>
+        <h2>現場で重くせず使いこなす<wbr>テーラリング実践ガイド</h2>
+      </div>
+
+      <p>
+        <span class="note-tag">実務補足</span> PMBOK第8版を自分のプロジェクトやチームへ導入する際、最初に決めるべきは「どのプロセスをやるか」ではなく<strong>「プロジェクトの規模と不確実性に応じて、どこまで軽くするか」</strong>である。
+      </p>
+
+      <h3>規模 × 不確実性によるテーラリング適用目安</h3>
+      <div class="scroll-wrap">
+        <table class="spec-table">
+          <thead>
+            <tr>
+              <th>案件タイプ</th>
+              <th>推奨アプローチ</th>
+              <th>重点的に使う領域（7領域から抜粋）</th>
+              <th>軽量化・省略してよい要素</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>小規模・高不確実性</strong><br>（新規機能検証・PoC等）</td>
+              <td>アジャイル／反復型</td>
+              <td><strong>価値（原則2）・ステークホルダー・リスク</strong><br>短い反復で仮説検証し、撤退基準を明文化</td>
+              <td>詳細な事前WBS、厳格な<span class="term" tabindex="0" data-term="EVM">EVM</span>、多段階の変更管理委員会（CCB）</td>
+            </tr>
+            <tr>
+              <td><strong>中規模・業務／IT開発</strong><br>（複数チーム・外部連携あり）</td>
+              <td><strong>ハイブリッド型</strong><br>（最も多い現実解）</td>
+              <td><strong>ガバナンス・スコープ・ファイナンス・ステークホルダー</strong><br>全体マイルストーンと予算枠は予測型、開発実行は反復型</td>
+              <td>形式的な全40プロセスの網羅チェック（必要な10〜15工程に絞る）</td>
+            </tr>
+            <tr>
+              <td><strong>大規模・規制／インフラ</strong><br>（高コスト・高コンプライアンス）</td>
+              <td>予測型（段階ゲート併用）</td>
+              <td><strong>7領域すべて</strong><br>明確なベースライン、統合変更管理、契約・調達統制、定量リスク分析</td>
+              <td>原則として省略は最小限（ただし重複報告や形骸化した会議は整理）</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>読後すぐ試せる5つの実践ステップ（導入チェックリスト）</h3>
+      <ul class="check-list">
+        <li>
+          <span class="check-box">STEP 1</span>
+          <div><strong>1枚の「プロジェクト憲章」で目的・価値・決裁者を合意する（立上げ・ガバナンス）</strong><br>着手前に「なぜやるのか（ビジネス価値）」「何ができたら成功か」「誰が変更を承認するか」をA4 1枚（またはWiki 1ページ）に書き、関係者と合意する。</div>
+        </li>
+        <li>
+          <span class="check-box">STEP 2</span>
+          <div><strong>「やらないこと」を含めてスコープ構造（WBS／バックログ）を切る（スコープ）</strong><br>要望の肥大化（スコープクリープ）を防ぐため、対象外（Out of Scope）を明記し、成果物単位で作業を分解する。</div>
+        </li>
+        <li>
+          <span class="check-box">STEP 3</span>
+          <div><strong>ステークホルダーを「影響度 × 関心度」で棚卸しする（ステークホルダー）</strong><br>炎上の多くは技術ではなく「終盤になって重要関係者が反対する」ことで起きる。初期段階で決裁者・利用者・法務／運用部門の期待値と連絡頻度を設計する。</div>
+        </li>
+        <li>
+          <span class="check-box">STEP 4</span>
+          <div><strong>リスク一覧を「脅威」だけでなく「好機（前倒し・AI活用等）」も含めて週次更新する（リスク）</strong><br>顕在化してから慌てるのではなく、発生確率と影響度が大きい上位5件に「予防策・発生時対応・担当者」を事前に割り当てておく。</div>
+        </li>
+        <li>
+          <span class="check-box">STEP 5</span>
+          <div><strong>変更の影響を「スコープ・スケジュール・ファイナンス・品質」の4点で可視化する（監視・コントロール）</strong><br>追加要望が来た際、口頭で引き受けず「これを入れるなら納期・予算・他機能のどれを調整するか」を必ずトレードオフとして提示する。</div>
+        </li>
+      </ul>
+
+      <details class="accordion">
+        <summary>今後の注目ポイント・未確定事項（2026年12月時点）</summary>
+        <ul style="font-size: 14px; color: var(--text-sub); padding-left: 20px; margin: 6px 0;">
+          <li><strong>日本企業の社内標準・PMOの第8版移行速度</strong>：日本語紙書籍版が2026年11月5日に発売されたばかりであり、第6版／第7版ベースの社内規程や研修体系がいつ第8版の「7領域・40プロセス」へ移行するかは企業ごとにばらつきが大きい <a href="#sources" class="cite">[S2]</a>。</li>
+          <li><strong>AI活用（付属文書X3）と説明責任の境界</strong>：生成AI・AIエージェントによるWBS作成・進捗予測・リスク検知の実務導入が進むなか、AI出力の検証ルールや「責任あるリーダー（原則4）」としての人間側の判断境界は各現場で模索が続いている <a href="#sources" class="cite">[S1]</a><a href="#sources" class="cite">[S2]</a>。</li>
+          <li><strong>持続可能性原則（原則5）のKPI化</strong>：一般のIT・業務プロジェクトにおいて環境・社会・経済的持続可能性をどの定量指標で評価するかは組織裁量に委ねられており、業界共通の測定基準はまだ確立途上にある <a href="#sources" class="cite">[S1]</a>。</li>
+        </ul>
+      </details>
+    </section>
+
+    <!-- FOOTER / SOURCES -->
+    <footer id="sources" class="doc-footer">
+      <h2 style="font-size: 1.15rem; margin-bottom: 6px;">出典一覧・調査メタ情報</h2>
+      <p style="font-size: 13.5px; color: var(--text-muted); margin-bottom: 10px;">
+        調査基準日：<span class="mono-badge">2026-12-30</span> ／ 調査種別：最新動向リサーチ（複数一次・専門出典の統合）
+      </p>
+      <ul class="source-list">
+        <li><span class="mono-badge">[S1]</span> <strong>PMBOK® Guide – Eighth Edition（公式標準・第8版および第7版概要）</strong> / Project Management Institute (PMI) / 2025年11月（デジタル）・2026年1月（紙版） / <a href="https://www.pmi.org/standards/pmbok" target="_blank" rel="noopener noreferrer">https://www.pmi.org/standards/pmbok</a></li>
+        <li><span class="mono-badge">[S2]</span> <strong>『プロジェクトマネジメント知識体系ガイド（PMBOK®ガイド）第8版＋プロジェクトマネジメント標準』日本語版案内</strong> / 一般社団法人 PMI日本支部 / 2026年4月（PDF先行）・2026年11月5日（紙書籍発売） / <a href="https://www.pmi-japan.org/" target="_blank" rel="noopener noreferrer">https://www.pmi-japan.org/</a></li>
+        <li><span class="mono-badge">[S3]</span> <strong>PMP® Certification &amp; 2026 Exam Content Outline（2026年7月9日改訂）</strong> / Project Management Institute (PMI) / 2026年7月 / <a href="https://www.pmi.org/certifications/project-management-pmp" target="_blank" rel="noopener noreferrer">https://www.pmi.org/certifications/project-management-pmp</a></li>
+        <li><span class="mono-badge">[S4]</span> <strong>ISO 21502:2020 — Project, programme and portfolio management — Guidance on project management</strong> / ISO / 2020年12月 / <a href="https://www.iso.org/standard/74947.html" target="_blank" rel="noopener noreferrer">https://www.iso.org/standard/74947.html</a></li>
+        <li><span class="mono-badge">[S5]</span> <strong>PRINCE2® Project Management Methodology</strong> / PeopleCert / 継続改訂 / <a href="https://www.peoplecert.org/browse-certifications/project-programme-and-portfolio-management/PRINCE2-2" target="_blank" rel="noopener noreferrer">https://www.peoplecert.org/browse-certifications/project-programme-and-portfolio-management/PRINCE2-2</a></li>
+        <li><span class="mono-badge">[S6]</span> <strong>PMBOK Guide Edition History &amp; 40-Process Mapping</strong> / Project Management Knowledge / 2026年 / <a href="https://project-management-knowledge.com/" target="_blank" rel="noopener noreferrer">https://project-management-knowledge.com/</a></li>
+      </ul>
+    </footer>
+  </div>
+
+  <!-- Tooltip Popover -->
+  <div id="tooltipPopover" class="tooltip-popover no-print" role="tooltip" aria-hidden="true">
+    <div class="tooltip-popover-head">
+      <span id="popTitle" class="tooltip-popover-title"></span>
+      <span id="popOrig" class="tooltip-popover-orig"></span>
+    </div>
+    <p id="popBody" class="tooltip-popover-body"></p>
+  </div>
+
+  <script>
+    (() => {
+      /* =====================================================================
+         1. Term Tooltip & Header ON/OFF Toggle
+         ===================================================================== */
+      const TERM_DICT = {
+        "PMBOK": {
+          orig: "Project Management Body of Knowledge",
+          desc: "米国PMIが編纂するプロジェクトマネジメントの知識体系ガイド。特定の手順書ではなく、状況に応じて選択・調整して使う知識の枠組み。"
+        },
+        "PMI": {
+          orig: "Project Management Institute",
+          desc: "1969年設立の米国を拠点とする国際的なプロジェクトマネジメント協会。PMBOKガイドの編纂やPMP資格の認定を行う。"
+        },
+        "PMP": {
+          orig: "Project Management Professional",
+          desc: "PMIが認定する国際的なプロジェクトマネジメント資格。2026年7月に新ECOへ改訂された。"
+        },
+        "ECO": {
+          orig: "Exam Content Outline",
+          desc: "PMP試験の出題領域・比率・タスクを定めた公式ガイドライン。2026年7月版ではビジネス環境が26%へ拡大した。"
+        },
+        "価値実現システム": {
+          orig: "Value Delivery System",
+          desc: "組織戦略からポートフォリオ・プログラム・プロジェクト・運用を通じて価値を生み出す全体構造。"
+        },
+        "パフォーマンス領域": {
+          orig: "Performance Domains",
+          desc: "プロジェクトの望ましい成果を達成するために相互に関連して機能する実践領域。第8版では7領域に再編された。"
+        },
+        "重点分野": {
+          orig: "Focus Areas",
+          desc: "第8版で旧「プロセス群」を柔軟に再定義した5区分（立上げ・計画・実行・監視コントロール・終結）。反復適用を前提とする。"
+        },
+        "テーラリング": {
+          orig: "Tailoring",
+          desc: "プロジェクトの規模・不確実性・組織文化に合わせて、開発アプローチ・プロセス・成果物を意図的に選択・調整すること。"
+        },
+        "ITTO": {
+          orig: "Inputs, Tools & Techniques, Outputs",
+          desc: "各プロセスの入力・ツールと技法・出力を整理した枠組み。第6版で中核だったが、第8版では非規定的なガイダンスとして再配置された。"
+        },
+        "WBS": {
+          orig: "Work Breakdown Structure",
+          desc: "プロジェクトの成果物と作業を階層的に分解した作業分解構造。第8版では「スコープ構造（Scope Structure）」として一般化。"
+        },
+        "EVM": {
+          orig: "Earned Value Management",
+          desc: "スコープ・スケジュール・コストをPV/EV/ACやSPI/CPIなどの指標で統合的に定量管理する技法。"
+        },
+        "PMO": {
+          orig: "Project Management Office",
+          desc: "組織内の複数プロジェクトの標準化・ガバナンス・支援・価値最適化を担う専門組織。第8版付属文書X2で拡充。"
+        },
+        "スチュワードシップ": {
+          orig: "Stewardship",
+          desc: "組織・社会・環境から託された資源を誠実・倫理的に預かり管理する姿勢。第8版では「責任あるリーダーであること」原則へ統合。"
+        },
+        "ISO 21502": {
+          orig: "ISO 21502:2020",
+          desc: "ISOが2020年に発行したプロジェクトマネジメントの国際標準ガイドライン（ISO 21500の後継）。手法非依存のベースラインを示す。"
+        },
+        "PRINCE2": {
+          orig: "PRojects IN Controlled Environments",
+          desc: "英国発祥のガバナンス・ステージゲート・ビジネスケース重視のプロジェクトマネジメント実践手法。"
+        }
+      };
+
+      const tooltipToggle = document.getElementById("tooltipToggle");
+      const tooltipToggleState = document.getElementById("tooltipToggleState");
+      const popover = document.getElementById("tooltipPopover");
+      const popTitle = document.getElementById("popTitle");
+      const popOrig = document.getElementById("popOrig");
+      const popBody = document.getElementById("popBody");
+
+      let tooltipsEnabled = true;
+      let activeTermEl = null;
+
+      function hideTooltip() {
+        if (!popover) return;
+        popover.classList.remove("is-visible");
+        popover.setAttribute("aria-hidden", "true");
+        activeTermEl = null;
+      }
+
+      function positionTooltip(targetEl) {
+        const rect = targetEl.getBoundingClientRect();
+        const popRect = popover.getBoundingClientRect();
+        const margin = 12;
+
+        let left = rect.left + rect.width / 2 - popRect.width / 2;
+        if (left < margin) left = margin;
+        if (left + popRect.width > window.innerWidth - margin) {
+          left = window.innerWidth - popRect.width - margin;
+        }
+
+        let top = rect.top - popRect.height - 10;
+        if (top < margin) {
+          top = rect.bottom + 10;
+        }
+        if (top + popRect.height > window.innerHeight - margin) {
+          top = Math.max(margin, window.innerHeight - popRect.height - margin);
+        }
+
+        popover.style.left = Math.round(left) + "px";
+        popover.style.top = Math.round(top) + "px";
+      }
+
+      function showTooltip(targetEl) {
+        if (!tooltipsEnabled || !popover) return;
+        const key = targetEl.getAttribute("data-term");
+        const entry = TERM_DICT[key];
+        if (!entry) return;
+
+        activeTermEl = targetEl;
+        popTitle.textContent = key;
+        popOrig.textContent = entry.orig || "";
+        popBody.textContent = entry.desc || "";
+
+        popover.classList.add("is-visible");
+        popover.setAttribute("aria-hidden", "false");
+        positionTooltip(targetEl);
+      }
+
+      if (tooltipToggle && popover) {
+        tooltipToggle.addEventListener("click", () => {
+          tooltipsEnabled = !tooltipsEnabled;
+          document.body.classList.toggle("tooltips-off", !tooltipsEnabled);
+          tooltipToggle.setAttribute("aria-pressed", tooltipsEnabled ? "true" : "false");
+          if (tooltipToggleState) {
+            tooltipToggleState.textContent = tooltipsEnabled ? "ON" : "OFF";
+          }
+          if (!tooltipsEnabled) hideTooltip();
+        });
+
+        document.querySelectorAll(".term[data-term]").forEach((el) => {
+          el.addEventListener("mouseenter", () => showTooltip(el));
+          el.addEventListener("mouseleave", () => {
+            if (activeTermEl === el) hideTooltip();
+          });
+          el.addEventListener("focus", () => showTooltip(el));
+          el.addEventListener("blur", () => {
+            if (activeTermEl === el) hideTooltip();
+          });
+          el.addEventListener("click", (e) => {
+            if (!tooltipsEnabled) return;
+            e.stopPropagation();
+            if (activeTermEl === el && popover.classList.contains("is-visible")) {
+              hideTooltip();
+            } else {
+              showTooltip(el);
+            }
+          });
+        });
+
+        document.addEventListener("click", (e) => {
+          if (activeTermEl && !e.target.closest(".term")) hideTooltip();
+        });
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape") hideTooltip();
+        });
+        window.addEventListener("scroll", () => {
+          if (activeTermEl && popover.classList.contains("is-visible")) positionTooltip(activeTermEl);
+        }, { passive: true });
+        window.addEventListener("resize", () => {
+          if (activeTermEl && popover.classList.contains("is-visible")) positionTooltip(activeTermEl);
+        });
+      }
+
+      /* =====================================================================
+         2. 7 Performance Domains Inspector (40 Processes)
+         ===================================================================== */
+      const DOMAINS = {
+        governance: {
+          title: "1. ガバナンス（Governance）",
+          count: "9プロセス（全5重点分野を横断）",
+          summary: "意思決定権限、プロジェクト認可（憲章）、統合計画、知識・教訓、統合変更管理、コンプライアンス、終結など、プロジェクト全体の方向性と統制を担う最大領域。",
+          processes: [
+            { phase: "立上げ", name: "プロジェクト／フェーズの立上げ（憲章・権限付与）" },
+            { phase: "計画", name: "ガバナンス戦略の計画・プロジェクトマネジメント計画書の統合" },
+            { phase: "実行", name: "プロジェクト作業の指揮・管理" },
+            { phase: "実行", name: "プロジェクト知識・教訓の管理" },
+            { phase: "監視・制御", name: "プロジェクト作業の監視・コントロール" },
+            { phase: "監視・制御", name: "統合変更管理（影響評価と承認統制）" },
+            { phase: "終結", name: "プロジェクトまたはフェーズの終結" }
+          ],
+          change: "第6版の「統合マネジメント（7工程）」をベースに、組織ガバナンス・コンプライアンス・権限構造の視点を加えて9プロセスへ再編された。",
+          tip: "「誰が何を決裁できるか（エスカレーション基準と変更承認権限）」を立上げ時に明文化しておくと、後半の意思決定停滞を大幅に防げる。"
+        },
+        scope: {
+          title: "2. スコープ（Scope）",
+          count: "6プロセス（計画・監視コントロール）",
+          summary: "プロジェクトに含める成果物・要求事項と「含めない範囲（対象外）」を定義し、スコープ構造（WBS相当）の策定・妥当性確認・変更統制を行う領域。",
+          processes: [
+            { phase: "計画", name: "スコープ・マネジメントの計画" },
+            { phase: "計画", name: "要求事項の収集" },
+            { phase: "計画", name: "スコープの定義" },
+            { phase: "計画", name: "スコープ構造の作成（WBS相当の階層分解）" },
+            { phase: "監視・制御", name: "スコープの妥当性確認（正式な受入れ確認）" },
+            { phase: "監視・制御", name: "スコープのコントロール（肥大化の防止）" }
+          ],
+          change: "第6版の6プロセス構造を踏襲しつつ、「WBS作成」をアジャイルのバックログ構造等にも適用しやすい「スコープ構造（Scope Structure）」へと一般化した。",
+          tip: "要件一覧より先に「対象外（やらないこと）」と「受入れ基準（何をもって完了とするか）」を合意しておくと、手戻りとスコープクリープを抑えられる。"
+        },
+        schedule: {
+          title: "3. スケジュール（Schedule）",
+          count: "3プロセス（計画・監視コントロール）",
+          summary: "活動の定義・依存関係・所要期間見積り・全体スケジュール策定と進捗ペースのコントロールを担う領域。第8版で最もスリム化された。",
+          processes: [
+            { phase: "計画", name: "スケジュール・マネジメントの計画・活動定義と順序設定" },
+            { phase: "計画", name: "所要期間の見積りとスケジュールの作成" },
+            { phase: "監視・制御", name: "スケジュールの監視・コントロール" }
+          ],
+          change: "第6版では6プロセスに分かれていた活動定義・順序設定・見積り・作成を、実務の流れに沿って3プロセスへ凝縮・簡素化した。",
+          tip: "全タスクを細かく引き直すより、クリティカルパス（遅れると全体が遅れる依存経路）と外部依存マイルストーンの2点を重点監視する方が効果的。"
+        },
+        finance: {
+          title: "4. ファイナンス（Finance）",
+          count: "4プロセス（計画・監視コントロール）",
+          summary: "コスト見積り・予算設定・支出統制に加え、財務予測やプロジェクトが生み出すビジネス便益（ベネフィット）の観点を含む財務管理領域。",
+          processes: [
+            { phase: "計画", name: "ファイナンス（コスト）マネジメントの計画" },
+            { phase: "計画", name: "コストの見積り" },
+            { phase: "計画", name: "予算の設定（コスト・ベースライン策定）" },
+            { phase: "監視・制御", name: "コスト／財務の監視・コントロール" }
+          ],
+          change: "旧「コスト・マネジメント」から「ファイナンス」へ改称。予算消化の帳尻合わせだけでなく、投資対効果や価値実現の財務妥当性を重視する方向へ拡張された。",
+          tip: "見積りには必ず不確実性に応じた予備費（コンティンジェンシー予備）を明示し、進捗率と消化額のズレを早期に可視化する。"
+        },
+        stakeholders: {
+          title: "5. ステークホルダー（Stakeholders）",
+          count: "7プロセス（立上げ〜監視コントロール）",
+          summary: "プロジェクトに影響を与える・影響を受ける関係者（顧客・経営層・法務・運用・外部ベンダー等）の特定、分析、コミュニケーションおよびエンゲージメント維持を担う領域。",
+          processes: [
+            { phase: "立上げ", name: "ステークホルダーの特定" },
+            { phase: "計画", name: "ステークホルダー・エンゲージメントとコミュニケーション戦略の計画" },
+            { phase: "実行", name: "ステークホルダー・エンゲージメントのマネジメント" },
+            { phase: "実行", name: "情報共有・コミュニケーションの実行" },
+            { phase: "監視・制御", name: "ステークホルダー・エンゲージメントとコミュニケーションの監視" }
+          ],
+          change: "第6版で別れていた「ステークホルダー（4工程）」と「コミュニケーション（3工程）」が実質的に統合され、7プロセスの大領域として整理された。",
+          tip: "関心は低いが決裁権が強い関係者（役員・法務・セキュリティ部門等）を初期に特定し、終盤のちゃぶ台返しを防ぐことが最重要。"
+        },
+        resources: {
+          title: "6. リソース（Resources）",
+          count: "5プロセス（計画・実行・監視コントロール）",
+          summary: "人材・チームの編成とリーダーシップに加え、設備・インフラ・ツールなどの物的資産の計画・獲得・統制を扱う領域。",
+          processes: [
+            { phase: "計画", name: "リソース・マネジメントの計画" },
+            { phase: "計画", name: "リソースの見積り" },
+            { phase: "実行", name: "リソースの獲得" },
+            { phase: "実行", name: "チームのリード（旧「チーム育成」＋「チームマネジメント」を統合）" },
+            { phase: "監視・制御", name: "リソースの監視・コントロール" }
+          ],
+          change: "第6版の6プロセスから、「チーム育成」と「チームマネジメント」を「Lead the Team」へ統合し5プロセスへ洗練。エンパワーメント文化（原則6）と連動する。",
+          tip: "キーパーソンの稼働率を100%で計画せず、レビュー・割り込み対応・スキル共有の余白を前提にリソース計画を組む。"
+        },
+        risk: {
+          title: "7. リスク（Risk）",
+          count: "6プロセス（計画・実行・監視コントロール）",
+          summary: "不確かさから生じる脅威（ネガティブ・リスク）の低減だけでなく、好機（ポジティブ・リスク）の活用までを含めて特定・分析・対応・監視する領域。",
+          processes: [
+            { phase: "計画", name: "リスク・マネジメントの計画" },
+            { phase: "計画", name: "リスクの特定" },
+            { phase: "計画", name: "リスクの定性的・定量的分析" },
+            { phase: "計画", name: "リスク対応の計画（回避・転嫁・軽減・受容／活用・強化）" },
+            { phase: "実行", name: "リスク対応策の実行" },
+            { phase: "監視・制御", name: "リスクの監視（新規リスク検知と残存リスク追跡）" }
+          ],
+          change: "第6版の7プロセス（定性・定量分析を分離）を実務に合わせて6プロセスへ整理。第7版の「不確かさ領域」の知見を引き継いでいる。",
+          tip: "リスク一覧を作って放置するのが最も多い失敗。必ず「リスクオーナー（担当者）」と「発動トリガー（何が起きたら対策を打つか）」をセットで記録する。"
+        }
+      };
+
+      const domainTabs = document.querySelectorAll(".domain-tab");
+      const domainPanel = document.getElementById("domainPanel");
+
+      function renderDomain(key) {
+        const d = DOMAINS[key];
+        if (!d || !domainPanel) return;
+
+        domainTabs.forEach((btn) => {
+          btn.setAttribute("aria-selected", btn.dataset.domain === key ? "true" : "false");
+        });
+
+        const procItems = d.processes.map((p) =>
+          `<li class="proc-item"><span class="proc-phase">${p.phase}</span>${p.name}</li>`
+        ).join("");
+
+        domainPanel.innerHTML = `
+          <div class="domain-panel-top">
+            <div class="domain-panel-title">${d.title}</div>
+            <div class="domain-panel-meta">${d.count}</div>
+          </div>
+          <p style="font-size: 14.5px; color: var(--text-sub); margin-bottom: 10px;">${d.summary}</p>
+          <ul class="proc-list">${procItems}</ul>
+          <div class="domain-notes">
+            <div class="domain-note-box">
+              <strong>第6版・第7版からの変化</strong>
+              ${d.change}
+            </div>
+            <div class="domain-note-box">
+              <strong>実務での勘所（実務補足）</strong>
+              ${d.tip}
+            </div>
+          </div>
+        `;
+      }
+
+      domainTabs.forEach((btn) => {
+        btn.addEventListener("click", () => renderDomain(btn.dataset.domain));
+      });
+      renderDomain("governance");
+
+      /* =====================================================================
+         3. 5 Focus Areas Stepper Animation
+         ===================================================================== */
+      const STEPS = [
+        {
+          label: "STEP 1 / 5 : 立上げ（Initiating）",
+          title: "1. 立上げ（Initiating）— 目的の正当化と権限の付与",
+          tag: "FOCUS AREA 01",
+          desc: "プロジェクトまたは新フェーズを正式に認可し、プロジェクトマネジャーへ資源活用の権限を与える段階。アジャイルではプロダクトビジョンや初期リリースの合意に相当する。",
+          processes: "・プロジェクト／フェーズの立上げ（ガバナンス）\n・ステークホルダーの特定（ステークホルダー）",
+          outputs: "・プロジェクト憲章（目的・成功基準・予算枠・決裁者）\n・初期ステークホルダー登録簿",
+          pitfall: "「とりあえず着手」して目的と決裁権が曖昧なまま進み、中盤で方針転換や責任の押し付け合いが起きる。"
+        },
+        {
+          label: "STEP 2 / 5 : 計画（Planning）",
+          title: "2. 計画（Planning）— 7領域の統合とベースライン／反復設計",
+          tag: "FOCUS AREA 02",
+          desc: "スコープ・スケジュール・ファイナンス・資源・リスク・ステークホルダー・ガバナンスの進め方を統合設計する段階。不確実性が高い場合は一度に固めず、段階的詳細化（ローリングウェーブ計画）を行う。",
+          processes: "・スコープ定義とスコープ構造（WBS/バックログ）作成\n・スケジュール作成・予算設定・リスク対応計画",
+          outputs: "・プロジェクトマネジメント計画書（またはチーム合意・バックログ）\n・ベースライン（スコープ・スケジュール・予算）",
+          pitfall: "完璧な計画書を作ることに時間を費やしすぎる、あるいは逆に「対象外」と「リスク予備」を明記せず楽観見積りでスタートする。"
+        },
+        {
+          label: "STEP 3 / 5 : 実行（Executing）",
+          title: "3. 実行（Executing）— チームリードと価値を生む作業の推進",
+          tag: "FOCUS AREA 03",
+          desc: "計画に基づき成果物を生み出し、チームをエンパワーしながらステークホルダーとの合意を維持する段階。プロジェクトの予算と工数の大半がここで消費される。",
+          processes: "・作業の指揮・管理、知識・教訓の蓄積（ガバナンス）\n・リソース獲得・チームリード・ステークホルダー関与・リスク対応実行",
+          outputs: "・成果物（Deliverables）・作業パフォーマンスデータ\n・変更要求・更新された教訓登録簿",
+          pitfall: "品質の組み込み（レビュー・テスト自動化）を後回しにして技術的負債が膨らみ、終盤で手戻りが爆発する。"
+        },
+        {
+          label: "STEP 4 / 5 : 監視・コントロール（Monitoring & Controlling）",
+          title: "4. 監視・コントロール — 予実の早期検知と統合変更管理",
+          tag: "FOCUS AREA 04",
+          desc: "立上げから終結まで全期間を通じて並行稼働する活動。計画と実績の差異を測定し、是正措置やスコープ・予算・納期のトレードオフ判断（統合変更管理）を行う。",
+          processes: "・作業監視・統合変更管理（ガバナンス）\n・スコープ妥当性確認・スケジュール／財務／リスク／資源の監視",
+          outputs: "・作業パフォーマンス報告書・承認済み変更要求\n・更新された計画書および予測（完成時総コスト等）",
+          pitfall: "口頭の追加要望を「少しだけなら」と変更管理を通さず引き受け、気づいたときには納期と予算が破綻している。"
+        },
+        {
+          label: "STEP 5 / 5 : 終結・価値還流（Closing）",
+          title: "5. 終結・価値還流（Closing）— 正式受入れと組織資産化",
+          tag: "FOCUS AREA 05",
+          desc: "成果物の正式な受入れを完了し、契約・資源を解放するとともに、得られた教訓（Lessons Learned）を組織資産へ還流し、運用部門へ価値実現を引き継ぐ段階。",
+          processes: "・プロジェクトまたはフェーズの終結（ガバナンス）\n・最終成果物の移管・契約クローズ・振り返り",
+          outputs: "・最終報告書・正式な受入れ確認\n・組織プロセス資産（教訓・テンプレート・見積り実績）の更新",
+          pitfall: "リリース直後にメンバーが次案件へ解散してしまい、振り返りや運用引き継ぎが行われず、同じ失敗を組織全体で繰り返す。"
+        }
+      ];
+
+      let currentStep = 0;
+      let autoTimer = null;
+
+      const simStatus = document.getElementById("simStatus");
+      const simInspector = document.getElementById("simInspector");
+      const simPrev = document.getElementById("simPrev");
+      const simNext = document.getElementById("simNext");
+      const simAuto = document.getElementById("simAuto");
+      const simNodes = document.querySelectorAll(".sim-node");
+      const simEdges = document.querySelectorAll(".flow-edge");
+
+      const STEP_ACTIVE_EDGES = {
+        0: ["edge-0"],
+        1: ["edge-1"],
+        2: ["edge-2", "edge-4"],
+        3: ["edge-2", "edge-3"],
+        4: ["edge-4", "edge-5"]
+      };
+
+      function renderStep(idx) {
+        currentStep = (idx + STEPS.length) % STEPS.length;
+        const s = STEPS[currentStep];
+
+        if (simStatus) simStatus.textContent = s.label;
+
+        simNodes.forEach((node) => {
+          node.classList.toggle("is-active", Number(node.dataset.step) === currentStep);
+        });
+
+        const activeIds = STEP_ACTIVE_EDGES[currentStep] || [];
+        simEdges.forEach((edge) => {
+          const on = activeIds.includes(edge.id);
+          edge.classList.toggle("is-active", on);
+          edge.setAttribute("marker-end", on ? "url(#arrOrange)" : "url(#arrGray)");
+        });
+
+        if (simInspector) {
+          simInspector.innerHTML = `
+            <div class="inspector-head">
+              <div class="inspector-title">${s.title}</div>
+              <span class="inspector-tag">${s.tag}</span>
+            </div>
+            <p style="font-size: 13.5px; margin-bottom: 10px; color: #CBD5E1;">${s.desc}</p>
+            <div class="inspector-grid">
+              <div class="inspector-col">
+                <span class="inspector-col-label">REPRESENTATIVE PROCESSES</span>
+                <div style="white-space: pre-line;">${s.processes}</div>
+              </div>
+              <div class="inspector-col">
+                <span class="inspector-col-label">KEY OUTPUTS / ARTIFACTS</span>
+                <div style="white-space: pre-line;">${s.outputs}</div>
+              </div>
+              <div class="inspector-col">
+                <span class="inspector-col-label">COMMON PITFALL（実務補足）</span>
+                <div>${s.pitfall}</div>
+              </div>
+            </div>
+          `;
+        }
+      }
+
+      function stopAuto() {
+        if (autoTimer) {
+          clearInterval(autoTimer);
+          autoTimer = null;
+        }
+        if (simAuto) simAuto.textContent = "自動再生";
+      }
+
+      if (simPrev) {
+        simPrev.addEventListener("click", () => {
+          stopAuto();
+          renderStep(currentStep - 1);
+        });
+      }
+      if (simNext) {
+        simNext.addEventListener("click", () => {
+          stopAuto();
+          renderStep(currentStep + 1);
+        });
+      }
+      if (simAuto) {
+        simAuto.addEventListener("click", () => {
+          if (autoTimer) {
+            stopAuto();
+          } else {
+            simAuto.textContent = "停止";
+            autoTimer = setInterval(() => renderStep(currentStep + 1), 3600);
+          }
+        });
+      }
+      simNodes.forEach((node) => {
+        node.addEventListener("click", () => {
+          stopAuto();
+          renderStep(Number(node.dataset.step));
+        });
+        node.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            stopAuto();
+            renderStep(Number(node.dataset.step));
+          }
+        });
+      });
+
+      renderStep(0);
+    })();
+  </script>
+</body>
+</html>

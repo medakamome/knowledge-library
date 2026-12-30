@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "totalCount": 11,
+  "totalCount": 12,
   "categories": [
     {
       "name": "AIエージェント設計",
@@ -13,6 +13,10 @@
     {
       "name": "AI活用ワークフロー",
       "count": 2
+    },
+    {
+      "name": "プロジェクト管理",
+      "count": 1
     },
     {
       "name": "政治経済",
@@ -85,6 +89,18 @@
       "count": 1
     },
     {
+      "name": "PMBOK",
+      "count": 1
+    },
+    {
+      "name": "PMBOK第8版",
+      "count": 1
+    },
+    {
+      "name": "PMP",
+      "count": 1
+    },
+    {
       "name": "pstack",
       "count": 1
     },
@@ -101,6 +117,10 @@
       "count": 1
     },
     {
+      "name": "テーラリング",
+      "count": 1
+    },
+    {
       "name": "ナッジ",
       "count": 1
     },
@@ -114,6 +134,10 @@
     },
     {
       "name": "ニューヨーク市政",
+      "count": 1
+    },
+    {
+      "name": "プロジェクトマネジメント",
       "count": 1
     },
     {
@@ -238,6 +262,27 @@
       "path": "articles/2026-12-30_grok-build-extreme-shift-left/index.html",
       "sourceUrl": "https://x.com/poteto/status/2137749795133354178?2A=0hXRKFb8ckWnXv3xA5E",
       "sourceAuthor": "lauren（Lauren Tan、`@poteto`、SpaceX Super Intelligence / `@SpaceXSI` 所属バッジ付き） / X（旧Twitter）",
+      "theme": "blueprint",
+      "origin": "learnforge"
+    },
+    {
+      "id": "2026-12-30_pmbok-guide-deep-dive",
+      "title": "PMBOK徹底解説：第1版から第8版への進化・構造・実務テーラリング",
+      "summary": "PMBOKの第1版から最新第8版（2025/2026年）までの構造進化と全体像を徹底解説。6つの原則・7つのパフォーマンス領域・5重点分野と40プロセスの仕組み、2026年7月改訂のPMP試験（ECO 2026）、ISO 21502・PRINCE2・Scrumとの比較、現場で重くせず活かすテーラリング実践手順まで網羅する。",
+      "category": "プロジェクト管理",
+      "tags": [
+        "PMBOK",
+        "PMBOK第8版",
+        "プロジェクトマネジメント",
+        "PMP",
+        "テーラリング"
+      ],
+      "createdAt": "2026-12-30",
+      "updatedAt": "2026-12-30",
+      "registeredAt": "2026-12-30T14:40:23.032Z",
+      "path": "articles/2026-12-30_pmbok-guide-deep-dive/index.html",
+      "sourceUrl": null,
+      "sourceAuthor": null,
       "theme": "blueprint",
       "origin": "learnforge"
     },
