@@ -3,14 +3,23 @@
 
   const PAGE_SIZE = 24;
   const INITIAL_VISIBLE_TAGS = 16;
-  const RECENT_DAYS = 14;
+  const RECENT_DAYS = 7;
+  const MAX_NEW_BADGES = 3;
+
+  const THEME_META = {
+    editorial: { label: '読み物', desc: 'Editorial（長文・読み物形式）' },
+    explorable: { label: '体験型', desc: 'Explorable（インタラクティブ教材）' },
+    blueprint: { label: '設計図', desc: 'Blueprint（構造・システム図解）' }
+  };
 
   const state = {
     allArticles: [],
     categories: [],
     tags: [],
+    themes: [],
     query: '',
     category: '',
+    theme: '',
     selectedTags: new Set(),
     sort: 'created-desc',
     recentOnly: false,
@@ -31,6 +40,8 @@
     activeFilterCount: document.getElementById('active-filter-count'),
     filtersBody: document.getElementById('filters-body'),
     categoryList: document.getElementById('category-list'),
+    themeFilterRow: document.getElementById('theme-filter-row'),
+    themeList: document.getElementById('theme-list'),
     tagFilterRow: document.getElementById('tag-filter-row'),
     tagList: document.getElementById('tag-list'),
     toggleAllTags: document.getElementById('toggle-all-tags'),
@@ -54,16 +65,46 @@
     return String(iso).slice(0, 10);
   }
 
-  function isRecentArticle(article, latestTimestamp) {
+  function getArticleUrl(article) {
+    return `./reader.html?id=${encodeURIComponent(article.id)}`;
+  }
+
+  function getArticleTimestamp(article) {
+    const regTs = Date.parse(article.registeredAt || '');
+    if (!Number.isNaN(regTs)) return regTs;
+    const createdTs = Date.parse(article.createdAt || '');
+    return Number.isNaN(createdTs) ? 0 : createdTs;
+  }
+
+  function isWithinRecentWindow(article, referenceTs) {
     const ts = Date.parse(article.createdAt || article.registeredAt || '');
     if (Number.isNaN(ts)) return false;
-    const ref = latestTimestamp || Date.now();
-    const diffDays = (ref - ts) / (1000 * 60 * 60 * 24);
-    return diffDays <= RECENT_DAYS;
+    const diffDays = (referenceTs - ts) / (1000 * 60 * 60 * 24);
+    return diffDays <= RECENT_DAYS && diffDays >= -1;
+  }
+
+  function getNewArticleIds(articles) {
+    const now = Date.now();
+    const sortedByFreshness = [...articles].sort((a, b) => {
+      const byCreated = (b.createdAt || '').localeCompare(a.createdAt || '', 'en');
+      if (byCreated !== 0) return byCreated;
+      const byReg = (b.registeredAt || '').localeCompare(a.registeredAt || '', 'en');
+      if (byReg !== 0) return byReg;
+      return a.id.localeCompare(b.id, 'en');
+    });
+
+    const freshIds = new Set();
+    for (const article of sortedByFreshness) {
+      if (freshIds.size >= MAX_NEW_BADGES) break;
+      if (isWithinRecentWindow(article, now)) {
+        freshIds.add(article.id);
+      }
+    }
+    return freshIds;
   }
 
   function hasActiveFilters() {
-    return Boolean(state.query.trim() || state.category || state.selectedTags.size > 0 || state.recentOnly);
+    return Boolean(state.query.trim() || state.category || state.theme || state.selectedTags.size > 0 || state.recentOnly);
   }
 
   function syncUrlParams() {
@@ -71,6 +112,7 @@
       const params = new URLSearchParams();
       if (state.query.trim()) params.set('q', state.query.trim());
       if (state.category) params.set('category', state.category);
+      if (state.theme) params.set('theme', state.theme);
       if (state.selectedTags.size > 0) params.set('tags', [...state.selectedTags].join(','));
       if (state.sort !== 'created-desc') params.set('sort', state.sort);
       if (state.recentOnly) params.set('recent', '1');
@@ -90,6 +132,12 @@
     }
     if (params.has('category')) {
       state.category = params.get('category') || '';
+    }
+    if (params.has('theme')) {
+      const themeVal = (params.get('theme') || '').toLowerCase();
+      if (Object.prototype.hasOwnProperty.call(THEME_META, themeVal)) {
+        state.theme = themeVal;
+      }
     }
     if (params.has('tags')) {
       const raw = (params.get('tags') || '').split(',').map((s) => s.trim()).filter(Boolean);
@@ -115,14 +163,18 @@
       .split(/\s+/)
       .filter(Boolean);
 
+    const now = Date.now();
+    const hasNowRecent = state.allArticles.some((a) => isWithinRecentWindow(a, now));
     const latestTs = state.allArticles.reduce((max, a) => {
       const t = Date.parse(a.createdAt || a.registeredAt || '');
       return !Number.isNaN(t) && t > max ? t : max;
     }, 0);
+    const recentRefTs = hasNowRecent ? now : latestTs;
 
     const filtered = state.allArticles.filter((article) => {
       if (state.category && article.category !== state.category) return false;
-      if (state.recentOnly && !isRecentArticle(article, latestTs)) return false;
+      if (state.theme && article.theme !== state.theme) return false;
+      if (state.recentOnly && !isWithinRecentWindow(article, recentRefTs)) return false;
 
       if (state.selectedTags.size > 0) {
         const tagSet = new Set(article.tags || []);
@@ -132,10 +184,13 @@
       }
 
       if (tokens.length > 0) {
+        const themeInfo = article.theme && THEME_META[article.theme] ? THEME_META[article.theme].label : '';
         const haystack = [
           article.title || '',
           article.summary || '',
           article.category || '',
+          article.theme || '',
+          themeInfo,
           ...(article.tags || []),
           article.sourceAuthor || ''
         ]
@@ -152,16 +207,32 @@
     filtered.sort((a, b) => {
       switch (state.sort) {
         case 'created-asc':
-          return (a.createdAt || '').localeCompare(b.createdAt || '', 'en') || a.id.localeCompare(b.id, 'en');
+          return (
+            (a.createdAt || '').localeCompare(b.createdAt || '', 'en') ||
+            (a.registeredAt || '').localeCompare(b.registeredAt || '', 'en') ||
+            a.id.localeCompare(b.id, 'en')
+          );
         case 'updated-desc':
-          return (b.updatedAt || '').localeCompare(a.updatedAt || '', 'en') || a.id.localeCompare(b.id, 'en');
+          return (
+            (b.updatedAt || '').localeCompare(a.updatedAt || '', 'en') ||
+            (b.registeredAt || '').localeCompare(a.registeredAt || '', 'en') ||
+            a.id.localeCompare(b.id, 'en')
+          );
         case 'registered-desc':
-          return (b.registeredAt || '').localeCompare(a.registeredAt || '', 'en') || a.id.localeCompare(b.id, 'en');
+          return (
+            (b.registeredAt || '').localeCompare(a.registeredAt || '', 'en') ||
+            a.id.localeCompare(b.id, 'en')
+          );
         case 'title-asc':
-          return (a.title || '').localeCompare(b.title || '', 'ja');
+          return (a.title || '').localeCompare(b.title || '', 'ja') || a.id.localeCompare(b.id, 'en');
         case 'created-desc':
         default:
-          return (b.createdAt || '').localeCompare(a.createdAt || '', 'en') || (b.updatedAt || '').localeCompare(a.updatedAt || '', 'en') || a.id.localeCompare(b.id, 'en');
+          return (
+            (b.createdAt || '').localeCompare(a.createdAt || '', 'en') ||
+            (b.updatedAt || '').localeCompare(a.updatedAt || '', 'en') ||
+            (b.registeredAt || '').localeCompare(a.registeredAt || '', 'en') ||
+            a.id.localeCompare(b.id, 'en')
+          );
       }
     });
 
@@ -187,6 +258,36 @@
         renderAll();
       });
       els.categoryList.appendChild(btn);
+    }
+  }
+
+  function renderThemes() {
+    els.themeList.textContent = '';
+    if (state.themes.length < 2) {
+      els.themeFilterRow.hidden = true;
+      return;
+    }
+    els.themeFilterRow.hidden = false;
+
+    const allBtn = createChip('すべて', state.allArticles.length, state.theme === '');
+    allBtn.addEventListener('click', () => {
+      state.theme = '';
+      state.visibleCount = PAGE_SIZE;
+      renderAll();
+    });
+    els.themeList.appendChild(allBtn);
+
+    for (const item of state.themes) {
+      const meta = THEME_META[item.name];
+      const label = meta ? meta.label : item.name;
+      const btn = createChip(label, item.count, state.theme === item.name);
+      if (meta) btn.title = meta.desc;
+      btn.addEventListener('click', () => {
+        state.theme = state.theme === item.name ? '' : item.name;
+        state.visibleCount = PAGE_SIZE;
+        renderAll();
+      });
+      els.themeList.appendChild(btn);
     }
   }
 
@@ -263,7 +364,7 @@
     for (const article of recent) {
       const link = document.createElement('a');
       link.className = 'recent-card';
-      link.href = `./${article.path}`;
+      link.href = getArticleUrl(article);
 
       const top = document.createElement('div');
       top.className = 'recent-card-top';
@@ -297,10 +398,32 @@
     const badges = document.createElement('div');
     badges.className = 'badge-row';
 
-    const catBadge = document.createElement('span');
+    const catBadge = document.createElement('button');
+    catBadge.type = 'button';
     catBadge.className = 'category-badge';
     catBadge.textContent = article.category;
+    catBadge.title = `カテゴリ「${article.category}」で絞り込む`;
+    catBadge.addEventListener('click', () => {
+      state.category = state.category === article.category ? '' : article.category;
+      state.visibleCount = PAGE_SIZE;
+      renderAll();
+    });
     badges.appendChild(catBadge);
+
+    if (article.theme && THEME_META[article.theme]) {
+      const themeMeta = THEME_META[article.theme];
+      const themeBadge = document.createElement('button');
+      themeBadge.type = 'button';
+      themeBadge.className = `theme-badge theme-${article.theme}`;
+      themeBadge.textContent = themeMeta.label;
+      themeBadge.title = `${themeMeta.desc}で絞り込む`;
+      themeBadge.addEventListener('click', () => {
+        state.theme = state.theme === article.theme ? '' : article.theme;
+        state.visibleCount = PAGE_SIZE;
+        renderAll();
+      });
+      badges.appendChild(themeBadge);
+    }
 
     if (isNew) {
       const newBadge = document.createElement('span');
@@ -323,7 +446,7 @@
     const titleEl = document.createElement('h2');
     titleEl.className = 'article-title';
     const titleLink = document.createElement('a');
-    titleLink.href = `./${article.path}`;
+    titleLink.href = getArticleUrl(article);
     titleLink.textContent = article.title;
     titleEl.appendChild(titleLink);
 
@@ -368,7 +491,7 @@
 
     const readLink = document.createElement('a');
     readLink.className = 'read-link';
-    readLink.href = `./${article.path}`;
+    readLink.href = getArticleUrl(article);
     readLink.textContent = '読む →';
     linksWrap.appendChild(readLink);
 
@@ -386,18 +509,20 @@
   function renderAll() {
     syncUrlParams();
     renderCategories();
+    renderThemes();
     renderTags();
 
     els.searchClear.hidden = state.query.length === 0;
     els.resetFilters.hidden = !hasActiveFilters();
 
-    const activeCount = (state.category ? 1 : 0) + state.selectedTags.size;
+    const activeCount = (state.category ? 1 : 0) + (state.theme ? 1 : 0) + state.selectedTags.size;
     els.activeFilterCount.hidden = activeCount === 0;
     els.activeFilterCount.textContent = String(activeCount);
 
     els.totalCount.textContent = String(state.allArticles.length);
 
     const { filtered, latestTs } = getFilteredArticles();
+    const newIds = getNewArticleIds(state.allArticles);
     renderRecentStrip(latestTs);
 
     els.articlesContainer.textContent = '';
@@ -425,7 +550,7 @@
     const slice = filtered.slice(0, state.visibleCount);
     const fragment = document.createDocumentFragment();
     for (const article of slice) {
-      fragment.appendChild(renderArticleCard(article, isRecentArticle(article, latestTs)));
+      fragment.appendChild(renderArticleCard(article, newIds.has(article.id)));
     }
     els.articlesContainer.appendChild(fragment);
 
@@ -438,6 +563,7 @@
   function resetAllFilters() {
     state.query = '';
     state.category = '';
+    state.theme = '';
     state.selectedTags.clear();
     state.recentOnly = false;
     state.visibleCount = PAGE_SIZE;
@@ -562,6 +688,17 @@
       state.allArticles = Array.isArray(data.articles) ? data.articles : [];
       state.categories = Array.isArray(data.categories) ? data.categories : [];
       state.tags = Array.isArray(data.tags) ? data.tags : [];
+
+      const themeCounts = new Map();
+      for (const article of state.allArticles) {
+        if (article.theme && THEME_META[article.theme]) {
+          themeCounts.set(article.theme, (themeCounts.get(article.theme) || 0) + 1);
+        }
+      }
+      state.themes = ['editorial', 'explorable', 'blueprint']
+        .filter((name) => themeCounts.has(name))
+        .map((name) => ({ name, count: themeCounts.get(name) }));
+
       renderAll();
     } catch (err) {
       els.resultCountText.textContent = '読み込みエラー';

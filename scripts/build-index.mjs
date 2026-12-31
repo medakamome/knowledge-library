@@ -120,12 +120,14 @@ export function buildIndex(options = {}) {
     return { ok: false, errors, articles: [], indexData: null, jsonString: null };
   }
 
-  // Deterministic sort: createdAt desc, updatedAt desc, id asc
+  // Deterministic sort: createdAt desc, updatedAt desc, registeredAt desc, id asc
   articles.sort((a, b) => {
     const byCreated = b.createdAt.localeCompare(a.createdAt, 'en');
     if (byCreated !== 0) return byCreated;
     const byUpdated = b.updatedAt.localeCompare(a.updatedAt, 'en');
     if (byUpdated !== 0) return byUpdated;
+    const byRegistered = (b.registeredAt || '').localeCompare(a.registeredAt || '', 'en');
+    if (byRegistered !== 0) return byRegistered;
     return a.id.localeCompare(b.id, 'en');
   });
 

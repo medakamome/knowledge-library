@@ -223,24 +223,24 @@
   ],
   "articles": [
     {
-      "id": "2026-12-30_behavioral-economics-core",
-      "title": "人はなぜ「損するとわかっている選択」をしてしまうのか ― 行動経済学の核心をたどる",
-      "summary": "カーネマン＆トヴェルスキーのプロスペクト理論（損失回避）を中心に、システム1/2、アジアの疾病問題、アンカリング・保有効果・サンクコストの代表実験、さらにナッジと最新のi-frame/s-frame論争までを体感UI付きで解説する。",
-      "category": "一般教養",
+      "id": "2026-12-30_pmbok-guide-deep-dive",
+      "title": "PMBOK®ガイド 第8版 徹底解説：6つの原則・7つのパフォーマンス領域・40プロセスの全体設計",
+      "summary": "PMBOK®ガイド第8版の全体設計を徹底解説。価値実現システムと5つのライフサイクル、6つの原則（Why）、7つのパフォーマンス領域と全40プロセスの完全マトリクス・個別解説（What/How）、5つの重点分野の循環、テーラリング4ステップ、PMO・AI・調達までを1ファイルに網羅する。",
+      "category": "プロジェクト管理",
       "tags": [
-        "行動経済学",
-        "プロスペクト理論",
-        "認知バイアス",
-        "ナッジ",
-        "意思決定"
+        "PMBOK",
+        "PMBOK第8版",
+        "プロジェクトマネジメント",
+        "40プロセス",
+        "テーラリング"
       ],
       "createdAt": "2026-12-30",
       "updatedAt": "2026-12-30",
-      "registeredAt": "2026-12-30T05:25:56.485Z",
-      "path": "articles/2026-12-30_behavioral-economics-core/index.html",
+      "registeredAt": "2026-12-30T14:40:23.032Z",
+      "path": "articles/2026-12-30_pmbok-guide-deep-dive/index.html",
       "sourceUrl": null,
       "sourceAuthor": null,
-      "theme": "explorable",
+      "theme": "blueprint",
       "origin": "learnforge"
     },
     {
@@ -266,24 +266,45 @@
       "origin": "learnforge"
     },
     {
-      "id": "2026-12-30_pmbok-guide-deep-dive",
-      "title": "PMBOK®ガイド 第8版 徹底解説：6つの原則・7つのパフォーマンス領域・40プロセスの全体設計",
-      "summary": "PMBOK®ガイド第8版の全体設計を徹底解説。価値実現システムと5つのライフサイクル、6つの原則（Why）、7つのパフォーマンス領域と全40プロセスの完全マトリクス・個別解説（What/How）、5つの重点分野の循環、テーラリング4ステップ、PMO・AI・調達までを1ファイルに網羅する。",
-      "category": "プロジェクト管理",
+      "id": "2026-12-30_behavioral-economics-core",
+      "title": "人はなぜ「損するとわかっている選択」をしてしまうのか ― 行動経済学の核心をたどる",
+      "summary": "カーネマン＆トヴェルスキーのプロスペクト理論（損失回避）を中心に、システム1/2、アジアの疾病問題、アンカリング・保有効果・サンクコストの代表実験、さらにナッジと最新のi-frame/s-frame論争までを体感UI付きで解説する。",
+      "category": "一般教養",
       "tags": [
-        "PMBOK",
-        "PMBOK第8版",
-        "プロジェクトマネジメント",
-        "40プロセス",
-        "テーラリング"
+        "行動経済学",
+        "プロスペクト理論",
+        "認知バイアス",
+        "ナッジ",
+        "意思決定"
       ],
       "createdAt": "2026-12-30",
       "updatedAt": "2026-12-30",
-      "registeredAt": "2026-12-30T14:40:23.032Z",
-      "path": "articles/2026-12-30_pmbok-guide-deep-dive/index.html",
+      "registeredAt": "2026-12-30T05:25:56.485Z",
+      "path": "articles/2026-12-30_behavioral-economics-core/index.html",
       "sourceUrl": null,
       "sourceAuthor": null,
-      "theme": "blueprint",
+      "theme": "explorable",
+      "origin": "learnforge"
+    },
+    {
+      "id": "2026-12-29_unreliable-narrator-anatomy",
+      "title": "「信頼できない語り手」の解剖学 ― 物語が読者を欺き、心を揺さぶる構造",
+      "summary": "ウェイン・ブースの定義からフィーラン・ニュニングの現代ナラトロジーまで、「信頼できない語り手」の仕組みを解説。『アクロイド殺し』『日の名残り』『藪の中』の3名作を通じて、語りが読者を欺き心を揺さぶる構造を解剖する。",
+      "category": "一般教養",
+      "tags": [
+        "文学理論",
+        "ナラトロジー",
+        "信頼できない語り手",
+        "物語構造",
+        "読書案内"
+      ],
+      "createdAt": "2026-12-29",
+      "updatedAt": "2026-12-29",
+      "registeredAt": "2026-12-29T14:39:12.536Z",
+      "path": "articles/2026-12-29_unreliable-narrator-anatomy/index.html",
+      "sourceUrl": null,
+      "sourceAuthor": null,
+      "theme": "editorial",
       "origin": "learnforge"
     },
     {
@@ -309,27 +330,6 @@
       "origin": "learnforge"
     },
     {
-      "id": "2026-12-29_history-of-philosophy",
-      "title": "哲学史の変遷：問いの重心が「存在」から「認識」「言語」、そして「AI・グローバル時代」へ移るまで",
-      "summary": "古代ギリシアから21世紀現代まで約2600年の哲学史の変遷を、存在論（古代・中世）→認識論（近代）→言語論的転回（20世紀）という「問いの移動」で整理。合理論と経験論の対立、分析哲学と大陸哲学の分岐に加え、新実在論・実験哲学・AI倫理・比較哲学（東洋・京都学派）といった21世紀の再編までをBritannica・SEPの12学術項目から解説する。",
-      "category": "哲学・思想",
-      "tags": [
-        "哲学史",
-        "西洋哲学",
-        "比較哲学",
-        "現代思想",
-        "AI倫理"
-      ],
-      "createdAt": "2026-12-29",
-      "updatedAt": "2026-12-29",
-      "registeredAt": "2026-12-28T16:06:57.083Z",
-      "path": "articles/2026-12-29_history-of-philosophy/index.html",
-      "sourceUrl": null,
-      "sourceAuthor": null,
-      "theme": "editorial",
-      "origin": "learnforge"
-    },
-    {
       "id": "2026-12-29_lauren-pstack-deep-dive",
       "title": "Lauren Tan（@poteto）の pstack 徹底解説：設計思想・内部メカニズム・全機能・実践ガイド",
       "summary": "Lauren Tan（@poteto）が cursor/plugins で公開した MIT ライセンスの AI コーディングエージェント用プラグイン pstack（v0.15.51）を一次ソースから徹底解説。「速く進みたければ、まず深く潜れ」の思想のもと、22 プレイブック・36 スキル・24 原則の 3 層構造、poteto-agent と worker.md によるレビュー分離、クロスベンダー審判、/correct・/no-prose による構造化、Cursor / Claude Code 両対応の実践手順までを網羅する。",
@@ -352,21 +352,21 @@
       "origin": "learnforge"
     },
     {
-      "id": "2026-12-29_unreliable-narrator-anatomy",
-      "title": "「信頼できない語り手」の解剖学 ― 物語が読者を欺き、心を揺さぶる構造",
-      "summary": "ウェイン・ブースの定義からフィーラン・ニュニングの現代ナラトロジーまで、「信頼できない語り手」の仕組みを解説。『アクロイド殺し』『日の名残り』『藪の中』の3名作を通じて、語りが読者を欺き心を揺さぶる構造を解剖する。",
-      "category": "一般教養",
+      "id": "2026-12-29_history-of-philosophy",
+      "title": "哲学史の変遷：問いの重心が「存在」から「認識」「言語」、そして「AI・グローバル時代」へ移るまで",
+      "summary": "古代ギリシアから21世紀現代まで約2600年の哲学史の変遷を、存在論（古代・中世）→認識論（近代）→言語論的転回（20世紀）という「問いの移動」で整理。合理論と経験論の対立、分析哲学と大陸哲学の分岐に加え、新実在論・実験哲学・AI倫理・比較哲学（東洋・京都学派）といった21世紀の再編までをBritannica・SEPの12学術項目から解説する。",
+      "category": "哲学・思想",
       "tags": [
-        "文学理論",
-        "ナラトロジー",
-        "信頼できない語り手",
-        "物語構造",
-        "読書案内"
+        "哲学史",
+        "西洋哲学",
+        "比較哲学",
+        "現代思想",
+        "AI倫理"
       ],
       "createdAt": "2026-12-29",
       "updatedAt": "2026-12-29",
-      "registeredAt": "2026-12-29T14:39:12.536Z",
-      "path": "articles/2026-12-29_unreliable-narrator-anatomy/index.html",
+      "registeredAt": "2026-12-28T16:06:57.083Z",
+      "path": "articles/2026-12-29_history-of-philosophy/index.html",
       "sourceUrl": null,
       "sourceAuthor": null,
       "theme": "editorial",
@@ -414,23 +414,23 @@
       "origin": "learnforge"
     },
     {
-      "id": "2026-12-26_boris-cherny-claude-code-2026-v2",
-      "title": "Claude Code作者の最新運用法：12の実践ワークフロー",
-      "summary": "2024年にClaude Codeを作成した著者自身の使い方は、新機能の追加とモデルの性能向上（Opus 4 → Opus 4.8 → Opus 5.6）により、1年前から大きく変化している。 現在は作業の95%をClaude Desktopの Projects（残り5%はSlackの Tag）で行い、ローカル限定タスク以外はすべてクラウド上で実行する。Auto Mode・verify スキル・Routines を組み合わせることで、人間の手動操作を減らし、数時間から数週間の連続稼働を実現している。",
-      "category": "AI活用ワークフロー",
+      "id": "2026-12-26_harness-loop-graph",
+      "title": "Harness・Loop・Graph：AIエージェントを動かす3つの層",
+      "summary": "AIエージェントが失敗したとき、多くの開発者はプロンプトを書き換えたりモデルを切り替えたりするが、2026年時点ではモデル自体がボトルネックであることは稀であり、周囲の制御インフラが壊れていることがほとんど。 すべてのAIエージェントは入れ子になった3つの層で動く：Harness（空間：何を見て触り証明できるか）、Loop（時間：どう試行・検証・停止するか）、Graph（構造：どの順序で誰が次を決めるか）。",
+      "category": "AIエージェント設計",
       "tags": [
-        "Claude Code",
         "AIエージェント",
-        "ワークフロー",
-        "自動化"
+        "アーキテクチャ",
+        "Harness",
+        "ワークフロー"
       ],
       "createdAt": "2026-12-26",
       "updatedAt": "2026-12-26",
-      "registeredAt": "2026-12-28T12:50:10.913Z",
-      "path": "articles/2026-12-26_boris-cherny-claude-code-2026-v2/index.html",
-      "sourceUrl": "https://x.com/bcherny/status/2135821781680509089",
-      "sourceAuthor": "Boris Cherny (`@bcherny`, Claude Code 作者) / X (Twitter) スレッド（全14投稿）",
-      "theme": "editorial",
+      "registeredAt": "2026-12-28T12:50:11.066Z",
+      "path": "articles/2026-12-26_harness-loop-graph/index.html",
+      "sourceUrl": "https://x.com/akarixbt/status/2129927765109416007?Ow=VSCrBY4stj7LqacpHdg",
+      "sourceAuthor": "akari (`@akarixbt`) / X Articles（読了時間：27分）",
+      "theme": "blueprint",
       "origin": "learnforge"
     },
     {
@@ -455,23 +455,23 @@
       "origin": "learnforge"
     },
     {
-      "id": "2026-12-26_harness-loop-graph",
-      "title": "Harness・Loop・Graph：AIエージェントを動かす3つの層",
-      "summary": "AIエージェントが失敗したとき、多くの開発者はプロンプトを書き換えたりモデルを切り替えたりするが、2026年時点ではモデル自体がボトルネックであることは稀であり、周囲の制御インフラが壊れていることがほとんど。 すべてのAIエージェントは入れ子になった3つの層で動く：Harness（空間：何を見て触り証明できるか）、Loop（時間：どう試行・検証・停止するか）、Graph（構造：どの順序で誰が次を決めるか）。",
-      "category": "AIエージェント設計",
+      "id": "2026-12-26_boris-cherny-claude-code-2026-v2",
+      "title": "Claude Code作者の最新運用法：12の実践ワークフロー",
+      "summary": "2024年にClaude Codeを作成した著者自身の使い方は、新機能の追加とモデルの性能向上（Opus 4 → Opus 4.8 → Opus 5.6）により、1年前から大きく変化している。 現在は作業の95%をClaude Desktopの Projects（残り5%はSlackの Tag）で行い、ローカル限定タスク以外はすべてクラウド上で実行する。Auto Mode・verify スキル・Routines を組み合わせることで、人間の手動操作を減らし、数時間から数週間の連続稼働を実現している。",
+      "category": "AI活用ワークフロー",
       "tags": [
+        "Claude Code",
         "AIエージェント",
-        "アーキテクチャ",
-        "Harness",
-        "ワークフロー"
+        "ワークフロー",
+        "自動化"
       ],
       "createdAt": "2026-12-26",
       "updatedAt": "2026-12-26",
-      "registeredAt": "2026-12-28T12:50:11.066Z",
-      "path": "articles/2026-12-26_harness-loop-graph/index.html",
-      "sourceUrl": "https://x.com/akarixbt/status/2129927765109416007?Ow=VSCrBY4stj7LqacpHdg",
-      "sourceAuthor": "akari (`@akarixbt`) / X Articles（読了時間：27分）",
-      "theme": "blueprint",
+      "registeredAt": "2026-12-28T12:50:10.913Z",
+      "path": "articles/2026-12-26_boris-cherny-claude-code-2026-v2/index.html",
+      "sourceUrl": "https://x.com/bcherny/status/2135821781680509089",
+      "sourceAuthor": "Boris Cherny (`@bcherny`, Claude Code 作者) / X (Twitter) スレッド（全14投稿）",
+      "theme": "editorial",
       "origin": "learnforge"
     }
   ]

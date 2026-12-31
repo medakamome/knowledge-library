@@ -21,8 +21,5 @@ jobs:
       - name: Run unit and integration tests
         run: npm test
 
-      - name: Build catalog index
-        run: npm run build
-
-      - name: Verify library integrity
+      - name: Verify library integrity (including up-to-date articles.json)
         run: npm run verify

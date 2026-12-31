@@ -245,3 +245,35 @@ test('verifyLibrary catches tampered HTML, orphan directories, forbidden files, 
     fs.rmSync(root, { recursive: true, force: true });
   }
 });
+
+test('buildIndex sorts same-day articles by registeredAt descending', () => {
+  const { root, klRoot, lfRoot } = createTempWorkspace();
+  try {
+    const first = createSampleLearnForgeArticle(lfRoot, '2026-12-30_alpha-older', {
+      title: '先に登録した記事',
+      body: '同日に先に登録された記事の説明文です。テスト検証用のテキストです。'
+    });
+    const second = createSampleLearnForgeArticle(lfRoot, '2026-12-30_zeta-newer', {
+      title: '後に登録した記事',
+      body: '同日に後から登録された記事の説明文です。テスト検証用のテキストです。'
+    });
+
+    importSingleArticle(first.dir, {
+      repoRoot: klRoot,
+      nowIso: '2026-12-30T05:00:00.000Z'
+    });
+    importSingleArticle(second.dir, {
+      repoRoot: klRoot,
+      nowIso: '2026-12-30T14:00:00.000Z'
+    });
+
+    const built = buildIndex({ repoRoot: klRoot, silent: true });
+    assert.equal(built.ok, true);
+    assert.deepEqual(
+      built.articles.map((a) => a.id),
+      ['2026-12-30_zeta-newer', '2026-12-30_alpha-older']
+    );
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true });
+  }
+});
