@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "totalCount": 14,
+  "totalCount": 15,
   "categories": [
     {
       "name": "一般教養",
-      "count": 5
+      "count": 6
     },
     {
       "name": "AIエージェント設計",
@@ -41,6 +41,10 @@
       "count": 3
     },
     {
+      "name": "日本史",
+      "count": 3
+    },
+    {
       "name": "Claude Code",
       "count": 2
     },
@@ -58,10 +62,6 @@
     },
     {
       "name": "東アジア史",
-      "count": 2
-    },
-    {
-      "name": "日本史",
       "count": 2
     },
     {
@@ -181,6 +181,14 @@
       "count": 1
     },
     {
+      "name": "永仁の徳政令",
+      "count": 1
+    },
+    {
+      "name": "鎌倉時代",
+      "count": 1
+    },
+    {
       "name": "現代思想",
       "count": 1
     },
@@ -213,6 +221,10 @@
       "count": 1
     },
     {
+      "name": "宋銭・貨幣経済",
+      "count": 1
+    },
+    {
       "name": "哲学史",
       "count": 1
     },
@@ -237,6 +249,10 @@
       "count": 1
     },
     {
+      "name": "分割相続",
+      "count": 1
+    },
+    {
       "name": "文学理論",
       "count": 1
     },
@@ -246,6 +262,27 @@
     }
   ],
   "articles": [
+    {
+      "id": "2027-01-02_kamakura-song-coins-inheritance",
+      "title": "鎌倉幕府を滅ぼしたのは元寇ではなく「宋銭」と「分割相続」の衝突だった――土地の秩序が貨幣経済に飲み込まれるまで",
+      "summary": "教科書では「元寇で恩賞が出ず御家人が困窮 → 永仁の徳政令 → 鎌倉幕府滅亡」と単線的に語られがちだが、近年の歴史学・経済史研究では、真の根本要因は「土地（現物）を基盤とする封建制・分割相続」と「中国から流入した宋銭による貨幣経済」の構造的衝突にあったと捉え直されている。 鎌倉初期に機能していた惣領制・分割相続（女子相続を含む）は、新規開墾や地頭職獲得の余地が尽きた13世紀後半に所領の細分化を招き、同時に進行した代銭納・市場経済化による現金需要の急増と噛み合わなくなった。",
+      "category": "一般教養",
+      "tags": [
+        "日本史",
+        "鎌倉時代",
+        "宋銭・貨幣経済",
+        "分割相続",
+        "永仁の徳政令"
+      ],
+      "createdAt": "2027-01-02",
+      "updatedAt": "2027-01-02",
+      "registeredAt": "2027-01-02T11:42:14.651Z",
+      "path": "articles/2027-01-02_kamakura-song-coins-inheritance/index.html",
+      "sourceUrl": null,
+      "sourceAuthor": null,
+      "theme": "editorial",
+      "origin": "learnforge"
+    },
     {
       "id": "2026-12-31_asuka-nara-defense-ritsuryo-narrative-test",
       "title": "「大化の改新」「白村江の戦い」「平城京」をつなぐ一本の線――対・唐国防プロジェクトとしての律令国家建設（読み物版）",

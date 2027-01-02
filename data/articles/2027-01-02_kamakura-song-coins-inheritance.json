@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "id": "2027-01-02_kamakura-song-coins-inheritance",
+  "title": "鎌倉幕府を滅ぼしたのは元寇ではなく「宋銭」と「分割相続」の衝突だった――土地の秩序が貨幣経済に飲み込まれるまで",
+  "summary": "教科書では「元寇で恩賞が出ず御家人が困窮 → 永仁の徳政令 → 鎌倉幕府滅亡」と単線的に語られがちだが、近年の歴史学・経済史研究では、真の根本要因は「土地（現物）を基盤とする封建制・分割相続」と「中国から流入した宋銭による貨幣経済」の構造的衝突にあったと捉え直されている。 鎌倉初期に機能していた惣領制・分割相続（女子相続を含む）は、新規開墾や地頭職獲得の余地が尽きた13世紀後半に所領の細分化を招き、同時に進行した代銭納・市場経済化による現金需要の急増と噛み合わなくなった。",
+  "category": "一般教養",
+  "tags": [
+    "日本史",
+    "鎌倉時代",
+    "宋銭・貨幣経済",
+    "分割相続",
+    "永仁の徳政令"
+  ],
+  "createdAt": "2027-01-02",
+  "updatedAt": "2027-01-02",
+  "registeredAt": "2027-01-02T11:42:14.651Z",
+  "path": "articles/2027-01-02_kamakura-song-coins-inheritance/index.html",
+  "sourceUrl": null,
+  "sourceAuthor": null,
+  "theme": "editorial",
+  "origin": "learnforge",
+  "sourceRef": "2027-01-02_kamakura-song-coins-inheritance",
+  "contentHash": "f71e3862e3b0a748425433614604748827e23f71349d28090e56ee9d74224a2a",
+  "assets": []
+}
